@@ -1,12 +1,12 @@
-# Gymflow
+# GymFlow
 
-`Análise e Desenvolvimento de Sistemas`
+`Análise e Desenvolvimento de Sistemas - PUC Minas`
 
-`DISCIPLINA`
+`Desenvolvimento de aplicação web front-end`
 
-`SEMESTRE`
+`1º semestre/2025`
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto desenvolvido.
+Este projeto propõe o desenvolvimento de uma aplicação web que visa auxiliar tanto os praticantes de musculação quanto os profissionais da área na criação, organização e acompanhamento dos treinos. A ideia é otimizar a gestão de treinos, tornando-a mais prática e acessível, e garantindo que tanto os alunos quanto os profissionais possam obter melhores resultados em suas jornadas de saúde e performance.
 
 ## Integrantes
 
