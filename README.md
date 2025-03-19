@@ -10,16 +10,15 @@ Descrever resumidamente, em um ou dois parágrafos, o projeto desenvolvido.
 
 ## Integrantes
 
+* Anna Clara Miguel Leocádio
+* Arthur Pádua de Carvalho
 * Gabriel Yuri Marra Baba
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
-* Nome completo do aluno 5
-* Nome completo do aluno 6
+* Melquizedeque Santos Lobo
+* Thiago Carvalho
 
 ## Orientador
 
-* Nome completo do professor
+* Simone Alves Nogueira
 
 # Documentação
 
