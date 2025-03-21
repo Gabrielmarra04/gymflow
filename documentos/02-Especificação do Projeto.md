@@ -14,12 +14,12 @@
             <td width="600px">Pessoa que pratica musculação em academias, buscando melhorar desempenho, saúde ou estética </td>
         </tr>
         <tr>
-            <td><b>Necessidades</b></td>
+            <td colspan="2"><b>Necessidades</b></td>
         </tr>
-        <tr><td>1. Acessar fichas de treino atualizadas. </td></tr>
-        <tr><td>2. Registrar e visualizar seu desempenho ao longo do tempo. </td></tr>
-        <tr><td>3. Receber orientações claras do personal trainer </td></tr>
-        <tr><td>4. Evitar lesões com treinos bem estruturados </td></tr>
+        <tr><td colspan="2">1. Acessar fichas de treino atualizadas. </td></tr>
+        <tr><td colspan="2">2. Registrar e visualizar seu desempenho ao longo do tempo. </td></tr>
+        <tr><td colspan="2">3. Receber orientações claras do personal trainer </td></tr>
+        <tr><td colspan="2">4. Evitar lesões com treinos bem estruturados </td></tr>
     </tbody>
 </table>
 
