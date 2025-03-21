@@ -76,13 +76,23 @@
 
 \*\*Prioridade: Alta / Média / Baixa.
 
+<br>
+
 ### Requisitos não Funcionais
 
-[Utilize o modelo de tabela abaixo para apresentar os requisitos não-funcionais]
 
 | ID     | Descrição | Prioridade |
 | ------ | --------- | ---------- |
-| RNF-01 | ...       | ...        |
-| ...    | ...       | ...        |
+| RNF-01 | Os formulários devem apresentar mensagens de erro claras e em tempo real, indicando como o usuário pode corrigir o problema       | Média       |
+| RNF-02 | O sistema deve empregar o IndexedDB para armazenamento local, assegurando uma maior capacidade de dados disponíveis offline       | Alta         |
+| RNF-03 | Compatibilidade mobile e desktop: Sistema com design responsivo e otimizado para todas as plataformas: Desktop (por exemplo, Chrome) e dispositivos móveis Android e iOS através de algum navegador, (ex Chrome e Safari)      | Alta       |
+| RNF-04 | O sistema tem que permitir que o aluno consiga completar o cadastro em 2 minutos       | Média       |
+| RNF-05 | O Código deve seguir boas práticas de desenvolvimento, com comentários claros e padrões de codificação       | Média         |
+| RNF-06 | A interface deve ser intuitiva, permitindo que novos usuários aprendam a usar o sistema rapidamente       | Alta        |
+| RNF-07 | A interface deve ter a opção para tema claro e tema escuro       | Média         |
+| RNF-08 | O sistema precisa ter uma seção onde o usuário possa ler as políticas de privacidade        | Alta        |
+| RNF-09 | Necessidade de um tempo de resposta a página após uma função ser executada        | Alta         |
+| RNF-10 | O app deve implementar autenticação multifatorial para garantir a segurança na conta de usuários.   | Alta  |
+
 
 \*\*Prioridade: Alta / Média / Baixa.
