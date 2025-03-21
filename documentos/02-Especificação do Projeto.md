@@ -42,30 +42,37 @@
 
 | EU COMO... `QUEM` | QUERO/PRECISO ... `O QUE` | PARA ... `PORQUE` |
 | ----------------- | ------------------------- | ----------------- |
-| Aluno             | um plano de treino personalizado                       | evoluir progressivamente e atingir meus objetivos físicos               |
-| Personal Trainer               | visualizar o histórico de treinos dos alunos                          | entender melhor sua evolução e tomar decisões baseadas em dados               |
-| Aluno                 | registrar meu progresso nos treinos                        | acompanhar minha evolução e ajustar a intensidade conforme necessário                  |
-| Aluno                | visualizar gráficos de desempenho                         | ter uma visão clara da minha evolução ao longo do tempo
-| Personal Trainer                 | criar planilhas de treino personalizadas para meus alunos |ajudá-los no crescimento e evolução conforme suas necessidades
-| Aluno | ter imagens e vídeos explicando a execução dos exercícios |Entender como deve ser executado o exercício e evitar lesões 
-| Aluno | Um lugar para anotar dúvidas e anotações dos exercícios |Lembrar quantas repetições já foram feitas, quantas falhei, anotar alguma dúvida para tirar posteriormente com o personal trainer 
-| Personal Trainer | Cadastrar os alunos com seus dados como peso, altura, idade, objetivo, dificuldades... |Ter controle dos meus alunos e saber o nível e evolução de cada um 
-| Personal Trainer | Compartilhar feedback direto com meus alunos após cada treino |Orientar sobre o que melhorar e motivá-los a continuar progredindo 
-| Aluno | Compartilhar meu progresso e conquistas dos treinos em redes sociais |Me manter motivado e inspirar a competitividade em amigos que também têm interesse em musculação 
-|Aluno | Disponibilizar meus dados de treinos, progresso e metas do sistema para meu nutricionista | Recomendar uma dieta personalizada que me ajude a atingir meu objetivo, como ganhar músculo ou perder gordura 
+| Aluno  | um plano de treino personalizado | evoluir progressivamente e atingir meus objetivos físicos  |
+| Personal Trainer   | visualizar o histórico de treinos dos alunos  | entender melhor sua evolução e tomar decisões baseadas em dados |
+| Aluno  | registrar meu progresso nos treinos  | acompanhar minha evolução e ajustar a intensidade conforme necessário |
+| Aluno | visualizar gráficos de desempenho | ter uma visão clara da minha evolução ao longo do tempo |
+| Personal Trainer | criar planilhas de treino personalizadas para meus alunos | ajudá-los no crescimento e evolução conforme suas necessidades|
+| Aluno | ter imagens e vídeos explicando a execução dos exercícios | Entender como deve ser executado o exercício e evitar lesões |
+| Aluno | Um lugar para anotar dúvidas e anotações dos exercícios | Lembrar quantas repetições já foram feitas, quantas falhei, anotar alguma dúvida para tirar posteriormente com o personal trainer |
+| Personal Trainer | Cadastrar os alunos com seus dados como peso, altura, idade, objetivo, dificuldades... | Ter controle dos meus alunos e saber o nível e evolução de cada um |
+| Personal Trainer | Compartilhar feedback direto com meus alunos após cada treino | Orientar sobre o que melhorar e motivá-los a continuar progredindo |
+| Aluno | Compartilhar meu progresso e conquistas dos treinos em redes sociais | Me manter motivado e inspirar a competitividade em amigos que também têm interesse em musculação |
+|Aluno | Disponibilizar meus dados de treinos, progresso e metas do sistema para meu nutricionista | Recomendar uma dieta personalizada que me ajude a atingir meu objetivo, como ganhar músculo ou perder gordura |
 
 ## Requisitos do Projeto
 
-[Com base nas Histórias de Usuários, enumere os requisitos da solução. Lembre-se que cada requisito deve corresponder a uma, e somente uma, característica alvo da solução. Além disso, certifique-se de que todos os aspectos capturados nas Histórias de Usuário foram cobertos.]
 
 ### Requisitos Funcionais
 
-[Utilize o modelo de tabela abaixo para apresentar os requisitos funcionais]
+
 
 | ID    | Descrição | Prioridade |
 | ----- | --------- | ---------- |
-| RF-01 | ...       | ...        |
-| ...   | ...       | ...        |
+| RF-01 | O Sistema deve permitir ao Aluno adicionar anotações em cada exercício como por exemplo: Como foi seu desempenho durante o exercício, evolução ao passar do tempo, dificuldades  | Alta |
+| RF-02  | O sistema deve oferecer um sistema de login para separar os dados de cada usuário (personal trainer, aluno)        | Alta   |
+| RF-03  | Registro de desempenho: Inserção de séries, repetições, pesos e registro do histórico de treinos.  | Alta |
+| RF-04  | O sistema deve permitir que a Personal Trainer faça avaliações sobre os treinos dos alunos  | Alta |
+| RF-05  | O sistema deve permitir que o Aluno marque treinos como concluídos ou cancelados e altere datas, se necessário.   | Média |
+| RF-06  | O personal trainer deve poder criar planilhas de treino personalizadas para seus alunos. | Alta  |
+| RF-07  | O sistema deve permitir o personal trainer agrupar alunos por categorias (ex.: iniciantes, avançados)  | Média  |
+| RF-08  | O sistema deve incluir vídeos ou GIFS sobre como executar os treinos  | Alta |
+| RF-09  | Envio de alertas configuráveis para lembretes de treino, atualizações de performance e mensagens motivacionais  | Média |
+| RF-10  | O site deve permitir que novos usuários se cadastrem, fornecendo informações como: Nome, E-mail, telefone, data de nascimento, Gênero, Endereço...  | Alta |
 
 \*\*Prioridade: Alta / Média / Baixa.
 
