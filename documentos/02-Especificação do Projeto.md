@@ -2,8 +2,6 @@
 
 ## Perfis de Usuários
 
-[Enumere e faça o detalhamento dos perfis de usuários. Utilize o modelo de tabela abaixo para sintetizá-los.]
-
 <table>
     <tbody>
         <tr align=center>
@@ -42,18 +40,17 @@
 
 ## Histórias de Usuários
 
-[Apresente aqui as histórias de usuários que são relevantes para o projeto da solução.]
-
-> **Link Útil**:
->
-> - [Como escrever boas histórias de usuário](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
-
-[Utilize o modelo de tabela abaixo para apresentar as histórias de usuários.]
-
 | EU COMO... `QUEM` | QUERO/PRECISO ... `O QUE` | PARA ... `PORQUE` |
 | ----------------- | ------------------------- | ----------------- |
-| ...               | ...                       | ...               |
-| ...               | ...                       | ...               |
+| Aluno             | um plano de treino personalizado                       | evoluir progressivamente e atingir meus objetivos físicos               |
+| Personal Trainer               | visualizar o histórico de treinos dos alunos                          | entender melhor sua evolução e tomar decisões baseadas em dados               |
+| Aluno                 | registrar meu progresso nos treinos                        | acompanhar minha evolução e ajustar a intensidade conforme necessário                  |
+| Aluno                | visualizar gráficos de desempenho                         | ter uma visão clara da minha evolução ao longo do tempo
+| Personal Trainer                 | criar planilhas de treino personalizadas para meus alunos |ajudá-los no crescimento e evolução conforme suas necessidades
+| Aluno |ter imagens e vídeos explicando a execução dos exercícios |Entender como deve ser executado o exercício e evitar lesões 
+| Aluno |Um lugar para anotar dúvidas e anotações dos exercícios |Lembrar quantas repetições já foram feitas, quantas falhei, anotar alguma dúvida para tirar posteriormente com o personal trainer 
+| Personal Trainer |Cadastrar os alunos com seus dados como peso, altura, idade, objetivo, dificuldades... |Ter controle dos meus alunos e saber o nível e evolução de cada um 
+| Personal Trainer |Compartilhar feedback direto com meus alunos após cada treino |Orientar sobre o que melhorar e motivá-los a continuar progredindo 
 
 ## Requisitos do Projeto
 
