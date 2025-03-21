@@ -5,35 +5,38 @@
 [Enumere e faça o detalhamento dos perfis de usuários. Utilize o modelo de tabela abaixo para sintetizá-los.]
 
 <table>
-<tbody>
-<tr align=center>
-<th colspan="2">Perfil Nome </th>
-</tr>
-<tr>
-<td width="150px"><b>Descrição</b></td>
-<td width="600px">...</td>
-</tr>
-<tr>
-<td><b>Necessidades</b></td>
-<td>...</td>
-</tr>
-</tbody>
+    <tbody>
+        <tr align=center>
+            <th colspan="2">Perfil 01 : Aluno de Musculação  </th>
+        </tr>
+        <tr>
+            <td width="150px"><b>Descrição</b></td>
+            <td width="600px">Pessoa que pratica musculação em academias, buscando melhorar desempenho, saúde ou estética </td>
+        </tr>
+        <tr>
+            <td><b>Necessidades</b></td>
+        </tr>
+        <tr><td>1. Acessar fichas de treino atualizadas. </td></tr>
+        <tr><td>2. Registrar e visualizar seu desempenho ao longo do tempo. </td></tr>
+        <tr><td>3. Receber orientações claras do personal trainer </td></tr>
+        <tr><td>4. Evitar lesões com treinos bem estruturados </td></tr>
+    </tbody>
 </table>
-
 
 ## Histórias de Usuários
 
 [Apresente aqui as histórias de usuários que são relevantes para o projeto da solução.]
 
 > **Link Útil**:
+>
 > - [Como escrever boas histórias de usuário](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
 
 [Utilize o modelo de tabela abaixo para apresentar as histórias de usuários.]
 
-|EU COMO... `QUEM`   | QUERO/PRECISO ... `O QUE` |PARA ... `PORQUE`                 |
-|--------------------|---------------------------|----------------------------------|
-| ...                | ...                       | ...                              |
-| ...                | ...                       | ...                              |
+| EU COMO... `QUEM` | QUERO/PRECISO ... `O QUE` | PARA ... `PORQUE` |
+| ----------------- | ------------------------- | ----------------- |
+| ...               | ...                       | ...               |
+| ...               | ...                       | ...               |
 
 ## Requisitos do Projeto
 
@@ -43,21 +46,20 @@
 
 [Utilize o modelo de tabela abaixo para apresentar os requisitos funcionais]
 
-|ID    | Descrição                | Prioridade |
-|-------|---------------------------------|----|
-| RF-01 |  ...                    | ...   | 
-|  ...  |  ...                    | ...   |
+| ID    | Descrição | Prioridade |
+| ----- | --------- | ---------- |
+| RF-01 | ...       | ...        |
+| ...   | ...       | ...        |
 
-**Prioridade: Alta / Média / Baixa. 
+\*\*Prioridade: Alta / Média / Baixa.
 
 ### Requisitos não Funcionais
 
 [Utilize o modelo de tabela abaixo para apresentar os requisitos não-funcionais]
 
-|ID      | Descrição               |Prioridade |
-|--------|-------------------------|----|
-| RNF-01 |  ...                    | ...   | 
-| ...    |  ...                    | ...   | 
+| ID     | Descrição | Prioridade |
+| ------ | --------- | ---------- |
+| RNF-01 | ...       | ...        |
+| ...    | ...       | ...        |
 
-**Prioridade: Alta / Média / Baixa. 
-
+\*\*Prioridade: Alta / Média / Baixa.
