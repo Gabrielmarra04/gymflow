@@ -11,26 +11,24 @@ A dificuldade em organizar e registrar treinos de musculação de forma eficient
 
 ## Objetivos
 
-[Aqui a equipe deve realizar uma descrição detalhada dos objetivos do trabalho, ressaltando quais as questões principais do problema a serem resolvidas pelo projeto, não é a hora de apresentar requisitos detalhados.]
- 
-Este link pode ajudar a equipe a entender mais sobre definição dos objetivos: [Objetivos, Problema de pesquisa e Justificativa.](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
+Desenvolver uma aplicação web de fácil uso que permita a organização de treinos de musculação e o registro de desempenho, conectando personal trainers, alunos e academias em um ambiente digital acessível.   
+
+ - Facilitar a criação de fichas de treino personalizadas para os alunos 
+ - Manter o aluno engajado e consistente 
+ - Auxiliar o professor na organização e gerenciamento dos dados de cada aluno 
+ - Evitar a estagnação e melhorar o progresso, ajudando o aluno a alcançar seus objetivos (definição, resistência, emagrecimento etc.) 
+ - Garantir que o treino esteja sempre desafiador e eficaz de acordo com o perfil do aluno 
 
 ## Justificativa
 
-[Aqui a equipe deve descrever a importância ou a motivação para trabalhar com o problema definido. Indique as razões pelas quais a equipe escolheu o problema e definiu os objetivos.
+A popularidade crescente da musculação no Brasil, impulsionada pelo interesse em saúde e desempenho físico, evidencia a necessidade de uma melhor organização e acompanhamento dos treinos (Censo Fitness, 2022).  Um questionário realizado entre 10 e 11 de março de 2025, com 43 participantes, revelou que 46,51% têm dificuldade em avaliar seu progresso e 30,23% sofrem com falta de motivação. Além disso, métodos manuais como anotações em cadernos (23,26%) ou ausência total de registros (27,91%) demonstram a falta de estrutura na gestão dos treinos, comprometendo a evolução e personalização dos programas, conforme apontado por Damas et al. (2016). 
 
-Devem ser apresentados dados de fontes relevantes e confiáveis sobre o problema, inserindo-o como alvo de estudo. Sugere-se que a equipe utilize questionários, entrevistas e dados estatísticos, que devem ser apresentados, com o objetivo de esclarecer detalhes do problema que será abordado pela equipe.]
-
-Este link pode ajudar a equipe a formular a justificativa: [Como montar a justificativa.](https://guiadamonografia.com.br/como-montar-justificativa-do-tcc/)
+O desenvolvimento de uma aplicação web surge como solução para esses desafios, atendendo à demanda por ferramentas digitais eficazes. O mesmo questionário indica que 53,49% dos participantes querem registrar treinos para acompanhar sua evolução, e 62,79% consideram essencial um sistema digital. Além disso, 39,53% nunca usaram um aplicativo, mas têm interesse. A plataforma proposta centraliza registros, oferece sugestões personalizadas e melhora a experiência dos praticantes, beneficiando tanto os que treinam de forma autônoma (76,74%) quanto profissionais que buscam eficiência.
 
 ## Público-Alvo
 
-[Aqui é necessário descrever os atores envolvidos no problema, destacando os diferentes perfis de usuários. O propósito é apresentar as características, necessidades, conhecimentos prévios e experiência com a tecnologia do público-alvo.
+Os seguintes grupos poderiam se beneficiar significativamente de um sistema que centraliza a gestão dos treinos, facilita a personalização e melhora a comunicação entre os envolvidos no processo de treinamento: 
 
-Sugere-se que a equipe utilize questionários e/ou entrevistas a fim de conhecer os atores que compõem o público alvo.]
+ - Alunos de musculação: Pessoas que buscam melhorar sua saúde, estética ou desempenho físico, e que precisam de um acompanhamento personalizado para otimizar seus treinos e monitorar seus progressos. 
 
-Os links abaixo podem ajudar a equipe a conhecer um pouco mais sobre o público-alvo. 
-
-> - [Público-alvo](https://blog.hotmart.com/pt-br/publico-alvo/)
-> - [Público-alvo: o que é, tipos, como definir seu público e exemplos](https://klickpages.com.br/blog/publico-alvo-o-que-e/)
-
+ - Personal Trainers: Profissionais responsáveis por planejar e acompanhar os treinos de seus alunos, que precisam de uma plataforma eficiente para criar fichas de treino, monitorar evolução e garantir que os alunos sigam um plano adequado aos seus objetivos. 
