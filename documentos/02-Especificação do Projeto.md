@@ -14,7 +14,7 @@
             <td width="600px">Pessoa que pratica musculação em academias, buscando melhorar desempenho, saúde ou estética </td>
         </tr>
         <tr>
-            <td colspan="2"><b>Necessidades</b></td>
+            <td rowspan="5"><b>Necessidades</b></td>
         </tr>
         <tr><td colspan="2">1. Acessar fichas de treino atualizadas. </td></tr>
         <tr><td colspan="2">2. Registrar e visualizar seu desempenho ao longo do tempo. </td></tr>
