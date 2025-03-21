@@ -38,6 +38,9 @@
     </tbody>
 </table>
 
+<br>
+
+
 ## Histórias de Usuários
 
 | EU COMO... `QUEM` | QUERO/PRECISO ... `O QUE` | PARA ... `PORQUE` |
@@ -53,6 +56,8 @@
 | Personal Trainer | Compartilhar feedback direto com meus alunos após cada treino | Orientar sobre o que melhorar e motivá-los a continuar progredindo |
 | Aluno | Compartilhar meu progresso e conquistas dos treinos em redes sociais | Me manter motivado e inspirar a competitividade em amigos que também têm interesse em musculação |
 |Aluno | Disponibilizar meus dados de treinos, progresso e metas do sistema para meu nutricionista | Recomendar uma dieta personalizada que me ajude a atingir meu objetivo, como ganhar músculo ou perder gordura |
+
+<br>
 
 ## Requisitos do Projeto
 
