@@ -18,7 +18,7 @@ Este projeto propõe o desenvolvimento de uma aplicação web que visa auxiliar 
 
 ## Orientador
 
-* Simone Alves Nogueira
+* Simone Alves Nogueira 
 
 # Documentação
 
