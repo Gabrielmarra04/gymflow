@@ -47,10 +47,12 @@
 | Aluno                 | registrar meu progresso nos treinos                        | acompanhar minha evolução e ajustar a intensidade conforme necessário                  |
 | Aluno                | visualizar gráficos de desempenho                         | ter uma visão clara da minha evolução ao longo do tempo
 | Personal Trainer                 | criar planilhas de treino personalizadas para meus alunos |ajudá-los no crescimento e evolução conforme suas necessidades
-| Aluno |ter imagens e vídeos explicando a execução dos exercícios |Entender como deve ser executado o exercício e evitar lesões 
-| Aluno |Um lugar para anotar dúvidas e anotações dos exercícios |Lembrar quantas repetições já foram feitas, quantas falhei, anotar alguma dúvida para tirar posteriormente com o personal trainer 
-| Personal Trainer |Cadastrar os alunos com seus dados como peso, altura, idade, objetivo, dificuldades... |Ter controle dos meus alunos e saber o nível e evolução de cada um 
-| Personal Trainer |Compartilhar feedback direto com meus alunos após cada treino |Orientar sobre o que melhorar e motivá-los a continuar progredindo 
+| Aluno | ter imagens e vídeos explicando a execução dos exercícios |Entender como deve ser executado o exercício e evitar lesões 
+| Aluno | Um lugar para anotar dúvidas e anotações dos exercícios |Lembrar quantas repetições já foram feitas, quantas falhei, anotar alguma dúvida para tirar posteriormente com o personal trainer 
+| Personal Trainer | Cadastrar os alunos com seus dados como peso, altura, idade, objetivo, dificuldades... |Ter controle dos meus alunos e saber o nível e evolução de cada um 
+| Personal Trainer | Compartilhar feedback direto com meus alunos após cada treino |Orientar sobre o que melhorar e motivá-los a continuar progredindo 
+| Aluno | Compartilhar meu progresso e conquistas dos treinos em redes sociais |Me manter motivado e inspirar a competitividade em amigos que também têm interesse em musculação 
+|Aluno | Disponibilizar meus dados de treinos, progresso e metas do sistema para meu nutricionista | Recomendar uma dieta personalizada que me ajude a atingir meu objetivo, como ganhar músculo ou perder gordura 
 
 ## Requisitos do Projeto
 
