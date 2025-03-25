@@ -18,11 +18,6 @@ A equipe utiliza o Scrum como base para definição do processo de desenvolvimen
 - Equipe de Desenvolvimento: Gabriel Marra, Anna Leocádio, Arthur Pádua, Melquizedeque, Thiago Carvalho 
 - Equipe de Design: Melquizedeque
 
-> **Links Úteis**:
-> - [11 Passos Essenciais para Implantar Scrum no seu 
-> Projeto](https://mindmaster.com.br/scrum-11-passos/)
-> - [Scrum em 9 minutos](https://www.youtube.com/watch?v=XfvQWnRgxG0)
-
 ### Processo
 
 Será utilizado o Scrum, uma framework ágil usado para gerenciar projetos, especialmente no desenvolvimento de software. Ele foca na entrega incremental e iterativa. A ferramenta on-line GitHub Project para acompanhar o andamento do projeto e também para o gerenciamento do Kanban.
