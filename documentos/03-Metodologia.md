@@ -31,6 +31,8 @@ Será utilizado o Scrum, uma framework ágil usado para gerenciar projetos, espe
 - Doing: Quando uma tarefa tiver sido iniciada, ela é movida para cá. TESTE
 - Done: nesta lista são colocadas as tarefas que passaram pelos testes e controle de qualidade e estão prontos para ser entregues ao usuário. Não há mais edições ou revisões necessárias, ele está agendado e pronto para a ação.
 
+![image](https://github.com/user-attachments/assets/1b860a86-898b-48a9-9388-629aebe147ea)
+
 > **Links Úteis**:
 > - [Project management, made simple](https://github.com/features/project-management/)
 > - [Sobre quadros de projeto](https://docs.github.com/pt/github/managing-your-work-on-github/about-project-boards)
