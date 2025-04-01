@@ -54,7 +54,7 @@ Os artefatos do projeto são desenvolvidos a partir de diversas plataformas e a 
 |-------------------------------------|------------------------------------|----------------------------------------|
 | Repositório de código fonte         | GitHub                             | [http://....  ](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow)|
 | Documentos do projeto               | GitHub                             | [ http://.... ](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/tree/main/documentos)|
-| Projeto de Interface                | Figma                              | http://....                            |
+| Projeto de Interface                | Figma                              | [http://....   ](https://www.figma.com/design/N7CxSfHcMiczxbXj1ZIVww/GYMFLOW-PROT%C3%93TIPO?node-id=0-1&p=f&t=QVxC6mQqIBv1FYyA-0)                         |
 | Gerenciamento do Projeto            | GitHub Projects                    | [http://....](https://github.com/orgs/ICEI-PUC-Minas-PMV-ADS/projects/1856)|
 | Hospedagem                          | GitHub Pages                       | http://....                            |
 
