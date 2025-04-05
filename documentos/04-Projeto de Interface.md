@@ -1,27 +1,89 @@
 
-# Projeto de Interface,
+# Projeto de Interface
 
 ## User Flow
 
-Fluxo de usuário (User Flow) é uma técnica que permite ao desenvolvedor mapear todo fluxo de navegação do usuário na aplicação. Essa técnica funciona para alinhar os caminhos e as possíveis ações que o usuário pode fazer junto com os membros de sua equipe.
+O fluxograma apresentado na figura 1 mostra o fluxo de interação do usuário Aluno pelas telas do sistema. Logo o fluxograma da figura 2 mostra o fluxo do usuário Personal Trainer pelo sistema. 
 
-[Adicione aqui o diagrama de fluxo de usuário da sua aplicação.] 
+![image](https://github.com/user-attachments/assets/0cee3dcd-029a-4607-85c8-34f968d1d6a1)
+Figura 1
 
-> **Links Úteis**:
-> - [User Flow: O Quê É e Como Fazer?](https://medium.com/7bits/fluxo-de-usu%C3%A1rio-user-flow-o-que-%C3%A9-como-fazer-79d965872534)
-> - [User Flow vs Site Maps](http://designr.com.br/sitemap-e-user-flow-quais-as-diferencas-e-quando-usar-cada-um/)
-> - [Top 25 User Flow Tools & Templates for Smooth](https://www.mockplus.com/blog/post/user-flow-tools)
+![image](https://github.com/user-attachments/assets/9a6dd3d2-40c7-4640-a0dd-047c67d37d8e)
+Figura 2
 
 ## Protótipo de baixa fidelidade
 
-As telas do sistema apresentam uma estrutura comum. Nesta estrutura existem 4 grandes blocos, descritos a seguir. São eles:
+As telas do sistema apresentam uma estrutura comum. Nesta estrutura existem 4 grandes blocos, descritos a seguir na figura 3. São eles:
 
 - Cabeçalho - local onde estão dispostos o nome da aplicação web e navegação principal do site (menu da aplicação);
 - Título - será exibido o nome da tela em que está aberta no momento;
 - Conteúdo - apresenta o conteúdo da tela em questão;
-- Rodapé - apresenta informações sobre as políticas de privacidade.
+- Rodapé - apresenta informações sobre as políticas de privacidade e Termos de uso.
 
-![image](https://github.com/user-attachments/assets/a9a3c895-dfad-408e-bdb4-5eb6161bbe76)
+![image](https://github.com/user-attachments/assets/b0086c4c-b42f-4955-93ce-61c0f553c97a)
+Figura 3
+<hr>
+
+# Visão do Aluno 
 
 
+## Tela - Login
+
+Página inicial do sistema, onde será feito o Login do Aluno ou do Personal Trainer
+
+![image](https://github.com/user-attachments/assets/9e05df7c-be0a-4368-990b-97fc47d24485)
+Figura 4 - tela login de usuário
+
+## Tela - Início 
+
+Nessa tela o Aluno terá uma visão mais ampla de quais são os treinos da semana, qual a ficha de treino do dia, qual seu progresso de acordo com o estipulado pelo Personal para a ficha em questão, e um calendário com os treinos já realizados. 
+
+![image](https://github.com/user-attachments/assets/070a7f63-57ad-42dc-8f8c-a0899c13998e)
+Figura 5 - tela início/Home
+
+## Tela - Treino
+
+Nessa aba será onde o Aluno será acesso a suas fichas de treinos cadastradas por um personal Trainer
+
+![image](https://github.com/user-attachments/assets/e842781b-7440-4619-bb4a-2848f16b5e47)
+Figura 6 - fichas de treinos
+
+## Tela - Visualização da ficha de treino
+
+Ao acessar a ficha da tela anterior, será possivel visualizar a ficha selecionada, seno quais os exercícios cadastrados, séries, carga de peso e descanso planejado para cada exercício
+
+![image](https://github.com/user-attachments/assets/f88c1f6f-7663-405a-b789-925d91cefd13)
+Figura 7 - visualização dos exercícios da ficha 
+
+## Tela - Realização do treino
+
+Ao clicar para iniciar o treino na tela anterior, será iniciado o contagem de tempo de execução da ficha, sendo possível marcar os itens já concluídos, editar a carga de cada exercício, ver o vídeo/imagem de apoio sobre a execução do exercício e realizar anotações sobre como foi a execução desse exercício(figura 9)
+
+![image](https://github.com/user-attachments/assets/96fb98e7-1482-4eca-9136-f7e637abb055)
+Figura 8 - Andamento do exercício 
+
+![image](https://github.com/user-attachments/assets/15338311-c46a-46c0-871b-ae3c8deaf997)
+Figura 9 - Dhetalhamento de um exercício
+
+## Tela - Vídeos 
+
+Nessa aba o aluno terá acesso a vídeos de apoio cadastrados pelo personal Trainer, sendo direcionado para um link com o vídeo da aula
+
+![image](https://github.com/user-attachments/assets/a2107928-a65b-4821-87ad-9275d7679477)
+
+Figura 10 - Vídeos de exercícios
+
+## Tela - Configuração de usuário 
+
+Tela onde o Aluno poderá analisar sua evoluação de acordo com cada ficha cadastrada 
+
+![image](https://github.com/user-attachments/assets/a2a4ce82-5e5c-47f4-b131-209bc1b224af)
+
+Figura 11 - Progressão de carga 
+<hr>
+
+# Visão do Personal Trainer
+
+
+## Tela - Início
 
