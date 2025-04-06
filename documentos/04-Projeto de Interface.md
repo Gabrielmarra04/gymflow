@@ -86,4 +86,55 @@ Figura 11 - Progressão de carga
 
 
 ## Tela - Início
+Ponto de partida para um personal trainer gerenciar seus alunos, com acesso rápido a treinos, comunicação via chat e outras seções do aplicativo (como vídeos e configurações)
+![image](https://github.com/user-attachments/assets/47635ed8-f82d-476c-a340-f648f272986a)
+
+## Tela - Treino
+
+Gerência as fichas de trainos, edita e cria os exercícios
+![image](https://github.com/user-attachments/assets/d43df782-d3c8-4cb7-bdea-fc5229c8ce92)
+
+## Tela - Treino -> Criar ficha
+
+Criação de ficha na tela de Treino
+![image](https://github.com/user-attachments/assets/da1bc313-7389-4ac4-bc2d-2c99eda58962)
+
+## Tela - Treino -> Criar ficha -> Criar exercício
+
+Criação de exercício na tela de Traino
+![image](https://github.com/user-attachments/assets/040bc6cb-dc66-4925-bba3-899e4323b112)
+
+## Tela - Treino -> Criar ficha -> Configurações da ficha
+
+Configuração de ficha na tela de Traino
+![image](https://github.com/user-attachments/assets/4c9d0a63-f1e1-425f-b426-940f3271f5e9)
+
+
+## Tela - Treino -> Criar ficha -> Editar exercício 
+
+Editar exercicio na tela de traino
+![image](https://github.com/user-attachments/assets/c68605d6-5bdd-4cec-a6b4-85473d31a939)
+
+
+## Tela - Video
+
+Nesta tela, o administrador pode gerenciar videos personalizados para o aluno (Editar/Cadastrar/Remover)
+![image](https://github.com/user-attachments/assets/af3bb2cd-4ae1-48e9-a4d0-75187eb297e7)
+
+## Tela - Video -> Editar/Adcionar novo video
+
+![image](https://github.com/user-attachments/assets/4e0002e6-303e-4246-abf5-a08c792d2d40)
+
+## Tela - Usuarios
+
+Nesta página, o administrador pode organizar os alunos registrados e incluir novos cadastros
+![image](https://github.com/user-attachments/assets/82e05082-3749-407a-9ff8-dd9066912fd6)
+
+## Tela - Usuarios -> Editar/Criar novo usuario
+
+![image](https://github.com/user-attachments/assets/cb5560c6-d9f0-49f3-a8b5-187fa5a56ee1)
+
+
+
+
 
