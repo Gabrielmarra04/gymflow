@@ -132,7 +132,8 @@ Nesta página, o administrador pode organizar os alunos registrados e incluir no
 
 ## Tela - Usuarios -> Editar/Criar novo usuario
 
-![image](https://github.com/user-attachments/assets/cb5560c6-d9f0-49f3-a8b5-187fa5a56ee1)
+![image](https://github.com/user-attachments/assets/b43ca07e-73b8-4b2c-b2e1-faca3f24f62d)
+
 
 
 
