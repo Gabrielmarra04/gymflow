@@ -1,0 +1,15 @@
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+body {
+    background-color: #1A2730;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    color: white;
+    font-family: 'Amiko', sans-serif;
+}
+
