@@ -1,15 +1,128 @@
-
 input[type="password"]::-ms-reveal,
 input[type="password"]::-ms-clear {
-  display: none;
+    display: none;
+}
+
+body,
+html {
+    height: 100%;
+    min-height: 100vh;
 }
 
 body {
     background-color: #1A2730;
-    min-height: 100vh;
+
     display: flex;
     align-items: center;
     color: white;
     font-family: 'Amiko', sans-serif;
 }
 
+.page_root {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    max-width: 1200px;
+    align-items: center;
+}
+
+.page_root .col-left {
+    height: 100%;
+    width: 100px;
+    align-items: center;
+    display: flex;
+}
+
+.page_root .col-left .menu {
+    height: 90%;
+    width: 100%;
+    border-radius: 10px;
+    background: #424048;
+    /* display: flex; */
+    /* flex-direction: column; */
+    /* align-items: center; */
+}
+
+.page_root .col-left .menu .logo {
+
+    width: 50px;
+
+    margin: 23px;
+}
+
+.page_root .col-left .menu .item-menu.active a {
+    background-color: #E95D2C !important;
+}
+
+.page_root .col-left .menu .item-menu.active svg {
+    color: #fff;
+
+}
+
+.page_root .col-left .menu .item-menu svg {
+    width: 50px;
+    height: 50px;
+    color: #E95D2C;
+}
+
+.page_root .col-left .menu .item-menu a {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    display: block;
+    padding: 10px;
+    margin: 9px 0px;
+    background-color: #b0cee231;
+    border-radius: 10px;
+}
+
+.page_root .col-left .menu .item-menu a:hover {
+    background-color: #b0cee252;
+}
+
+
+.page_root .col-left .menu ul {
+    list-style: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+}
+
+.page_root .col-left .menu .item-menu {
+
+    /* height: 70px; */
+
+    width: 70px;
+
+    border-bottom: 1px solid #f0f0f087;
+}
+
+
+
+.page_root .col-right {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 90%;
+    margin-left: 23px;
+    justify-content: space-between;
+}
+
+.page_root .col-right .root_header {
+    height: 60px;
+    width: 100%;
+    background: #424048;
+    border-radius: 10px;
+}
+
+.page_root .col-right .root_body {}
+
+.page_root .col-right .root_foot {
+    text-align: center;
+}
+
+.page_root .col-right .root_foot span a {
+    color: #E95D2C;
+}
