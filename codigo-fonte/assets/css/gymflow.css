@@ -22,7 +22,7 @@ body {
     display: flex;
     height: 100vh;
     width: 100%;
-    max-width: 1200px;
+    max-width: 1850px;
     align-items: center;
 }
 
@@ -71,7 +71,7 @@ body {
     cursor: pointer;
     display: block;
     padding: 10px;
-    margin: 9px 0px;
+    margin: 33px 0px;
     background-color: #b0cee231;
     border-radius: 10px;
 }
