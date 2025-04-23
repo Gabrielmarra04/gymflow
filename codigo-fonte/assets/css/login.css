@@ -90,6 +90,7 @@
     background-color: #A63E18;
     color: white;
     border: none;
+    cursor: pointer;
     border-radius: 5px;
     height: 45px;
     padding: 8px;
