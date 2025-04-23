@@ -21,16 +21,19 @@
     flex-direction: column;
 
 }
-.col-left img{
+
+.col-left img {
     margin-bottom: 2rem;
 }
-.col-left strong{
+
+.col-left strong {
     font-family: 'Amiko', sans-serif;
     font-weight: 700;
     font-size: 1.6rem;
     line-height: 2rem;
 }
-.col-left p{
+
+.col-left p {
     font-family: 'Amiko', sans-serif;
     font-weight: 400;
     font-size: 1.2rem;
@@ -52,41 +55,49 @@
     text-align: center;
     color: #424048;
 }
-.col-right .card-body .card-title{
-  color: #A63E18;
-  font-weight: 700;
-  font-size: 2rem;
-  line-height: 2rem;
+
+.col-right .card-body .card-title {
+    color: #A63E18;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 2rem;
 }
-.col-right  .card-body span{
+
+.col-right .card-body span {
     margin-bottom: 17px;
 }
-.col-right .card-body .form-group{
+
+.col-right .card-body .form-group {
     margin-bottom: 28px;
 }
-.col-right .card-body .form-group input{
+
+.col-right .card-body .form-group input {
 
     font-size: 19px;
     color: #424048;
 
 }
-.col-right .card-body .form-group label{
+
+.col-right .card-body .form-group label {
     font-size: 19px;
     color: #424048;
 }
-.col-right .card-body .form-link{
+
+.col-right .card-body .form-link {
     margin-top: 17px;
-    text-align: right;
+    text-align: center;
     font-size: 1.2rem;
     font-weight: 400;
     line-height: 1.6rem;
 
 }
-.col-right .card-body .form-link a{
+
+.col-right .card-body .form-link a {
     color: #A63E18;
     /* text-decoration: none; */
 }
-.col-right .card-body .btn-entrar{
+
+.col-right .card-body .btn-entrar {
     background-color: #A63E18;
     color: white;
     border: none;
@@ -97,6 +108,7 @@
     font-weight: bold;
     font-size: 19px;
 }
+
 h1 {
     font-size: 2.5rem;
     margin-bottom: 1rem;
