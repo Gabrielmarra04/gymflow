@@ -120,18 +120,11 @@ body {
     border-radius: 10px;
 }
 
-.page_root .col-right .root_header .icon-gym {
-    width: 20px;
-    height: 100%;
-
-}
-
 .page_root .col-right .root_header .cabecalho {
     color: #ffffff;
     font-size: 26px;
     margin: 0;
     flex-grow: 1;
-
 }
 
 .page_root .col-right .root_header .logo-gym {
@@ -149,7 +142,7 @@ body {
 .page_root .col-right .root_header .acadPuc {
     display: flex;
     flex-direction: column;
-    color: #ffffffcc;
+    color: #ffffff;
     font-size: 14px;
     line-height: 1.2;
 }
