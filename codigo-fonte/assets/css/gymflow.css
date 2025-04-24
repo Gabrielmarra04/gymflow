@@ -110,52 +110,56 @@ body {
     justify-content: space-between;
 }
 
-.page_root .col-right .root_header .cabecalho {
+.page_root .col-right .root_header {
     display: flex;
-    text-align: left;
-    color: white;
-    float: left;
-    margin-right: auto;
-    margin-top: 8px;
-    margin-left: 0%;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #424048;
+    padding: 0 20px;
+    height: 65px;
+    border-radius: 10px;
 }
 
 .page_root .col-right .root_header .icon-gym {
+    width: 20px;
+    height: 100%;
+
+}
+
+.page_root .col-right .root_header .cabecalho {
+    color: #ffffff;
+    font-size: 26px;
+    margin: 0;
+    flex-grow: 1;
+
+}
+
+.page_root .col-right .root_header .logo-gym {
     display: flex;
     align-items: center;
     gap: 10px;
-    justify-content: flex-end;
-    margin: 0px 20px;
 }
 
 .page_root .col-right .root_header .pucminas {
     width: 50px;
     height: 50px;
-    margin: 5px 10px 10px 10px;
-    display: flex;
     border-radius: 50%;
 }
 
-.page_root .col-right .root_header .academia {
+.page_root .col-right .root_header .acadPuc {
     display: flex;
-    text-align: left;
-    color: white;
-    font-size: 16px;
-    margin-top: 8px;
+    flex-direction: column;
+    color: #ffffffcc;
+    font-size: 14px;
+    line-height: 1.2;
 }
 
-.page_root .col-right .root_header .personal {
+.page_root .col-right .root_header .acadPuc .academia {
+    font-weight: bold;
+}
+
+.page_root .col-right .root_header .acadPuc .personal {
     font-size: 12px;
-    margin-bottom: 1rem;
-    text-align: center;
-    margin-bottom: 4px;
-}
-
-.page_root .col-right .root_header {
-    height: 60px;
-    width: 100%;
-    background: #424048;
-    border-radius: 10px;
 }
 
 .page_root .col-right .root_body {}
