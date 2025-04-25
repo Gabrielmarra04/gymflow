@@ -116,7 +116,85 @@
             </header>
 
             <main class="root_body">
-                <h1 class="title">Perfil</h1>
+
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAluno">
+                    Criar Aluno
+                </button>
+
+                <div class="modal fade" id="modalAluno" tabindex="-1" aria-labelledby="modalAlunoLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content p-4">
+                            <h5 class="modal-title mb-3" id="modalAlunoLabel">Aluno</h5>
+
+                            <div class="row md-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nome</label>
+                                    <input type="text" class="form-control" id="nome">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Gênero</label>
+                                    <select class="form-select" id="genero">
+                                        <option>Masculino</option>
+                                        <option>Feminino</option>
+                                        <option>Outro</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Idade</label>
+                                    <input type="number" class="form-control" id="idade">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Nível de treino</label>
+                                    <select class="form-select" id="nivel">
+                                        <option>Iniciante</option>
+                                        <option>Intermediário</option>
+                                        <option>Avançado</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="imc-box mt-4">
+                                <h6>IMC</h6>
+                                <div class="row md-3">
+                                    <div class="col-md-3">
+                                        <label class="form-label">Altura</label>
+                                        <input type="text" class="form-control" id="altura" placeholder="cm"
+                                            oninput="calcularIMC()">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Peso</label>
+                                        <input type="text" class="form-control" id="peso" placeholder="kg"
+                                            oninput="calcularIMC()">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Seu IMC</label>
+                                        <input type="text" class="form-control" id="resultadoIMC" disabled>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row md-3 mt-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Usuário</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Senha</label>
+                                    <input type="password" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="button-container mt-4">
+                                <div>
+                                    <button class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
+                                    <button class="btn btn-save">Salvar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </main>
 
             <footer class="root_foot">
@@ -131,7 +209,7 @@
     <!-- Bootstrap JS -->
     <script src="../../assets/js/bootstrap.bundle.min.js"></script>
     <!-- JavaScript do Projeto -->
-    <script src="../../assets/js/gymflow.js"></script>
+    <script src="../../assets/js/perfil.js"></script>
 </body>
 
 </html>
