@@ -71,7 +71,7 @@ body {
     cursor: pointer;
     display: block;
     padding: 10px;
-    margin: 33px 0px;
+    margin: 15px 0px;
     background-color: #b0cee231;
     border-radius: 10px;
 }
@@ -87,7 +87,8 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0;
+    padding: 10px 0;
+
 }
 
 .page_root .col-left .menu .item-menu {
