@@ -118,13 +118,16 @@
             </header>
             <main class="root_body">
 
-                <!-- Button trigger modal -->
+
+
+                <!-- INICIO MELQUI -->
+
+                <!-- Button novo Exercício -->
                 <button type="button" class="tema-botao" data-bs-toggle="modal" data-bs-target="#novoExercicioModal">
                     Novo exercicio
                 </button>
-                <!-- Modal -->
-                <div class="modal fade" id="novoExercicioModal" data-bs-backdrop="static" data-bs-keyboard="false"
-                    tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <!-- modal novo Exercício -->
+                <div class="modal fade" id="novoExercicioModal"   data-bs-keyboard="false"  data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                     <div class="modal-dialog">
                         <div class="modal-content modal_container">
 
@@ -153,6 +156,7 @@
                         </div>
                     </div>
                 </div>
+                <!-- FIM MELQUI -->
 
 
                 <div class="container">
@@ -175,7 +179,7 @@
                                 <button class="btn-save" onclick="salvarFicha()">Salvar Ficha</button>
                             </div>
                             <!-- Modal de configuração da ficha -->
-                            <div class="modal" id="modalFicha">
+                            <div class="modal modal-arthur" id="modalFicha">
                                 <div class="modal-content">
                                     <h3>Configurações da Ficha</h3>
                                     <input type="text" id="grupoMuscular" placeholder="Grupo Muscular">
@@ -184,7 +188,7 @@
                                     <button onclick="fecharModalFicha()">Salvar</button>
     
                                     <!-- Modal de edição do exercício -->
-                                    <div class="modal" id="modalExercicio">
+                                    <div class="modal modal-arthur" id="modalExercicio">
                                         <div class="modal-content">
                                             <h3>Editar Exercício</h3>
                                             <input type="text" id="seriesReps" placeholder="Séries x Repetições (ex: 3x15)">
@@ -274,8 +278,10 @@
                 }
 
                 // Fechar modais ao clicar fora
-                window.onclick = function (event) {
-                    if (event.target.classList.contains('modal')) {
+                // calsa conflitos com outros modais, então não é recomendado
+               window.onclick = function (event) {
+                //!event.target.classList.contains('modal-arthur') solução temporária para não calsar conflitos com outros modais
+                    if (event.target.classList.contains('modal-arthur')) {
                         event.target.style.display = "none";
                     }
                 }

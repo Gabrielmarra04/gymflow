@@ -156,7 +156,10 @@ body {
     font-size: 12px;
 }
 
-.page_root .col-right .root_body {}
+.page_root .col-right .root_body {
+    overflow-y: auto;
+}
+    
 
 .page_root .col-right .root_foot {
     text-align: center;

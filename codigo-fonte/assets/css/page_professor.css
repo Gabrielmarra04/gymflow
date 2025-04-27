@@ -116,3 +116,7 @@ button {
 .modal_container label {
   margin-bottom: 0.1rem;
 }
+.modal-backdrop{
+  background-color:rgba(0, 0, 0, 0); !important
+  
+}
