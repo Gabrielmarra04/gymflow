@@ -121,41 +121,168 @@
 
 
                 <!-- INICIO MELQUI -->
+                <div class="list-container">
 
-                <!-- Button novo Exercício -->
-                <button type="button" class="tema-botao" data-bs-toggle="modal" data-bs-target="#novoExercicioModal">
-                    Novo exercicio
-                </button>
-                <!-- modal novo Exercício -->
-                <div class="modal fade" id="novoExercicioModal"   data-bs-keyboard="false"  data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                    <div class="modal-dialog">
-                        <div class="modal-content modal_container">
+                    <div class="list-left">
+                        <fieldset class="fildset list">
+                            <legend>TODOS EXERCÍCIOS</legend>
 
-                            <div class="modal-body">
-                                <fieldset>
-                                    <legend>Cadastro de Exercício</legend>
-                                    <div class="mb-3">
-                                        <label for="exampleFormControlInput1" class="form-label">Nome do
-                                            exercício</label>
-                                        <input type="email" class="form-control" id="form_name_exercicio">
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="exampleFormControlInput1" class="form-label">Grupo muscular</label>
-                                        <input type="email" class="form-control" id="form_name_grupo">
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="tema-botao-segundario"
-                                            data-bs-dismiss="modal">Cancelar</button>
-                                        <button type="button" class="tema-botao ">Salvar</button>
-                                    </div>
-
-                                </fieldset>
-
+                            <div class="list-header">
+                                <input type="email" class="form-control" id="form_name_exercicio"
+                                    placeholder="Buscar exercicio">
+                                <!-- Button novo Exercício -->
+                                <button type="button" class="tema-botao-black" >
+                                    <i class="bi bi-funnel"></i>
+                                </button>
+                                <!-- Button novo Exercício -->
+                                <button type="button" class="tema-botao-black" data-bs-toggle="modal"
+                                    data-bs-target="#novoExercicioModal">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
                             </div>
 
-                        </div>
+                            <ul class="list-body">
+                                <li class="list-item">
+                                    <div class="item-icon">
+                                        <img src="../../assets/img/treinos/subindo.png" alt="Exercício">
+                                    </div>
+                                    <div class="item-title">
+                                        <span>Supino</span>
+                                        <span>Grupo Muscular: Peito</span>
+                                    </div>
+                                    <div class="item-actions">
+                                        <button class="btn-action-add bgg-primary " style=" font-size: 16px; " ><i class="bi bi-trash3"></i></button>
+                                        <button class="btn-action-add  " ><i class="bi bi-plus"></i></button>
+                                    </div>
+                                </li>
+                               
+                            </ul>
+                           
+
+                            <!-- modal novo Exercício -->
+                            <div class="modal fade" id="novoExercicioModal" data-bs-keyboard="false"
+                                data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel"
+                                aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content modal_container">
+
+                                        <div class="modal-body">
+                                            <fieldset class="fieldset">
+                                                <legend>Cadastro de Exercício</legend>
+                                                <div class="mb-3">
+                                                    <label for="exampleFormControlInput1" class="form-label">Nome do
+                                                        exercício</label>
+                                                    <input type="text" class="form-control" id="form_name_exercicio" placeholder="Ex: Supino">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="exampleFormControlInput1" class="form-label">Grupo muscular</label>
+                                                    <input type="text" class="form-control" id="form_name_grupo" placeholder="Ex: Peito">
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="tema-botao-segundario"
+                                                        data-bs-dismiss="modal">Cancelar</button>
+                                                    <button type="button" class="tema-botao ">Salvar</button>
+                                                </div>
+
+                                            </fieldset>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </fieldset>
+
                     </div>
+
+
+                    <div class="list-right">
+                        <fieldset class="fildset list">
+                            <legend>FICHA DE TREINAMENTO...</legend>
+
+                            <div class="list-header">
+                                <input type="email" class="form-control" id="form_name_exercicio"
+                                    placeholder="Buscar exercicio">
+                             
+                                <!-- Button FICHA DE TREINAMENTO -->
+                                <button type="button" class="tema-botao-black">
+                                    <i class="bi bi-gear-fill"></i>
+                                </button>
+                            </div>
+
+                            <ul class="list-body">
+                                <li class="list-item">
+                                    <div class="item-icon">
+                                        <img src="../../assets/img/treinos/subindo.png" alt="Exercício">
+                                    </div>
+                                    <div class="item-title">
+                                        <span>Supino</span>
+                                        <span>Grupo Muscular: Peito</span>
+                                    </div>
+                                    <div class="item-actions">   
+                                        <button class="btn-action-add"  data-bs-toggle="modal" data-bs-target="#updateExercicioModal" style=" font-size: 16px; " ><i class="bi bi-pencil-square"></i></i></button>
+                                        <button class="btn-action-add bgg-primary"  ><i class="bi bi-x"></i></button>
+                                    </div>
+                                </li>
+                               
+                            </ul>
+                           
+
+                            <!-- modal update Exercício -->
+                            <div class="modal fade" id="updateExercicioModal" data-bs-keyboard="false"
+                                data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel"
+                                aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content modal_container">
+
+                                        <div class="modal-body">
+                                            <fieldset class="fieldset">
+                                                <legend>Modificar de Exercício</legend>
+                                                <div class="row mb-3">
+                                                    <div class="col">
+                                                        <label for="exampleFormControlInput1" class="form-label">Séries x Repetição</label>
+                                                        <input type="text" class="form-control" id="form_series_repeticao" placeholder="Ex: 3x10">
+                                                    </div>
+                                                    <div class="col">
+                                                        <label for="exampleFormControlInput1" class="form-label">Carga (kg)</label>
+                                                        <input type="text" class="form-control"id="form_carga" placeholder="Ex: 10kg">
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-3">
+                                                    <div class="col">
+                                                        <label for="exampleFormControlInput1" class="form-label">Descanso entre as séries</label>
+                                                        <input type="text" class="form-control" id="form_descanso" placeholder="Ex: 1:00">
+                                                    </div>
+                                                    <div class="col">
+                                                       
+                                                    </div>
+                                                  
+                                                </div>
+                                              
+                                           
+                                                <div class="modal-footer">
+                                                    <button type="button" class="tema-botao-segundario"
+                                                        data-bs-dismiss="modal">Cancelar</button>
+                                                    <button type="button" class="tema-botao ">Salvar</button>
+                                                </div>
+
+                                            </fieldset>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </fieldset>
+                    </div>
+
                 </div>
+
+
+
+
                 <!-- FIM MELQUI -->
 
 
@@ -168,7 +295,7 @@
                             <div class="item">
                                 Supino
                                 <button class="btn-add" onclick="adicionarExercicio('Supino')">+</button>
-    
+
                             </div>
                             <!-- Ficha sendo criada -->
                             <div class="ficha">
@@ -186,30 +313,31 @@
                                     <input type="text" id="tipoFicha" placeholder="Tipo de Ficha (A, B, C...)">
                                     <input type="text" id="diasTreino" placeholder="Dias de Treino">
                                     <button onclick="fecharModalFicha()">Salvar</button>
-    
+
                                     <!-- Modal de edição do exercício -->
                                     <div class="modal modal-arthur" id="modalExercicio">
                                         <div class="modal-content">
                                             <h3>Editar Exercício</h3>
-                                            <input type="text" id="seriesReps" placeholder="Séries x Repetições (ex: 3x15)">
+                                            <input type="text" id="seriesReps"
+                                                placeholder="Séries x Repetições (ex: 3x15)">
                                             <input type="text" id="carga" placeholder="Carga (kg)">
                                             <input type="text" id="descanso" placeholder="Descanso (ex: 01:00)">
                                             <button onclick="salvarEdicaoExercicio()">Salvar</button>
                                         </div>
-    
+
                                     </div>
-    
+
                                 </div>
                             </div>
                         </div>
-    
+
                     </div>
                 </div>
 
             </main>
 
 
-            
+
             <script>
                 let ficha = [];
                 let exercicioEditando = null;
@@ -279,8 +407,8 @@
 
                 // Fechar modais ao clicar fora
                 // calsa conflitos com outros modais, então não é recomendado
-               window.onclick = function (event) {
-                //!event.target.classList.contains('modal-arthur') solução temporária para não calsar conflitos com outros modais
+                window.onclick = function (event) {
+                    //!event.target.classList.contains('modal-arthur') solução temporária para não calsar conflitos com outros modais
                     if (event.target.classList.contains('modal-arthur')) {
                         event.target.style.display = "none";
                     }
