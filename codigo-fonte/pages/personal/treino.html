@@ -8,6 +8,7 @@
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/css/gymflow.css">
+    <link rel="stylesheet" href="../../assets/css/page_professor.css">
 
 
     <link href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&display=swap" rel="stylesheet">
@@ -117,7 +118,48 @@
             </header>
 
             <main class="root_body">
-                <h1 class="title">Treino</h1>
+
+
+
+
+                <!-- Button trigger modal -->
+                <button type="button" class="tema-botao" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                    Novo exercicio
+                </button>
+
+                <!-- Modal -->
+                <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false"
+                    tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content modal_container">
+                          
+                            <div class="modal-body">
+                                <fieldset>
+                                    <legend>Cadastro de Exercício</legend>
+                                    <div class="mb-3">
+                                        <label for="exampleFormControlInput1" class="form-label">Nome do exercício</label>
+                                        <input type="email" class="form-control" id="form_name_exercicio">
+                                      </div>
+                                      <div class="mb-3">
+                                        <label for="exampleFormControlInput1" class="form-label">Grupo muscular</label>
+                                        <input type="email" class="form-control" id="form_name_grupo" >
+                                      </div>
+                                      <div class="modal-footer">
+                                        <button type="button" class="tema-botao-segundario" data-bs-dismiss="modal">Cancelar</button>
+                                        <button type="button" class="tema-botao ">Salvar</button>
+                                      </div>
+                                     
+                                </fieldset>
+                              
+                            </div>
+                         
+                        </div>
+                    </div>
+                </div>
+
+
+
+
             </main>
 
             <footer class="root_foot">
