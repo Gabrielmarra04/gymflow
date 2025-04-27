@@ -8,9 +8,10 @@
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/css/gymflow.css">
+    <link rel="stylesheet" href="../../assets/css/page_professor.css">
 
 
-    <link href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&ddisplay=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
@@ -115,11 +116,134 @@
                     </div>
                 </div>
             </header>
-
             <main class="root_body">
-                <h1 class="title">Treino</h1>
             </main>
 
+          <h1 class="cima_text">Criar Ficha de Treino</h1>
+
+<div class="container">
+
+  <!-- Exercícios disponíveis -->
+  <div class="exercicios">
+    <h2>Adicione Exercicios</h2>
+    <div id="lista-exercicios">
+      <div class="item">
+        Supino
+        <button class="btn-add" onclick="adicionarExercicio('Supino')">+</button>
+    
+      </div>
+<!-- Ficha sendo criada -->
+<div class="ficha">
+    <h2>Ficha de Treinamento</h2>
+    <input type="text" id="nomeFicha" placeholder="Nome da ficha...">
+    <button onclick="abrirModalFicha()">Configurar Ficha</button>
+    <div id="ficha-exercicios"></div>
+    <button class="btn-save" onclick="salvarFicha()">Salvar Ficha</button>
+  </div>
+  <!-- Modal de configuração da ficha -->
+<div class="modal" id="modalFicha">
+    <div class="modal-content">
+      <h3>Configurações da Ficha</h3>
+      <input type="text" id="grupoMuscular" placeholder="Grupo Muscular">
+      <input type="text" id="tipoFicha" placeholder="Tipo de Ficha (A, B, C...)">
+      <input type="text" id="diasTreino" placeholder="Dias de Treino">
+      <button onclick="fecharModalFicha()">Salvar</button>
+
+      <!-- Modal de edição do exercício -->
+<div class="modal" id="modalExercicio">
+    <div class="modal-content">
+      <h3>Editar Exercício</h3>
+      <input type="text" id="seriesReps" placeholder="Séries x Repetições (ex: 3x15)">
+      <input type="text" id="carga" placeholder="Carga (kg)">
+      <input type="text" id="descanso" placeholder="Descanso (ex: 01:00)">
+      <button onclick="salvarEdicaoExercicio()">Salvar</button>
+      </div>
+
+    </div>
+
+    </div>
+  </div>
+    </div>
+
+    </div>
+            </div>
+            <script>
+                let ficha = [];
+                let exercicioEditando = null;
+              
+                function adicionarExercicio(nome) {
+                  ficha.push({ nome, seriesReps: '', carga: '', descanso: '' });
+                  atualizarFicha();
+                }
+              
+                function atualizarFicha() {
+                  const container = document.getElementById('ficha-exercicios');
+                  container.innerHTML = '';
+                  ficha.forEach((ex, index) => {
+                    container.innerHTML += `
+                      <div class="item">
+                        ${ex.nome}
+                        <div>
+                          <button class="btn-edit" onclick="editarExercicio(${index})">Editar</button>
+                          <button class="btn-delete" onclick="excluirExercicio(${index})">Excluir</button>
+                        </div>
+                      </div>
+                    `;
+                  });
+                }
+              
+                function excluirExercicio(index) {
+                  ficha.splice(index, 1);
+                  atualizarFicha();
+                }
+              
+                function abrirModalFicha() {
+                  document.getElementById('modalFicha').style.display = 'flex';
+                }
+              
+                function fecharModalFicha() {
+                  document.getElementById('modalFicha').style.display = 'none';
+                }
+              
+                function editarExercicio(index) {
+                  exercicioEditando = index;
+                  const ex = ficha[index];
+                  document.getElementById('seriesReps').value = ex.seriesReps;
+                  document.getElementById('carga').value = ex.carga;
+                  document.getElementById('descanso').value = ex.descanso;
+                  document.getElementById('modalExercicio').style.display = 'flex';
+                }
+              
+                function salvarEdicaoExercicio() {
+                  const seriesReps = document.getElementById('seriesReps').value;
+                  const carga = document.getElementById('carga').value;
+                  const descanso = document.getElementById('descanso').value;
+                  ficha[exercicioEditando] = { ...ficha[exercicioEditando], seriesReps, carga, descanso };
+                  document.getElementById('modalExercicio').style.display = 'none';
+                  atualizarFicha();
+                }
+              
+                function salvarFicha() {
+                  const nome = document.getElementById('nomeFicha').value;
+                  if (!nome || ficha.length === 0) {
+                    alert('Preencha o nome da ficha e adicione exercícios.');
+                    return;
+                  }
+                  console.log('Ficha salva:', { nome, ficha });
+                  alert('Ficha salva com sucesso!');
+                  //salvar no banco ou enviar para backend
+                }
+              
+                // Fechar modais ao clicar fora
+                window.onclick = function(event) {
+                  if (event.target.classList.contains('modal')) {
+                    event.target.style.display = "none";
+                  }
+                }
+              </script>
+         <div>      
+
+            <!--Pé da Pagina-->
             <footer class="root_foot">
                 <span> GYMFLOW - Seu parceiro de treino | <a href="#">📞 Suporte</a> | <a href="#">📜 Termos de
                         Uso</a></span>
@@ -128,7 +252,7 @@
         </div>
 
     </div>
-
+    
     <!-- Bootstrap JS -->
     <script src="../../assets/js/bootstrap.bundle.min.js"></script>
     <!-- JavaScript do Projeto -->

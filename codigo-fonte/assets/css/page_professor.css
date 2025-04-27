@@ -1,0 +1,33 @@
+/* Ediçao de treino  */ 
+.mid_interface {
+width: 600px;
+height: 600px;
+background: #424048;
+border-radius: 20px;
+}
+.Ex_Options {
+    width: 500px;
+    height: 100px;
+    background-color: black;
+    border-radius: 20px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    margin-left: 45px;
+}
+.btn-add {
+ background: #28a745; color: white; 
+}
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; }
+   .modal-content { background: #2b2e34; padding: 20px; border-radius: 8px; min-width: 400px; }
+    .modal input { width: 100%; margin: 5px 0 15px; padding: 8px; }
+    .btn-edit { background: #ffc107; color: black; }
+    .btn-delete { background: #dc3545; color: white; }
+    .exercicios, .ficha { background: #2b2e34; padding: 20px; border-radius: 8px; flex: 1; }
+    .exercicios h2, .ficha h2 { margin-bottom: 10px; }
+    .btn-save { background: #007bff; color: white; margin-top: 20px; width: 100%; }
+    .container { display: flex; gap: 30px; }
+    .item { display: flex; align-items: center; justify-content: space-between; padding: 10px; background: #3a3d45; margin: 5px 0; border-radius: 5px; }
+    button { margin: 5px; padding: 8px 12px; border: none; border-radius: 5px; cursor: pointer; }
+    
+    .cima_text { text-align: center;
+    margin-bottom: -50px; }
