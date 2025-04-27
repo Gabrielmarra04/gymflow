@@ -165,3 +165,42 @@ body {
 .page_root .col-right .root_foot span a {
     color: #E95D2C;
 }
+
+
+/* tema botão  */
+.tema-botao {
+    background-color: #E95D2C;
+    color: #fff;
+    border-radius: 5px;
+    padding: 6px 18px;
+    height: 36px;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background-color 0.3s ease;
+}
+.tema-botao:hover {
+    background-color: #d85b2c;
+}
+.tema-botao:active {
+    background-color: #d85b2c;
+    transform: translateY(1px);
+}
+.tema-botao-segundario {
+    background-color: #D9D9D9;
+    color: #45586c;
+    border-radius: 5px;
+    padding: 6px 18px;
+    height: 36px;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background-color 0.3s ease;
+}
+.tema-botao-segundario:hover {
+    background-color: #d9d9d2;
+}
+.tema-botao-segundario:active {
+    background-color: #d9d9d2;
+    transform: translateY(1px);
+}

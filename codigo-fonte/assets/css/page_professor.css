@@ -1,3 +1,4 @@
+
 /* Ediçao de treino  */ 
 .mid_interface {
 width: 600px;
@@ -31,3 +32,28 @@ border-radius: 20px;
     
     .cima_text { text-align: center;
     margin-bottom: -50px; }
+.modal_container{
+    background-color: #45586C;
+    color: #fff;
+}
+.modal_container fieldset{
+    border: 1px solid;
+    border-radius: 5px;
+    padding: 8px 15px;
+
+}
+.modal_container fieldset legend{
+    float: inherit;
+    width: inherit;
+    margin-left: 10px;
+
+}
+.modal_container .modal-footer{
+   border:0px;
+   padding: 0;
+   
+}
+.modal_container label{
+    margin-bottom: 0.1rem;
+}
+
