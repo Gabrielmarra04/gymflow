@@ -37,7 +37,7 @@ body {
     height: 90%;
     width: 100%;
     border-radius: 10px;
-    background: #424048;
+    background: #45586C;
     /* display: flex; */
     /* flex-direction: column; */
     /* align-items: center; */
@@ -115,7 +115,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: #424048;
+    background-color: #45586C;
     padding: 0 20px;
     height: 65px;
     border-radius: 10px;
