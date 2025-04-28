@@ -129,3 +129,15 @@ document.getElementById('btnSalvarAluno').addEventListener('click', function() {
 
 // Carregar os alunos quando abrir a página
 carregarAlunos();
+
+const modalAluno = document.getElementById('modalAluno');
+
+// Para fechar o modal e resetar o índice de edição evitando o BUG
+modalAluno.addEventListener('hidden.bs.modal', function () {
+  indiceEditando = null; // Resetar ao fechar o modal
+  document.getElementById('btnSalvarAluno').textContent = 'Salvar'; // Voltar botão para "Salvar"
+  
+  // Também pode limpar o formulário se quiser
+  document.querySelectorAll('#modalAluno input').forEach(input => input.value = '');
+  document.querySelectorAll('#modalAluno select').forEach(select => select.selectedIndex = 0);
+});
