@@ -1,3 +1,7 @@
+const alunos = [];
+let indiceEditando = null;
+
+// Função para calcular IMC
 function calcularIMC() {
   const altura = parseFloat(document.getElementById('altura').value.replace(',', '.')) / 100;
   const peso = parseFloat(document.getElementById('peso').value.replace(',', '.'));
@@ -18,40 +22,110 @@ function calcularIMC() {
   document.getElementById('resultadoIMC').value = classificacao;
 }
 
-window.onload = calcularIMC;
+// Função para salvar no localStorage
+function salvarAlunos() {
+  localStorage.setItem('alunos', JSON.stringify(alunos));
+}
 
-const alunos = [];
-
-  document.getElementById('btnSalvarAluno').addEventListener('click', function() {
-    const nome = document.getElementById('nome').value;
-    const genero = document.getElementById('genero').value;
-    const idade = document.getElementById('idade').value;
-    const nivel = document.getElementById('nivel').value;
-    const imc = document.getElementById('resultadoIMC').value;
-
-    // Salvar no array
-    alunos.push({ nome, genero, idade, nivel, imc });
-
-    // Atualizar lista
+// Função para carregar alunos do localStorage
+function carregarAlunos() {
+  const dadosSalvos = localStorage.getItem('alunos');
+  if (dadosSalvos) {
+    alunos.push(...JSON.parse(dadosSalvos));
     renderizarAlunos();
-
-    // Fechar o modal
-    const modal = bootstrap.Modal.getInstance(document.getElementById('modalAluno'));
-    modal.hide();
-
-    // Limpar campos
-    document.querySelectorAll('#modalAluno input').forEach(input => input.value = '');
-    document.querySelectorAll('#modalAluno select').forEach(select => select.selectedIndex = 0);
-  });
-
-  function renderizarAlunos() {
-    const lista = document.getElementById('listaAlunos');
-    lista.innerHTML = '';
-
-    alunos.forEach((aluno, index) => {
-      const li = document.createElement('li');
-      li.className = 'list-group-item';
-      li.textContent = `${aluno.nome} - ${aluno.genero} - ${aluno.idade} anos - ${aluno.nivel} - IMC: ${aluno.imc}`;
-      lista.appendChild(li);
-    });
   }
+}
+
+// Função para renderizar alunos na tela
+function renderizarAlunos() {
+  const lista = document.getElementById('listaAlunos');
+  lista.innerHTML = '';
+
+  alunos.forEach((aluno, index) => {
+    const li = document.createElement('li');
+    li.className = 'list-group-item d-flex justify-content-between align-items-center';
+    li.innerHTML = `
+      ${aluno.nome} - ${aluno.genero} - ${aluno.idade} anos - ${aluno.nivel} - IMC: ${aluno.imc}
+      <div>
+        <button class="btn btn-sm btn-warning me-2" onclick="editarAluno(${index})">Editar</button>
+        <button class="btn btn-sm btn-danger" onclick="excluirAluno(${index})">Excluir</button>
+      </div>
+    `;
+    lista.appendChild(li);
+  });
+}
+
+// Função para excluir aluno
+function excluirAluno(index) {
+  if (confirm('Tem certeza que deseja excluir este aluno?')) {
+    alunos.splice(index, 1);
+    salvarAlunos();
+    renderizarAlunos();
+  }
+}
+
+// Função para editar aluno
+function editarAluno(index) {
+  const aluno = alunos[index];
+
+  document.getElementById('nome').value = aluno.nome;
+  document.getElementById('genero').value = aluno.genero;
+  document.getElementById('idade').value = aluno.idade;
+  document.getElementById('nivel').value = aluno.nivel;
+  document.getElementById('altura').value = aluno.altura || '';
+  document.getElementById('peso').value = aluno.peso || '';
+  document.getElementById('resultadoIMC').value = aluno.imc;
+  document.getElementById('usuario').value = aluno.usuario || '';
+  document.getElementById('senha').value = aluno.senha || '';
+
+  indiceEditando = index;
+
+  // Mudar o texto do botão para "Salvar Edição"
+  document.getElementById('btnSalvarAluno').textContent = 'Salvar Edição';
+
+  const modal = new bootstrap.Modal(document.getElementById('modalAluno'));
+  modal.show();
+}
+
+// Botão Salvar (Cadastrar ou Editar)
+document.getElementById('btnSalvarAluno').addEventListener('click', function() {
+  const nome = document.getElementById('nome').value.trim();
+  const genero = document.getElementById('genero').value;
+  const idade = document.getElementById('idade').value;
+  const nivel = document.getElementById('nivel').value;
+  const altura = document.getElementById('altura').value;
+  const peso = document.getElementById('peso').value;
+  const imc = document.getElementById('resultadoIMC').value;
+  const usuario = document.getElementById('usuario').value.trim();
+  const senha = document.getElementById('senha').value.trim();
+
+  if (!nome || !usuario || !senha) {
+    alert('Preencha Nome, Usuário e Senha.');
+    return;
+  }
+
+  const novoAluno = { nome, genero, idade, nivel, altura, peso, imc, usuario, senha };
+
+  if (indiceEditando !== null) {
+    alunos[indiceEditando] = novoAluno;
+    indiceEditando = null;
+  } else {
+    alunos.push(novoAluno);
+  }
+
+  salvarAlunos();
+  renderizarAlunos();
+
+  const modal = bootstrap.Modal.getInstance(document.getElementById('modalAluno'));
+  modal.hide();
+
+  // Resetar campos
+  document.querySelectorAll('#modalAluno input').forEach(input => input.value = '');
+  document.querySelectorAll('#modalAluno select').forEach(select => select.selectedIndex = 0);
+
+  // Resetar o botão para "Salvar"
+  document.getElementById('btnSalvarAluno').textContent = 'Salvar';
+});
+
+// Carregar os alunos quando abrir a página
+carregarAlunos();
