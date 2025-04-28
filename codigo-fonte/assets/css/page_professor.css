@@ -99,6 +99,14 @@ button {
   color: #fff;
   padding: 0px;
 }
+.modal_container .form-text-erro {
+    opacity: 0;
+    color: #fff;
+    font-size: 15px;
+    margin-top: 5px;
+ 
+    transition: all 0.2s ease-in-out;
+}
 .modal_container fieldset {
   border: 1px solid;
   border-radius: 5px;
@@ -130,7 +138,6 @@ button {
     margin-top: 20px;
     
 }
-
 .list{
  
 }

@@ -128,7 +128,7 @@
                             <legend>TODOS EXERCÍCIOS</legend>
 
                             <div class="list-header">
-                                <input type="email" class="form-control" id="form_name_exercicio"
+                                <input type="text" class="form-control" id=""
                                     placeholder="Buscar exercicio">
                                 <!-- Button novo Exercício -->
                                 <button type="button" class="tema-botao-black" >
@@ -178,10 +178,11 @@
                                                     <label for="exampleFormControlInput1" class="form-label">Grupo muscular</label>
                                                     <input type="text" class="form-control" id="form_name_grupo" placeholder="Ex: Peito">
                                                 </div>
+                                                <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
                                                 <div class="modal-footer">
-                                                    <button type="button" class="tema-botao-segundario"
-                                                        data-bs-dismiss="modal">Cancelar</button>
-                                                    <button type="button" class="tema-botao ">Salvar</button>
+                                                    <button type="button" class="tema-botao-segundario" data-bs-dismiss="modal">Cancelar</button>
+                                                    <button id="fecharModal" data-bs-dismiss="modal" style="display: none;"></button>
+                                                    <button type="button" class="tema-botao" id="salvarExercicio" >Salvar</button>
                                                 </div>
 
                                             </fieldset>
@@ -202,7 +203,7 @@
                             <legend>FICHA DE TREINAMENTO...</legend>
 
                             <div class="list-header">
-                                <input type="email" class="form-control" id="form_name_exercicio"
+                                <input type="text" class="form-control" id=""
                                     placeholder="Buscar exercicio">
                              
                                 <!-- Button FICHA DE TREINAMENTO -->
@@ -230,9 +231,7 @@
                            
 
                             <!-- modal update Exercício -->
-                            <div class="modal fade" id="updateExercicioModal" data-bs-keyboard="false"
-                                data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel"
-                                aria-hidden="true">
+                            <div class="modal fade" id="updateExercicioModal" data-bs-keyboard="false" data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel"  aria-hidden="true">
                                 <div class="modal-dialog">
                                     <div class="modal-content modal_container">
 
@@ -264,7 +263,7 @@
                                                 <div class="modal-footer">
                                                     <button type="button" class="tema-botao-segundario"
                                                         data-bs-dismiss="modal">Cancelar</button>
-                                                    <button type="button" class="tema-botao ">Salvar</button>
+                                                    <button type="button"  class="tema-botao " >Salvar</button>
                                                 </div>
 
                                             </fieldset>
@@ -279,9 +278,6 @@
                     </div>
 
                 </div>
-
-
-
 
                 <!-- FIM MELQUI -->
 
@@ -429,6 +425,8 @@
         <!-- Bootstrap JS -->
         <script src="../../assets/js/bootstrap.bundle.min.js"></script>
         <!-- JavaScript do Projeto -->
+        <script src="../../db/localStorage.js"></script>
+        <script src="../../assets/js/treino.js"></script>
         <script src="../../assets/js/gymflow.js"></script>
 </body>
 
