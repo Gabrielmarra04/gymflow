@@ -1,12 +1,24 @@
-/*  
- CRUD - Create, Read, Update, Delete
-CRUD EXERCICIOS  MELQUI 
-*/
+/**
+ * @file treino.js
+ * @description Este arquivo contém as operações CRUD para gerenciar exercícios no aplicativo GymFlow.
+ * Inclui funcionalidades para criar, ler, atualizar e excluir exercícios, além de atualizar dinamicamente a interface do usuário.
+ * 
+ * @author Melqui
+ *
+ * @requires GymFlowStorage - Classe de armazenamento personalizada para gerenciar os dados do aplicativo.
+ * @requires bootstrap.Modal - Biblioteca de modais do Bootstrap para manipulação de modais.
+ * 
+ * @see https://getbootstrap.com/docs/5.0/components/modal/ - Documentação do Modal do Bootstrap
+ * 
+ * @todo Adicionar tratamento de erros para operações no banco de dados.
+ * @todo Refatorar código repetitivo em funções reutilizáveis.
+ * @todo Melhorar a acessibilidade para interações com modais.
+ */
+
+
+
 
 let db = new GymFlowStorage("gymflow"); // Cria uma nova instância do banco de dados
-
-
-
 
 novoExercicioModal = document.getElementById('novoExercicioModal'); // Seleciona o modal de novo exercício
 /* salvar exercicio */
@@ -38,7 +50,7 @@ document.querySelector("#salvarExercicio").addEventListener("click", function ()
     }
 })
 
-// evento para monitorar o modal com id updateExercicioModal e capturar o data-id do botão que o disparou
+// Evento para monitorar o modal com id updateExercicioModal e capturar o data-id do botão que o disparou
 const updateExercicioModal = document.getElementById('updateExercicioModal');
 updateExercicioModal.addEventListener('show.bs.modal', function (event) {
     // O botão que disparou o modal
@@ -83,8 +95,19 @@ document.querySelector("#atualizarExercicio").addEventListener("click", function
         bootstrap.Modal.getInstance(updateExercicioModal).hide();
        // document.getElementById('fecharModal').click();
         showListaExercicios(); // Atualiza a lista de exercícios exibida
+        showListaExerciciosFicha()
     }
 })
+
+/* Deletar exercicio */
+function deleteExercicio(id) {
+    if (confirm("Você tem certeza que deseja excluir este exercício?")) { // Confirmação antes de excluir
+        db.delete("exercicios", id); // Chama a função de exclusão do banco de dados
+        showListaExercicios(); // Atualiza a lista de exercícios exibida
+        showListaExerciciosFicha()
+        alert("Exercício excluído com sucesso!"); // Exibe mensagem de sucesso      
+    }
+}
 
 function showListaExercicios() {
 
@@ -153,6 +176,5 @@ showListaExerciciosFicha(); // Chama a função para exibir a lista de exercíci
 showListaExercicios(); // Chama a função para exibir a lista de exercícios ao carregar a página
 
 /*  
- CRUD - Create, Read, Update, Delete
-FIM CRUD EXERCICIOS  MELQUI 
-*/
+ * FIM CRUD EXERCÍCIOS - Código desenvolvido por Melqui
+ */
