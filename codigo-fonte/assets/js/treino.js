@@ -6,9 +6,9 @@ CRUD EXERCICIOS  MELQUI
 let db = new GymFlowStorage("gymflow"); // Cria uma nova instância do banco de dados
 
 
-showListaExercicios(); // Chama a função para exibir a lista de exercícios ao carregar a página
 
 
+novoExercicioModal = document.getElementById('novoExercicioModal'); // Seleciona o modal de novo exercício
 /* salvar exercicio */
 document.querySelector("#salvarExercicio").addEventListener("click", function () {
 
@@ -31,8 +31,8 @@ document.querySelector("#salvarExercicio").addEventListener("click", function ()
         form_name_grupo.value = ""; // Limpa o campo de entrada
         alert("Exercício salvo com sucesso!");
         // Fecha o modal
-        //bootstrap.Modal.getInstance(modal).hide(); // Fecha o modal de adicionar exercício
-        //document.getElementById('fecharModal').click();
+        bootstrap.Modal.getInstance(novoExercicioModal).hide(); // Fecha o modal de adicionar exercício
+       
         showListaExercicios(); // Atualiza a lista de exercícios exibida
 
     }
@@ -150,6 +150,8 @@ function showListaExerciciosFicha() {
 
 }
 showListaExerciciosFicha(); // Chama a função para exibir a lista de exercícios ao carregar a página
+showListaExercicios(); // Chama a função para exibir a lista de exercícios ao carregar a página
+
 /*  
  CRUD - Create, Read, Update, Delete
 FIM CRUD EXERCICIOS  MELQUI 
