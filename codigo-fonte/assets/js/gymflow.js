@@ -1,14 +1,255 @@
+document.addEventListener('DOMContentLoaded', function() {
+    // Elementos do DOM
+    const elements = {
+        openBtn: document.getElementById('openVideoForm'),
+        closeBtn: document.getElementById('closeVideoForm'),
+        modal: document.getElementById('videoFormModal'),
+        form: document.getElementById('videoForm'),
+        videoContainer: document.getElementById('videoContainer'),
+        titleInput: document.getElementById('videoTitle'),
+        urlInput: document.getElementById('videoUrl'),
+        fileInput: document.getElementById('videoFile')
+    };
+
+    // Inicialização
+    init();
+
+    function init() {
+        setupEventListeners();
+        loadVideos();
+    }
+
+    function setupEventListeners() {
+        // Modal
+        elements.openBtn.addEventListener('click', openModal);
+        elements.closeBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', outsideClick);
+
+        // Formulário
+        elements.form.addEventListener('submit', handleFormSubmit);
+    }
+
+    function openModal() {
+        elements.modal.style.display = 'block';
+        elements.titleInput.focus();
+    }
+
+    function closeModal() {
+        elements.modal.style.display = 'none';
+        elements.form.reset();
+    }
+
+    function outsideClick(e) {
+        if (e.target === elements.modal) {
+            closeModal();
+        }
+    }
+
+    function loadVideos() {
+        const savedVideos = getVideosFromStorage();
+        
+        // Limpa o container antes de recarregar
+        elements.videoContainer.innerHTML = '';
+        
+        if (savedVideos.length === 0) {
+            elements.videoContainer.innerHTML = '<p>Nenhum vídeo cadastrado ainda.</p>';
+            return;
+        }
+
+        // Ordena por timestamp (mais recente primeiro)
+        savedVideos.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        
+        // Renderiza cada vídeo
+        savedVideos.forEach(video => {
+            try {
+                renderVideo(video);
+            } catch (error) {
+                console.error('Erro ao renderizar vídeo:', video, error);
+            }
+        });
+    }
+
+    function getVideosFromStorage() {
+        try {
+            return JSON.parse(localStorage.getItem('videos')) || [];
+        } catch (error) {
+            console.error('Erro ao carregar vídeos do localStorage:', error);
+            return [];
+        }
+    }
+
+    async function handleFormSubmit(e) {
+        e.preventDefault();
+        
+        const videoData = await getVideoData();
+        if (!videoData) return;
+
+        saveVideo(videoData);
+        renderVideo(videoData);
+        
+        closeModal();
+    }
+
+    async function getVideoData() {
+        const title = elements.titleInput.value.trim();
+        if (!title) {
+            alert('Por favor, insira um título para o vídeo');
+            elements.titleInput.focus();
+            return null;
+        }
+
+        if (elements.urlInput.value) {
+            return createVideoDataObject('url', title, elements.urlInput.value);
+        }
+        
+        if (elements.fileInput.files[0]) {
+            const file = elements.fileInput.files[0];
+            return createVideoDataObject('file', title, URL.createObjectURL(file), file.name);
+        }
+        
+        alert('Por favor, insira uma URL ou selecione um arquivo');
+        return null;
+    }
+
+    function createVideoDataObject(type, title, src, filename = null) {
+        return {
+            type,
+            title,
+            src,
+            filename,
+            id: Date.now().toString(),
+            timestamp: new Date().toISOString()
+        };
+    }
+
+    function saveVideo(videoData) {
+        const videos = getVideosFromStorage();
+        videos.unshift(videoData); // Adiciona no início do array
+        localStorage.setItem('videos', JSON.stringify(videos));
+    }
+
+    function renderVideo(videoData) {
+        const videoCard = createVideoCardElement(videoData);
+        elements.videoContainer.prepend(videoCard);
+        
+        // Adiciona evento para remover vídeo
+        const deleteBtn = videoCard.querySelector('.delete-btn');
+        deleteBtn.addEventListener('click', () => handleDeleteVideo(videoData.id, videoCard));
+    }
+
+    function createVideoCardElement(videoData) {
+        const videoCard = document.createElement('div');
+        videoCard.className = 'video-card';
+        videoCard.dataset.id = videoData.id;
+        
+        const videoElement = document.createElement('div');
+        videoElement.className = 'video-wrapper';
+        videoElement.innerHTML = createVideoContent(videoData);
+        
+        const videoInfo = document.createElement('div');
+        videoInfo.className = 'video-info';
+        videoInfo.innerHTML = createVideoInfoContent(videoData);
+        
+        videoCard.append(videoElement, videoInfo);
+        return videoCard;
+    }
+
+    function createVideoContent(videoData) {
+        if (videoData.type === 'url') {
+            const youtubeId = getYouTubeId(videoData.src);
+            if (youtubeId) {
+                return `
+                    <iframe src="https://www.youtube.com/embed/${youtubeId}" 
+                            frameborder="0" 
+                            allowfullscreen
+                            title="${videoData.title}"></iframe>
+                `;
+            }
+            return `
+                <video controls>
+                    <source src="${videoData.src}" type="video/mp4">
+                    Seu navegador não suporta vídeos HTML5.
+                </video>
+            `;
+        }
+        
+        return `
+            <video controls>
+                <source src="${videoData.src}" type="video/${getVideoType(videoData.filename)}">
+                Seu navegador não suporta vídeos HTML5.
+            </video>
+        `;
+    }
+
+    function createVideoInfoContent(videoData) {
+        const date = new Date(videoData.timestamp);
+        const formattedDate = date.toLocaleDateString('pt-BR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+        
+        return `
+            <h3>${videoData.title}</h3>
+            ${videoData.filename ? `<p>Arquivo: ${videoData.filename}</p>` : ''}
+            <p><small>Adicionado em: ${formattedDate}</small></p>
+            <button class="delete-btn" data-id="${videoData.id}">
+                <i class="bi bi-trash"></i> Remover
+            </button>
+        `;
+    }
+
+    function handleDeleteVideo(videoId, videoCard) {
+        if (confirm('Tem certeza que deseja remover este vídeo?')) {
+            removeVideo(videoId);
+            videoCard.remove();
+            
+            // Atualiza a mensagem se não houver mais vídeos
+            if (elements.videoContainer.children.length === 0) {
+                elements.videoContainer.innerHTML = '<p>Nenhum vídeo cadastrado ainda.</p>';
+            }
+        }
+    }
+
+    function removeVideo(videoId) {
+        let videos = getVideosFromStorage();
+        const videoIndex = videos.findIndex(v => v.id === videoId);
+        
+        if (videoIndex !== -1) {
+            const videoToRemove = videos[videoIndex];
+            if (videoToRemove.type === 'file') {
+                URL.revokeObjectURL(videoToRemove.src);
+            }
+            
+            videos.splice(videoIndex, 1);
+            localStorage.setItem('videos', JSON.stringify(videos));
+        }
+    }
+
+    // Helper functions
+    function getYouTubeId(url) {
+        if (!url) return null;
+        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+        const match = url.match(regExp);
+        return (match && match[2].length === 11) ? match[2] : null;
+    }
+
+    function getVideoType(filename) {
+        if (!filename) return 'mp4';
+        const extension = filename.split('.').pop().toLowerCase();
+        return extension === 'webm' ? 'webm' : 'mp4';
+    }
+});
+
+// Função para alternar visibilidade de senha (se necessário)
 function togglePassword() {
     const passwordInput = document.getElementById('floatingPassword');
     const toggleIcon = document.getElementById('toggleIcon');
     
-    if (passwordInput.type === 'password') {
-        passwordInput.type = 'text';
-        toggleIcon.classList.remove('bi-eye');
-        toggleIcon.classList.add('bi-eye-slash');
-    } else {
-        passwordInput.type = 'password';
-        toggleIcon.classList.remove('bi-eye-slash');
-        toggleIcon.classList.add('bi-eye');
-    }
+    const isPassword = passwordInput.type === 'password';
+    passwordInput.type = isPassword ? 'text' : 'password';
+    toggleIcon.classList.toggle('bi-eye', !isPassword);
+    toggleIcon.classList.toggle('bi-eye-slash', isPassword);
 }
