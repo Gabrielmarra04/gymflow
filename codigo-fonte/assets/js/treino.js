@@ -11,60 +11,82 @@ showListaExercicios(); // Chama a função para exibir a lista de exercícios ao
 
 /* salvar exercicio */
 document.querySelector("#salvarExercicio").addEventListener("click", function () {
-    
+
     let form_name_exercicio = document.querySelector("#form_name_exercicio");
     let form_name_grupo = document.querySelector("#form_name_grupo");
 
     if (form_name_exercicio.value == "" || form_name_grupo.value == "") {
-       
+
         document.querySelector('.form-text-erro').style.opacity = "1"; // Exibe o erro
-        setTimeout(function() {
-            document.querySelector('.form-text-erro').style.opacity = "0"; 
+        setTimeout(function () {
+            document.querySelector('.form-text-erro').style.opacity = "0";
         }, 2000);
-      
-      
+
+
     }
     else {
-    
-        db.insert("exercicios", { nome: form_name_exercicio.value, grupo: form_name_grupo.value  }); 
+
+        db.insert("exercicios", { nome: form_name_exercicio.value, grupo: form_name_grupo.value });
         form_name_exercicio.value = ""; // Limpa o campo de entrada
         form_name_grupo.value = ""; // Limpa o campo de entrada
-        alert("Exercício salvo com sucesso!"); 
-        document.getElementById('fecharModal').click();
+        alert("Exercício salvo com sucesso!");
+        // Fecha o modal
+        //bootstrap.Modal.getInstance(modal).hide(); // Fecha o modal de adicionar exercício
+        //document.getElementById('fecharModal').click();
         showListaExercicios(); // Atualiza a lista de exercícios exibida
- 
+
     }
 })
 
+// evento para monitorar o modal com id updateExercicioModal e capturar o data-id do botão que o disparou
+const updateExercicioModal = document.getElementById('updateExercicioModal');
+updateExercicioModal.addEventListener('show.bs.modal', function (event) {
+    // O botão que disparou o modal
+    const button = event.relatedTarget;
+    // Obtém o ID do exercício a partir do atributo data-id
+    const exercicioId = button.getAttribute('data-id');
+
+    // Busca os dados do exercício no banco de dados (exemplo)
+    const exercicio = db.get("exercicios").find(ex => ex.id == exercicioId); // Encontra o exercício correspondente ao ID  
+    
+    document.querySelector("#form_id_exercicio").value = exercicio.id; // Preenche o campo oculto com o ID do exercício
+    document.querySelector("#form_name_exercicio").value = exercicio.nome || ''; // Preenche o campo de nome do exercício
+    document.querySelector("#form_series_repeticao").value = exercicio.series_repeticao || ''; // Preenche o campo de séries e repetições
+    document.querySelector("#form_carga").value = exercicio.carga || ''; // Preenche o campo de carga
+    document.querySelector("#form_descanso").value = exercicio.descanso || ''; // Preenche o campo de descanso 
+
+});
+
 /* Atualizar exercicio */
 document.querySelector("#atualizarExercicio").addEventListener("click", function () {
-    
+    let form_id_exercicio = document.querySelector("#form_id_exercicio").value; // Obtém o ID do exercício a ser atualizado
     let form_series_repeticao = document.querySelector("#form_series_repeticao");
     let form_carga = document.querySelector("#form_carga");
     let form_descanso = document.querySelector("#form_descanso");
 
     if (form_series_repeticao.value == "" || form_carga.value == "" || form_descanso.value == "") {
-       
+
         document.querySelector('.form-text-erro').style.opacity = "1"; // Exibe o erro
-        setTimeout(function() {
-            document.querySelector('.form-text-erro').style.opacity = "0"; 
+        setTimeout(function () {
+            document.querySelector('.form-text-erro').style.opacity = "0";
         }, 2000);
-      
-      
+
+
     }
     else {
-       
-        db.update("exercicios", 1, { series_repeticao: form_series_repeticao.value, carga : form_carga.value, descanso: form_descanso.value }); 
-        form_series_repeticao.value = ""; 
-        form_carga.value = ""; 
-        form_descanso.value = ""; 
-        alert("Exercício salvo com sucesso!"); 
-        document.getElementById('fecharModal').click();
+
+        db.update("exercicios", form_id_exercicio, { series_repeticao: form_series_repeticao.value, carga: form_carga.value, descanso: form_descanso.value });
+        form_series_repeticao.value = "";
+        form_carga.value = "";
+        form_descanso.value = "";
+        alert("Exercício salvo com sucesso!");
+        bootstrap.Modal.getInstance(updateExercicioModal).hide();
+       // document.getElementById('fecharModal').click();
         showListaExercicios(); // Atualiza a lista de exercícios exibida
     }
 })
 
-function showListaExercicios () {
+function showListaExercicios() {
 
     let listaExercicios = db.get("exercicios"); // Obtém a lista de exercícios do banco de dados
     let tabela = document.querySelector("#lista-exercicios"); // Seleciona a tabela onde os exercícios serão exibidos
@@ -97,7 +119,7 @@ function showListaExercicios () {
         });
     }
 }
-function showListaExerciciosFicha () {
+function showListaExerciciosFicha() {
 
     let listaExercicios = db.get("exercicios"); // Obtém a lista de exercícios do banco de dados
     let tabela = document.querySelector("#lista-exercicios-ficha"); // Seleciona a tabela onde os exercícios serão exibidos
@@ -118,14 +140,14 @@ function showListaExerciciosFicha () {
                     <span>Grupo Muscular: ${exercicio.grupo}</span>
                 </div>
                 <div class="item-actions">
-                  <button class="btn-action-add"  data-bs-toggle="modal" data-bs-target="#updateExercicioModal" style=" font-size: 16px; " ><i class="bi bi-pencil-square"></i></i></button>
+                  <button class="btn-action-add"  data-bs-toggle="modal" data-bs-target="#updateExercicioModal" data-id="${exercicio.id}"  style=" font-size: 16px; " ><i class="bi bi-pencil-square"></i></i></button>
                   <button class="btn-action-add bgg-primary"  ><i class="bi bi-x"></i></button>
                 </div>
             `; // Adiciona os dados do exercício ao item de lista
             tabela.appendChild(li); // Adiciona o item de lista à tabela
         });
     }
- 
+
 }
 showListaExerciciosFicha(); // Chama a função para exibir a lista de exercícios ao carregar a página
 /*  
