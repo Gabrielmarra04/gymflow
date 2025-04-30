@@ -11,7 +11,7 @@ class GymFlowStorage {
     }
 
     get(tabela){
-       return this.db[tabela]
+       return this.db[tabela] || []; // Retorna os dados da tabela especificada ou um array vazio se a tabela não existir
     }
     insert(tabela, dados) {
       

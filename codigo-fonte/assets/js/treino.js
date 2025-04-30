@@ -176,5 +176,5 @@ showListaExerciciosFicha(); // Chama a função para exibir a lista de exercíci
 showListaExercicios(); // Chama a função para exibir a lista de exercícios ao carregar a página
 
 /*  
- * FIM CRUD EXERCÍCIOS - Código desenvolvido por Melqui
+ * FIM CRUD EXERCÍCIOS - Melqui
  */
