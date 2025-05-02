@@ -1,0 +1,90 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+.container.page_root {
+  display: flex;
+  height: 100vh;
+}
+
+.col-right {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.root_body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.root_body .text-end {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+  padding: 30px 10px 0px 10px;
+}
+
+.col-right .root_body .btn-primary {
+  background-color: #E95D2C;
+  color: #fff;
+  border-radius: 5px;
+  padding: 6px 18px;
+  height: 36px;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  transition: background-color 0.3s ease;
+}
+
+.root_body .modal-dialog .modal-content {
+  color: #fff;
+  background-color: rgb(69, 88, 108);
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+}
+
+.root_body .modal-dialog .modal-content .modal-title {
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.root_body .modal-dialog .modal-content .imc-box {
+  border: 1px solid #ffffff80;
+  border-radius: 8px;
+  padding: 15px;
+  background-color: rgb(69, 88, 108);
+  color: #ffffff;
+}
+
+.row .col-md-6 {
+  margin-bottom: 1rem;
+}
+
+.btn-save {
+  background-color: #f97316;
+  color: #fff;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: none;
+}
+
+.btn-save:hover {
+  background-color: #ea580c;
+}
+
+.modal-content {
+  margin: auto;
+  max-width: 800px;
+}
+
+.button-container {
+  display: flex;
+  justify-content: right;
+  align-items: right;
+}

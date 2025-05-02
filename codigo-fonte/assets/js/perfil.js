@@ -82,6 +82,7 @@ function editarAluno(index) {
 
   // Mudar o texto do botão para "Salvar Edição"
   document.getElementById('btnSalvarAluno').textContent = 'Salvar Edição';
+  document.getElementById('modalAlunoLabel').textContent = ('Editar Aluno');
 
   const modal = new bootstrap.Modal(document.getElementById('modalAluno'));
   modal.show();
