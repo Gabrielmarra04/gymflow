@@ -77,7 +77,7 @@
 | RF-07  | O sistema deve permitir o personal trainer agrupar alunos por categorias (ex.: iniciantes, avançados)  | Média  |
 | RF-08  | O sistema deve incluir vídeos ou GIFS sobre como executar os treinos  | Alta |
 | RF-09  | Envio de alertas configuráveis para lembretes de treino, atualizações de performance e mensagens motivacionais  | Média |
-| RF-10  | O site deve permitir que novos usuários se cadastrem, fornecendo informações como: Nome, E-mail, telefone, data de nascimento, Gênero, Endereço...  | Alta |
+| RF-10  | O site deve permitir que novos usuários se cadastrem, fornecendo informações como: Nome, idade, gênero, altura, peso...  | Alta |
 
 \*\*Prioridade: Alta / Média / Baixa.
 
