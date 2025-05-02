@@ -42,18 +42,27 @@ function renderizarAlunos() {
   lista.innerHTML = '';
 
   alunos.forEach((aluno, index) => {
-    const li = document.createElement('li');
-    li.className = 'list-group-item d-flex justify-content-between align-items-center';
-    li.innerHTML = `
-      ${aluno.nome} - ${aluno.genero} - ${aluno.idade} anos - ${aluno.nivel} - IMC: ${aluno.imc}
-      <div>
+    const tr = document.createElement('tr');
+
+    tr.innerHTML = `
+      <td class="text-start fw-semibold">${aluno.nome}</td>
+      <td class="text-uppercase">${aluno.genero}</td>
+      <td>${aluno.nivel}</td>
+      <td>${aluno.idade} Anos</td>
+      <td>${aluno.imc}</td>
+      <td>
         <button class="btn btn-sm btn-warning me-2" onclick="editarAluno(${index})">Editar</button>
-        <button class="btn btn-sm btn-danger" onclick="excluirAluno(${index})">Excluir</button>
-      </div>
+        <button class="btn btn-sm btn-danger" onclick="excluirAluno(${index})">
+          <i class="bi-trash"></i>
+        </button>
+      </td>
+
     `;
-    lista.appendChild(li);
+
+    lista.appendChild(tr);
   });
 }
+
 
 // Função para excluir aluno
 function excluirAluno(index) {

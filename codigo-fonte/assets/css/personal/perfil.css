@@ -92,3 +92,24 @@ body {
   justify-content: right;
   align-items: right;
 }
+
+.table {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.table thead th {
+  background-color: #2f3f51;
+  color: #fff;
+  padding: 12px;
+}
+
+.table tbody tr {
+  background-color: #2f3f51;
+  border-radius: 8px;
+}
+
+.table td {
+  padding: 16px;
+  background-color: #1A2730;
+}
