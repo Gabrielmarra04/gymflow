@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/css/gymflow.css">
     <link rel="stylesheet" href="../../assets/css/page_professor.css">
-
+    <!-- apagar ref acima apos mudar conteudo para a pasta abaixo -->
+    <link rel="stylesheet" href="../../assets/css/personal/treino.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -128,10 +129,9 @@
                             <legend>TODOS EXERCÍCIOS</legend>
 
                             <div class="list-header">
-                                <input type="text" class="form-control" id=""
-                                    placeholder="Buscar exercicio">
+                                <input type="text" class="form-control" id="" placeholder="Buscar exercicio">
                                 <!-- Button novo Exercício -->
-                                <button type="button" class="tema-botao-black" >
+                                <button type="button" class="tema-botao-black">
                                     <i class="bi bi-funnel"></i>
                                 </button>
                                 <!-- Button novo Exercício -->
@@ -142,7 +142,7 @@
                             </div>
 
                             <ul class="list-body" id="lista-exercicios">
-                                <li class="list-item" >
+                                <li class="list-item">
                                     <div class="item-icon">
                                         <img src="../../assets/img/treinos/subindo.png" alt="Exercício">
                                     </div>
@@ -151,13 +151,14 @@
                                         <span>Grupo Muscular: Peito</span>
                                     </div>
                                     <div class="item-actions">
-                                        <button class="btn-action-add bgg-primary " style=" font-size: 16px; " ><i class="bi bi-trash3"></i></button>
-                                        <button class="btn-action-add  " ><i class="bi bi-plus"></i></button>
+                                        <button class="btn-action-add bgg-primary " style=" font-size: 16px; "><i
+                                                class="bi bi-trash3"></i></button>
+                                        <button class="btn-action-add  "><i class="bi bi-plus"></i></button>
                                     </div>
                                 </li>
-                               
+
                             </ul>
-                           
+
 
                             <!-- modal novo Exercício -->
                             <div class="modal fade" id="novoExercicioModal" data-bs-keyboard="false"
@@ -172,17 +173,22 @@
                                                 <div class="mb-3">
                                                     <label for="exampleFormControlInput1" class="form-label">Nome do
                                                         exercício</label>
-                                                    <input type="text" class="form-control" id="form_name_exercicio" placeholder="Ex: Supino">
+                                                    <input type="text" class="form-control" id="form_name_exercicio"
+                                                        placeholder="Ex: Supino">
                                                 </div>
                                                 <div class="mb-3">
-                                                    <label for="exampleFormControlInput1" class="form-label">Grupo muscular</label>
-                                                    <input type="text" class="form-control" id="form_name_grupo" placeholder="Ex: Peito">
+                                                    <label for="exampleFormControlInput1" class="form-label">Grupo
+                                                        muscular</label>
+                                                    <input type="text" class="form-control" id="form_name_grupo"
+                                                        placeholder="Ex: Peito">
                                                 </div>
                                                 <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
                                                 <div class="modal-footer">
-                                                    <button type="button" class="tema-botao-segundario" data-bs-dismiss="modal">Cancelar</button>
-                                                 
-                                                    <button type="button" class="tema-botao" id="salvarExercicio" >Salvar</button>
+                                                    <button type="button" class="tema-botao-segundario"
+                                                        data-bs-dismiss="modal">Cancelar</button>
+
+                                                    <button type="button" class="tema-botao"
+                                                        id="salvarExercicio">Salvar</button>
                                                 </div>
 
                                             </fieldset>
@@ -203,9 +209,8 @@
                             <legend>FICHA DE TREINAMENTO...</legend>
 
                             <div class="list-header">
-                                <input type="text" class="form-control" id=""
-                                    placeholder="Buscar exercicio">
-                             
+                                <input type="text" class="form-control" id="" placeholder="Buscar exercicio">
+
                                 <!-- Button FICHA DE TREINAMENTO -->
                                 <button type="button" class="tema-botao-black">
                                     <i class="bi bi-gear-fill"></i>
@@ -221,17 +226,21 @@
                                         <span>Supino</span>
                                         <span>Grupo Muscular: Peito</span>
                                     </div>
-                                    <div class="item-actions">   
-                                        <button class="btn-action-add"  data-bs-toggle="modal" data-bs-target="#updateExercicioModal" style=" font-size: 16px; " ><i class="bi bi-pencil-square"></i></i></button>
-                                        <button class="btn-action-add bgg-primary"  ><i class="bi bi-x"></i></button>
+                                    <div class="item-actions">
+                                        <button class="btn-action-add" data-bs-toggle="modal"
+                                            data-bs-target="#updateExercicioModal" style=" font-size: 16px; "><i
+                                                class="bi bi-pencil-square"></i></i></button>
+                                        <button class="btn-action-add bgg-primary"><i class="bi bi-x"></i></button>
                                     </div>
                                 </li>
-                               
+
                             </ul>
-                           
+
 
                             <!-- modal update Exercício -->
-                            <div class="modal fade" id="updateExercicioModal" data-bs-keyboard="false" data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel"  aria-hidden="true">
+                            <div class="modal fade" id="updateExercicioModal" data-bs-keyboard="false"
+                                data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel"
+                                aria-hidden="true">
                                 <div class="modal-dialog">
                                     <div class="modal-content modal_container">
 
@@ -241,30 +250,37 @@
                                                 <input type="hidden" id="form_id_exercicio" value="">
                                                 <div class="row mb-3">
                                                     <div class="col">
-                                                        <label for="exampleFormControlInput1" class="form-label">Séries x Repetição</label>
-                                                        <input type="text" class="form-control" id="form_series_repeticao" placeholder="Ex: 3x10">
+                                                        <label for="exampleFormControlInput1" class="form-label">Séries
+                                                            x Repetição</label>
+                                                        <input type="text" class="form-control"
+                                                            id="form_series_repeticao" placeholder="Ex: 3x10">
                                                     </div>
                                                     <div class="col">
-                                                        <label for="exampleFormControlInput1" class="form-label">Carga (kg)</label>
-                                                        <input type="text" class="form-control"id="form_carga" placeholder="Ex: 10kg">
+                                                        <label for="exampleFormControlInput1" class="form-label">Carga
+                                                            (kg)</label>
+                                                        <input type="text" class="form-control" id="form_carga"
+                                                            placeholder="Ex: 10kg">
                                                     </div>
                                                 </div>
                                                 <div class="row mb-3">
                                                     <div class="col">
-                                                        <label for="exampleFormControlInput1" class="form-label">Descanso entre as séries</label>
-                                                        <input type="text" class="form-control" id="form_descanso" placeholder="Ex: 1:00">
+                                                        <label for="exampleFormControlInput1"
+                                                            class="form-label">Descanso entre as séries</label>
+                                                        <input type="text" class="form-control" id="form_descanso"
+                                                            placeholder="Ex: 1:00">
                                                     </div>
                                                     <div class="col">
-                                                       
+
                                                     </div>
-                                                  
+
                                                 </div>
-                                                <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>                                              
-                                           
+                                                <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
+
                                                 <div class="modal-footer">
                                                     <button type="button" class="tema-botao-segundario"
                                                         data-bs-dismiss="modal">Cancelar</button>
-                                                    <button type="button"  class="tema-botao " id="atualizarExercicio">Salvar</button>
+                                                    <button type="button" class="tema-botao "
+                                                        id="atualizarExercicio">Salvar</button>
                                                 </div>
 
                                             </fieldset>
