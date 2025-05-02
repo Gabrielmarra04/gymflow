@@ -1,44 +1,42 @@
 # Programação de Funcionalidades
 
-Implementação da aplicação descritas por meio dos requisitos codificados. 
+### Tela de cadastro de Aluno (RF-07 ; RF-10)
 
-[Utilize a estrutura abaixo para cada funcionalidade entregue na etapa]
+Responsável: Gabriel Yuri 
 
-### Título da funcionalidade
+Lista de Alunos cadastrados com possibilidade de Cadastro de novos alunos, edição e exclusão
 
-[Adicione imagem da funcionalidade/tela]
+Exemplo da telas:
 
+
+- Lista dos Alunos cadastrados 
+
+
+![image](https://github.com/user-attachments/assets/c80df178-658c-44c7-9f86-e72b5f7ff3a9)
+
+- Edição do Aluno
+
+
+![image](https://github.com/user-attachments/assets/c39fe84e-0c95-4fdb-9f1f-faad58d62070)
+
+- Cadastro de Aluno
+
+
+![image](https://github.com/user-attachments/assets/bbfeceae-8b08-40c8-bef5-7c0a8fb58daa)
 
 #### Requisito atendido
 
-[RF-X: adicione a descrição do requisito atendido]
+- RF-07: O sistema deve permitir o personal trainer agrupar alunos por categorias (ex.: iniciantes, avançados)
+
+- RF-10: O site deve permitir o cadastro de novos alunos, fornecendo informações como: Nome, idade, gênero, altura, peso...
 
 
 #### Artefatos da funcionalidade
 
-[Adicione os nomes dos arquivos relacionados ao desenvolvimento da funcionalidade]
+- perfil.js
+- perfil.css
+- perfil.html
 
+<hr>
 
-#### Estrutura de Dados
-
-[Caso exista estrutura de dados, adicione aqui]
-
-
-#### Instruções de acesso
-
-[Adicione as orientações de acesso à funcionalidade]
-
-
-#### Responsável
-
-[Adicione nome do responsável pelo desenvolvimento da funcionalidade]
-
-
-
-
-> **Links Úteis**:
-> - [Trabalhando com HTML5 Local Storage e JSON](https://www.devmedia.com.br/trabalhando-com-html5-local-storage-e-json/29045)
-> - [JSON Tutorial](https://www.w3resource.com/JSON)
-> - [JSON - Introduction (W3Schools)](https://www.w3schools.com/js/js_json_intro.asp)
-> - [JSON Tutorial (TutorialsPoint)](https://www.tutorialspoint.com/json/index.htm)
-
+### Tela realizada x (RF-xx ; RF-xx)
