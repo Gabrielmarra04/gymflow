@@ -155,61 +155,64 @@
                                             <option>Avançado</option>
                                         </select>
                                     </div>
-                            </form>
-                        </div>
-                        <!-- calcular IMC -->
-                        <div class="imc-box mt-4">
-                            <h6>IMC</h6>
-                            <div class="row mb-3">
-                                <div class="col-md-3">
-                                    <label class="form-label">Altura</label>
-                                    <input type="number" class="form-control" id="altura" placeholder="cm"
-                                        oninput="calcularIMC()">
-                                </div>
-                                <div class="col-md-3">
-                                    <label class="form-label">Peso</label>
-                                    <input type="number" class="form-control" id="peso" placeholder="kg"
-                                        oninput="calcularIMC()">
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="form-label">Seu IMC</label>
-                                    <input type="text" class="form-control" id="resultadoIMC" disabled>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- usuario e senha -->
-                        <div class="row mb-3 mt-4">
-                            <div class="col-md-6">
-                                <label class="form-label">Usuário</label>
-                                <input type="text" class="form-control" id="usuario" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Senha</label>
-                                <input type="password" class="form-control" id="senha" required>
-                            </div>
-                        </div>
 
-                        <div class="button-container mt-4">
-                            <div>
-                                <button class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
-                                <button type="button" class="btn btn-save" id="btnSalvarAluno">Salvar</button>
-                            </div>
+                                </div>
+                                <!-- calcular IMC -->
+                                <div class="imc-box mt-4">
+                                    <h6>IMC</h6>
+                                    <div class="row mb-3">
+                                        <div class="col-md-3">
+                                            <label class="form-label">Altura</label>
+                                            <input type="number" class="form-control" id="altura" placeholder="cm"
+                                                oninput="calcularIMC()">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label">Peso</label>
+                                            <input type="number" class="form-control" id="peso" placeholder="kg"
+                                                oninput="calcularIMC()">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Seu IMC</label>
+                                            <input type="text" class="form-control" id="resultadoIMC" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- usuario e senha -->
+                                <div class="row mb-3 mt-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Usuário</label>
+                                        <input type="text" class="form-control" id="usuario" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Senha</label>
+                                        <input type="password" class="form-control" id="senha" required>
+                                    </div>
+                                </div>
+
+                                <div class="button-container mt-4">
+                                    <div>
+                                        <button class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
+                                        <button type="button" class="btn btn-save" id="btnSalvarAluno">Salvar</button>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
-        </div>
+                <!-- List para editar Aluno -->
+                <div class="mt-4">
+                    <h3>Lista de Alunos</h3>
+                    <ul id="listaAlunos" class="list-group"></ul>
+                </div>
+                <!-- Rodapé -->
 
-        <!-- List para editar Aluno -->
-        <div class="mt-4">
-            <h3>Lista de Alunos</h3>
-            <ul id="listaAlunos" class="list-group"></ul>
+                <footer class="root_foot">
+                    <span> GYMFLOW - Seu parceiro de treino | <a href="#">📞 Suporte</a> | <a href="#">📜 Termos
+                            de
+                            Uso</a></span>
+                </footer>
+            </main>
         </div>
-        </main>
-
-        <footer class="root_foot">
-            <span> GYMFLOW - Seu parceiro de treino | <a href="#">📞 Suporte</a> | <a href="#">📜 Termos de
-                    Uso</a></span>
-        </footer>
 
     </div>
 
