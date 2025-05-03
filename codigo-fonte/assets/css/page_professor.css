@@ -50,7 +50,6 @@
 }
 .exercicios,
 .ficha {
-  background: #2b2e34;
   padding: 20px;
   border-radius: 8px;
   flex: 1;
@@ -125,7 +124,7 @@ button {
   margin-bottom: 0.1rem;
 }
 .modal-backdrop{
-  background-color:rgba(0, 0, 0, 0); !important
+  background-color:rgba(0, 0, 0, 0);
   
 }
 
@@ -138,9 +137,7 @@ button {
     margin-top: 20px;
     
 }
-.list{
- 
-}
+
 .list .list-header{
     display: flex;
         justify-content: space-between;
@@ -218,6 +215,15 @@ button {
     background-color: rgba(176, 206, 226, 0.4);
 
 }
-     
+.container-left {
+  margin:  auto;
+}
+
+.modal_container input:invalid {
+  border-color: #dc3545;
+}
+.modal_container input:valid {
+  border-color: #28a745;
+}
 
 
