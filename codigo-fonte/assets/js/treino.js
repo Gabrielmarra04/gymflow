@@ -28,7 +28,6 @@ document.querySelector("#salvarExercicio").addEventListener("click", function ()
     let form_name_grupo = document.querySelector("#form_name_grupo");
 
     if (form_name_exercicio.value == "" || form_name_grupo.value == "") {
-
         document.querySelector('.form-text-erro').style.opacity = "1"; // Exibe o erro
         setTimeout(function () {
             document.querySelector('.form-text-erro').style.opacity = "0";
@@ -53,51 +52,66 @@ document.querySelector("#salvarExercicio").addEventListener("click", function ()
 // Evento para monitorar o modal com id updateExercicioModal e capturar o data-id do botão que o disparou
 const updateExercicioModal = document.getElementById('updateExercicioModal');
 updateExercicioModal.addEventListener('show.bs.modal', function (event) {
-    // O botão que disparou o modal
     const button = event.relatedTarget;
-    // Obtém o ID do exercício a partir do atributo data-id
     const exercicioId = button.getAttribute('data-id');
-
-    // Busca os dados do exercício no banco de dados (exemplo)
-    const exercicio = db.get("exercicios").find(ex => ex.id == exercicioId); // Encontra o exercício correspondente ao ID  
     
-    document.querySelector("#form_id_exercicio").value = exercicio.id; // Preenche o campo oculto com o ID do exercício
-    document.querySelector("#form_name_exercicio").value = exercicio.nome || ''; // Preenche o campo de nome do exercício
-    document.querySelector("#form_series_repeticao").value = exercicio.series_repeticao || ''; // Preenche o campo de séries e repetições
-    document.querySelector("#form_carga").value = exercicio.carga || ''; // Preenche o campo de carga
-    document.querySelector("#form_descanso").value = exercicio.descanso || ''; // Preenche o campo de descanso 
-
+    // Verifica se está editando da lista geral OU da ficha
+    const exercicioGeral = db.get("exercicios").find(ex => ex.id == exercicioId);
+    const exercicioFicha = exerciciosNaFicha.find(ex => ex.id == exercicioId);
+    
+    exercicioEditando = exercicioFicha ? 'ficha' : 'geral';
+    
+    // Preenche o modal com os dados
+    document.querySelector("#form_id_exercicio").value = exercicioId;
+    if (exercicioFicha) {
+        document.querySelector("#form_series_repeticao").value = exercicioFicha.seriesReps || '';
+        document.querySelector("#form_carga").value = exercicioFicha.carga || '';
+        document.querySelector("#form_descanso").value = exercicioFicha.descanso || '';
+    } else if (exercicioGeral) {
+        document.querySelector("#form_series_repeticao").value = exercicioGeral.series_repeticao || '';
+        document.querySelector("#form_carga").value = exercicioGeral.carga || '';
+        document.querySelector("#form_descanso").value = exercicioGeral.descanso || '';
+    }
 });
 
 /* Atualizar exercicio */
-document.querySelector("#atualizarExercicio").addEventListener("click", function () {
-    let form_id_exercicio = document.querySelector("#form_id_exercicio").value; // Obtém o ID do exercício a ser atualizado
-    let form_series_repeticao = document.querySelector("#form_series_repeticao");
-    let form_carga = document.querySelector("#form_carga");
-    let form_descanso = document.querySelector("#form_descanso");
+document.querySelector("#atualizarExercicio").addEventListener("click", function() {
+    const exercicioId = document.querySelector("#form_id_exercicio").value;
+    const seriesReps = document.querySelector("#form_series_repeticao").value;
+    const carga = document.querySelector("#form_carga").value;
+    const descanso = document.querySelector("#form_descanso").value;
 
-    if (form_series_repeticao.value == "" || form_carga.value == "" || form_descanso.value == "") {
-
-        document.querySelector('.form-text-erro').style.opacity = "1"; // Exibe o erro
-        setTimeout(function () {
-            document.querySelector('.form-text-erro').style.opacity = "0";
-        }, 2000);
-
-
+    if (!seriesReps || !carga || !descanso) {
+        document.querySelector('.form-text-erro').style.opacity = "1";
+        setTimeout(() => document.querySelector('.form-text-erro').style.opacity = "0", 2000);
+        return;
     }
-    else {
 
-        db.update("exercicios", form_id_exercicio, { series_repeticao: form_series_repeticao.value, carga: form_carga.value, descanso: form_descanso.value });
-        form_series_repeticao.value = "";
-        form_carga.value = "";
-        form_descanso.value = "";
-        alert("Exercício salvo com sucesso!");
-        bootstrap.Modal.getInstance(updateExercicioModal).hide();
-       // document.getElementById('fecharModal').click();
-        showListaExercicios(); // Atualiza a lista de exercícios exibida
-        showListaExerciciosFicha()
+    // Atualiza conforme a origem do exercício
+    if (exercicioEditando === 'ficha') {
+        // Atualiza na ficha temporária
+        const index = exerciciosNaFicha.findIndex(ex => ex.id == exercicioId);
+        if (index !== -1) {
+            exerciciosNaFicha[index] = {
+                ...exerciciosNaFicha[index],
+                seriesReps,
+                carga,
+                descanso
+            };
+            atualizarFichaTreinamento();
+        }
+    } else {
+        // Atualiza no banco de dados (código original do seu colega)
+        db.update("exercicios", exercicioId, { 
+            series_repeticao: seriesReps, 
+            carga: carga, 
+            descanso: descanso 
+        });
+        showListaExercicios();
     }
-})
+
+    bootstrap.Modal.getInstance(updateExercicioModal).hide();
+});
 
 /* Deletar exercicio */
 function deleteExercicio(id) {
@@ -133,7 +147,7 @@ function showListaExercicios() {
                     <button class="btn-action-add bgg-primary" style="font-size: 16px;" data-id="${exercicio.id}" onclick="deleteExercicio('${exercicio.id}')">
                         <i class="bi bi-trash3"></i>
                     </button>
-                    <button class="btn-action-add">
+                         <button class="btn-action-add" onclick="adicionarNaFicha('${exercicio.id}')">
                         <i class="bi bi-plus"></i>
                     </button>
                 </div>
@@ -178,3 +192,107 @@ showListaExercicios(); // Chama a função para exibir a lista de exercícios ao
 /*  
  * FIM CRUD EXERCÍCIOS - Melqui
  */
+
+/* ADIÇAO FUNCÓES FICHA DE TREINAMENTO*/ 
+// Variável global para armazenar os exercícios da ficha
+let exerciciosNaFicha = [];
+let exercicioEditando = null;
+
+// Função para adicionar exercício na ficha
+function adicionarNaFicha(exercicioId) {
+    const exercicio = db.get("exercicios").find(ex => ex.id == exercicioId);
+    
+    if (exercicio) {
+        // Verifica se o exercício já está na ficha
+        if (!exerciciosNaFicha.some(ex => ex.id === exercicioId)) {
+            exerciciosNaFicha.push({
+                ...exercicio,
+                seriesReps: "3x10", // Valor padrão
+                carga: "10kg",      // Valor padrão
+                descanso: "1:00"    // Valor padrão
+            });
+            atualizarFichaTreinamento();
+            alert(`${exercicio.nome} adicionado à ficha!`);
+        } else {
+            alert("Este exercício já está na ficha!");
+        }
+    }
+}
+
+// Função para atualizar a exibição da ficha
+function atualizarFichaTreinamento() {
+    const listaFicha = document.querySelector("#lista-exercicios-ficha");
+    listaFicha.innerHTML = "";
+
+    if (exerciciosNaFicha.length === 0) {
+        listaFicha.innerHTML = "<li class='list-item'><div class='item-title'><span>Nenhum exercício na ficha</span></div></li>";
+        return;
+    }
+
+    exerciciosNaFicha.forEach(exercicio => {
+        const li = document.createElement("li");
+        li.className = "list-item";
+        li.innerHTML = `
+            <div class="item-icon">
+                <img src="../../assets/img/treinos/subindo.png" alt="Exercício">
+            </div>
+            <div class="item-title">
+                <span>${exercicio.nome}</span>
+                <span>Grupo Muscular: ${exercicio.grupo}</span>
+                <small>Séries: ${exercicio.seriesReps} | Carga: ${exercicio.carga} | Descanso: ${exercicio.descanso}</small>
+            </div>
+            <div class="item-actions">
+                <button class="btn-action-add" data-bs-toggle="modal" 
+                    data-bs-target="#updateExercicioModal" data-id="${exercicio.id}" 
+                    style="font-size:16px;">
+                    <i class="bi bi-pencil-square"></i>
+                </button>
+                <button class="btn-action-add bgg-primary" onclick="removerDaFicha('${exercicio.id}')">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+        `;
+        listaFicha.appendChild(li);
+    });
+}
+
+
+// Função para remover exercício da ficha
+function removerDaFicha(exercicioId) {
+    if (confirm("Remover este exercício da ficha?")) {
+        exerciciosNaFicha = exerciciosNaFicha.filter(ex => ex.id !== exercicioId);
+        atualizarFichaTreinamento();
+    }
+}
+
+javascript
+document.querySelector("#atualizarExercicio").addEventListener("click", function() {
+    const exercicioId = document.querySelector("#form_id_exercicio").value;
+    const seriesReps = document.querySelector("#form_series_repeticao").value;
+    const carga = document.querySelector("#form_carga").value;
+    const descanso = document.querySelector("#form_descanso").value;
+
+    if (!seriesReps || !carga || !descanso) {
+        document.querySelector('.form-text-erro').style.opacity = "1";
+        setTimeout(() => document.querySelector('.form-text-erro').style.opacity = "0", 2000);
+        return;
+    }
+
+    // Atualiza o exercício na ficha
+    const exercicioIndex = exerciciosNaFicha.findIndex(ex => ex.id == exercicioId);
+    if (exercicioIndex !== -1) {
+        exerciciosNaFicha[exercicioIndex] = {
+            ...exerciciosNaFicha[exercicioIndex],
+            seriesReps,
+            carga,
+            descanso
+        };
+        atualizarFichaTreinamento();
+    }
+
+    bootstrap.Modal.getInstance(updateExercicioModal).hide();
+});
+// Inicializa a ficha quando a página carrega
+document.addEventListener('DOMContentLoaded', function() {
+    atualizarFichaTreinamento();
+});
