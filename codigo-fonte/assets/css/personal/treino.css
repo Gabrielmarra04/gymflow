@@ -235,5 +235,40 @@ button {
 .list-group .list-item small {
   color: #b0c2e2;
 }
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.modal-footer button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.modal-footer button i {
+  font-size: 1.1em;
+}
+/* Estilo para o botão de visualizar fichas */
+.btn-action-view {
+  background-color: rgba(13, 110, 253, 0.4) !important;
+}
+
+.btn-action-view:hover {
+  background-color: rgba(13, 110, 253, 0.7) !important;
+}
+
+/* Estilo para o modal de visualização */
+#visualizarFichasModal .modal-body {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+#visualizarFichasModal .border-bottom {
+  border-bottom: 1px solid #45586c !important;
+}
 
 

@@ -211,10 +211,11 @@
                             <div class="list-header">
                                 <input type="text" class="form-control" id="" placeholder="Buscar exercicio">
 
-                                 <!-- Botão de Visualizar Fichas (NOVO) -->
-    <button type="button" class="tema-botao-black" onclick="abrirModalFichas()">
-        <i class="bi bi-folder"></i>
-    </button>
+                                 <!-- Botão para visualizar fichas -->
+            <button type="button" class="tema-botao-black" onclick="visualizarFichas()">
+            <i class="bi bi-collection"></i>
+            </button>
+
                                 <!-- Button FICHA DE TREINAMENTO -->
                                 <button type="button" class="tema-botao-black" onclick="abrirModalConfigFicha()">
                                     <i class="bi bi-gear-fill"></i>
@@ -236,27 +237,20 @@
                                                     <label class="form-label">Dias da Semana</label>
                                                     <input type="text" class="form-control" id="diasFicha" placeholder="Ex: Segunda, Quarta">
                                                 </div>
-                                                <div class="mb-3">
-                                                    <label class="form-label">Nível</label>
-                                                    <select class="form-control" id="nivelFicha">
-                                                        <option value="Iniciante">Iniciante</option>
-                                                        <option value="Intermediário">Intermediário</option>
-                                                        <option value="Avançado">Avançado</option>
-                                                    </select>
-                                                </div>
-                                                <span class="form-text-erro" id="erroFicha" style="opacity:0">Preencha todos os campos obrigatórios</span>
                                                 <div class="modal-footer">
                                                     <button type="button" class="tema-botao-segundario" data-bs-dismiss="modal">Cancelar</button>
-                                                    <button type="button" class="tema-botao" id="salvarFichaBtn">Salvar</button>
+                                                    <button type="button" class="tema-botao" onclick="salvarConfigFicha()">
+                                                        <i class="bi bi-save"></i> Salvar
+                                                    </button>
                                                 </div>
                                             </fieldset>
                                         </div>
                                     </div>
                                 </div>
-
+                         
                            
-                            </div>    
-                     </div>
+                               
+                            </div>
                             <ul class="list-body" id="lista-exercicios-ficha">
                                 <li class="list-item">
                                     <div class="item-icon">
@@ -359,33 +353,7 @@
         alert('Configurações salvas!');
         
         // Fecha o modal
-        bootstrap.Modal.getInstance(document.getElementById('configFichaModal')).hide();
-    }
-    function salvarConfigFicha() {
-    const nome = document.getElementById('nomeFicha').value;
-    const dias = document.getElementById('diasFicha').value;
-    
-    if(!nome || !dias) {
-        alert('Preencha todos os campos!');
-        return;
-    }
-    
-    // Salvar no banco de dados
-    db.insert("fichas", { 
-        nome: nome, 
-        dias: dias,
-        exercicios: []
-    })
-    
-    alert('Ficha criada com sucesso!');
-    bootstrap.Modal.getInstance(document.getElementById('configFichaModal')).hide();
-}
-document.addEventListener('DOMContentLoaded', function() {
-    const fichas = db.get("fichas");
-    if(fichas.length > 0) {
-        // Preencher algum seletor com as fichas existentes
-    }
-});
+        bootstrap.Modal.getInstance(document.getElementById('configFichaModal')).hide();}
                 
             </script>
             <div>
