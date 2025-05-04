@@ -39,4 +39,41 @@ Exemplo da telas:
 
 <hr>
 
+### Tela de Gerenciamento de Exercício (RF-11 ; RF-12)
+
+Responsável: Melquizedeque S. Lobo
+
+Lista os exercícios cadastrados, bem como cadastra e exclui exercícios. Também permite modificar individualmente os detalhes dos exercícios em cada ficha de treinamento.
+
+Exemplo da telas:
+
+
+- Lista de exercícios
+
+![lista-exercicio](https://github.com/user-attachments/assets/d16b52c4-9cab-4331-b070-e9bee867aea2)
+
+- Modificação individual do detalhe do exercício
+
+![modifica-exercicio](https://github.com/user-attachments/assets/0d7abc3b-6bf1-44e4-b263-438bbd4a9efd)
+
+- Cadastro do exercício
+  
+![cadastro-exercicio](https://github.com/user-attachments/assets/18b7e4c9-bbbd-47f0-80ca-f39fa1c59e51)
+
+
+#### Requisito atendido
+
+- RF-11: O sistema deve permitir que o personal trainer cadastre e exclua exercícios
+- RF-12: O sistema deve permitir que o usuário modifique os detalhes de um exercício existente para cada ficha de treinamento. 
+
+
+#### Artefatos da funcionalidade
+
+- treino.js
+- treino.css
+- treino.html
+
+<hr>
+
 ### Tela realizada x (RF-xx ; RF-xx)
+
