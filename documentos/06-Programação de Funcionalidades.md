@@ -101,7 +101,7 @@ Exemplos de Telas:
 
 #### Artefatos da funcionalidade
 - treino.js
--treino.css
--treino.html
+- treino.css
+- treino.html
 
 <hr>
