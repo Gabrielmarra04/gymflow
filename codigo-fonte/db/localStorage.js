@@ -49,4 +49,88 @@ class GymFlowStorage {
         }
     }
 
+     // Função para criar um backup em arquivo JSON
+     criarBackup() {
+        // Pega todos os dados do banco
+        const dados = this.db;
+        
+        // Transforma os dados em texto JSON bem formatado
+        const textoJSON = JSON.stringify(dados, null, 2);
+        
+        // Cria um arquivo para download
+        const blob = new Blob([textoJSON], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        
+        // Cria um link invisível para baixar o arquivo
+        const link = document.createElement('a');
+        link.href = url;
+        // Nome do arquivo com a data atual
+        link.download = `backup_gymflow_${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(link);
+        link.click();
+        
+        // Remove o link depois do download
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+      // Função para restaurar dados de um arquivo JSON
+      restaurarBackup(arquivo) {
+        // Promessa para lidar com a leitura do arquivo
+        return new Promise((resolve, reject) => {
+            const leitor = new FileReader();
+            
+            // Quando o arquivo for lido
+            leitor.onload = () => {
+                try {
+                    // Converte o texto do arquivo em objeto
+                    const dadosBackup = JSON.parse(leitor.result);
+                    
+                    // Para cada tabela no backup
+                    for (const tabela in dadosBackup) {
+                        if (!this.db[tabela]) {
+                            // Se a tabela não existe, cria com os dados do backup
+                            this.db[tabela] = dadosBackup[tabela];
+                        } else {
+                            // Para cada item na tabela do backup
+                            dadosBackup[tabela].forEach(itemBackup => {
+                                // Verifica se o item já existe pelo ID
+                                const itemExistente = this.db[tabela].find(
+                                    item => item.id === itemBackup.id
+                                );
+                                
+                                if (!itemExistente) {
+                                    // Se não existe, adiciona o item
+                                    this.db[tabela].push(itemBackup);
+                                } else {
+                                    // Se existe, atualiza só os dados diferentes
+                                    const index = this.db[tabela].findIndex(
+                                        item => item.id === itemBackup.id
+                                    );
+                                    this.db[tabela][index] = {
+                                        ...itemExistente,
+                                        ...itemBackup
+                                    };
+                                }
+                            });
+                        }
+                    }
+                    
+                    // Salva as alterações no localStorage
+                    this._save();
+                    resolve('Backup restaurado com sucesso!');
+                } catch (erro) {
+                    reject('Erro ao ler o arquivo JSON: ' + erro.message);
+                }
+            };
+            
+            // Se der erro na leitura
+            leitor.onerror = () => {
+                reject('Erro ao ler o arquivo');
+            };
+            
+            // Começa a ler o arquivo
+            leitor.readAsText(arquivo);
+        });
+    }
+
 }

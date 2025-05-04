@@ -158,6 +158,7 @@ body {
 
 .page_root .col-right .root_body {
     overflow-y: auto;
+    height: 100%;
 }
 
 
