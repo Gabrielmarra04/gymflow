@@ -78,6 +78,8 @@
 | RF-08  | O sistema deve incluir vídeos ou GIFS sobre como executar os treinos  | Alta |
 | RF-09  | Envio de alertas configuráveis para lembretes de treino, atualizações de performance e mensagens motivacionais  | Média |
 | RF-10  | O site deve permitir que novos usuários se cadastrem, fornecendo informações como: Nome, idade, gênero, altura, peso...  | Alta |
+| RF-11  | O sistema deve permitir que o personal trainer cadastre e exclua exercícios  | Média |
+| RF-12  | O sistema deve permitir que o usuário modifique os detalhes de um exercício existente para cada ficha de treinamento.  | Média |
 
 \*\*Prioridade: Alta / Média / Baixa.
 
