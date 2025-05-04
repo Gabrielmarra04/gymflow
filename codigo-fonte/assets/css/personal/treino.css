@@ -225,5 +225,15 @@ button {
 .modal_container input:valid {
   border-color: #28a745;
 }
+.list-group .list-item {
+  padding: 10px;
+  margin-bottom: 5px;
+  background-color: #45586C;
+  border-radius: 5px;
+}
+
+.list-group .list-item small {
+  color: #b0c2e2;
+}
 
 

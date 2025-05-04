@@ -211,6 +211,10 @@
                             <div class="list-header">
                                 <input type="text" class="form-control" id="" placeholder="Buscar exercicio">
 
+                                 <!-- Botão de Visualizar Fichas (NOVO) -->
+    <button type="button" class="tema-botao-black" onclick="abrirModalFichas()">
+        <i class="bi bi-folder"></i>
+    </button>
                                 <!-- Button FICHA DE TREINAMENTO -->
                                 <button type="button" class="tema-botao-black" onclick="abrirModalConfigFicha()">
                                     <i class="bi bi-gear-fill"></i>
@@ -218,29 +222,40 @@
                             </div>
                 
                             <!-- Modal de Configuração da Ficha -->
-<div class="modal fade" id="configFichaModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content modal_container">
-            <div class="modal-body">
-                <fieldset class="fieldset">
-                    <legend>Configurar Ficha</legend>
-                    <div class="mb-3">
-                        <label class="form-label">Nome da Ficha</label>
-                        <input type="text" class="form-control" id="nomeFicha" placeholder="Ex: Treino A">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Dias da Semana</label>
-                        <input type="text" class="form-control" id="diasFicha" placeholder="Ex: Segunda, Quarta">
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="tema-botao-segundario" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="button" class="tema-botao" onclick="salvarConfigFicha()">Salvar</button>
-                    </div>
-                </fieldset>
-            </div>
-        </div>
-    </div>
-</div>
+                            <div class="modal fade" id="configFichaModal" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content modal_container">
+                                        <div class="modal-body">
+                                            <fieldset class="fieldset">
+                                                <legend>Configurar Ficha</legend>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Nome da Ficha</label>
+                                                    <input type="text" class="form-control" id="nomeFicha" placeholder="Ex: Treino A">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Dias da Semana</label>
+                                                    <input type="text" class="form-control" id="diasFicha" placeholder="Ex: Segunda, Quarta">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Nível</label>
+                                                    <select class="form-control" id="nivelFicha">
+                                                        <option value="Iniciante">Iniciante</option>
+                                                        <option value="Intermediário">Intermediário</option>
+                                                        <option value="Avançado">Avançado</option>
+                                                    </select>
+                                                </div>
+                                                <span class="form-text-erro" id="erroFicha" style="opacity:0">Preencha todos os campos obrigatórios</span>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="tema-botao-segundario" data-bs-dismiss="modal">Cancelar</button>
+                                                    <button type="button" class="tema-botao" id="salvarFichaBtn">Salvar</button>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                            
+                            
+                     </div>
                             <ul class="list-body" id="lista-exercicios-ficha">
                                 <li class="list-item">
                                     <div class="item-icon">

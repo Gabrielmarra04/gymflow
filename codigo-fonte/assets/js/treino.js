@@ -296,3 +296,134 @@ document.querySelector("#atualizarExercicio").addEventListener("click", function
 document.addEventListener('DOMContentLoaded', function() {
     atualizarFichaTreinamento();
 });
+// Função para abrir o modal de fichas
+function abrirModalFichas() {
+    const fichas = db.get("fichas") || [];
+    
+    const modalHTML = `
+    <div class="modal fade" id="fichasModal">
+        <div class="modal-dialog">
+            <div class="modal-content modal_container">
+                <div class="modal-body">
+                    <fieldset class="fieldset">
+                        <legend>Fichas Salvas</legend>
+                        <div class="list-group" style="max-height: 60vh; overflow-y: auto;">
+                            ${fichas.length === 0 ? 
+                                '<div class="list-item">Nenhuma ficha salva</div>' : 
+                                fichas.map(ficha => `
+                                    <div class="list-item d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <strong>${ficha.nome}</strong>
+                                            <small class="d-block">${ficha.dias} • ${ficha.nivel || 'Nível não definido'}</small>
+                                        </div>
+                                        <div class="item-actions">
+                                            <button class="btn-action-add bgg-primary" onclick="excluirFicha('${ficha.id}', event)">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `).join('')
+                            }
+                        </div>
+                        <div class="modal-footer mt-3">
+                            <button type="button" class="tema-botao-segundario" data-bs-dismiss="modal">Fechar</button>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>`;
+    
+    const div = document.createElement('div');
+    div.innerHTML = modalHTML;
+    document.body.appendChild(div);
+    
+    const modal = new bootstrap.Modal(div.querySelector('#fichasModal'));
+    modal.show();
+    
+    div.querySelector('#fichasModal').addEventListener('hidden.bs.modal', () => {
+        document.body.removeChild(div);
+    });
+}
+
+// Função para excluir ficha
+function excluirFicha(id, event) {
+    event.stopPropagation();
+    if (confirm('Tem certeza que deseja excluir esta ficha?')) {
+        db.delete("fichas", id);
+        const modal = bootstrap.Modal.getInstance(document.querySelector('#fichasModal'));
+        modal.hide();
+        setTimeout(abrirModalFichas, 300);
+    }
+}
+
+// Atualize a função de salvar ficha
+document.querySelector('#salvarFichaBtn').addEventListener('click', function() {
+    const nome = document.getElementById('nomeFicha').value;
+    const dias = document.getElementById('diasFicha').value;
+    const nivel = document.getElementById('nivelFicha').value;
+    
+    if (!nome || !dias) {
+        alert('Preencha nome e dias da ficha!');
+        return;
+    }
+    
+    db.insert("fichas", {
+        nome: nome,
+        dias: dias,
+        nivel: nivel,
+        exercicios: [...exerciciosNaFicha],
+        dataCriacao: new Date().toLocaleDateString()
+    });
+    
+    bootstrap.Modal.getInstance(document.getElementById('configFichaModal')).hide();
+    alert('Ficha salva com sucesso!');
+});
+// Variável para controlar a ficha atual
+let fichaAtualId = null;
+
+// Configura o evento de salvar ficha
+document.getElementById('salvarFichaBtn').addEventListener('click', function() {
+    const nome = document.getElementById('nomeFicha').value.trim();
+    const dias = document.getElementById('diasFicha').value.trim();
+    const nivel = document.getElementById('nivelFicha').value;
+    const erroElement = document.getElementById('erroFicha');
+
+    // Validação
+    if (!nome || !dias) {
+        erroElement.style.opacity = "1";
+        setTimeout(() => erroElement.style.opacity = "0", 2000);
+        return;
+    }
+
+    // Prepara os dados da ficha
+    const fichaData = {
+        nome: nome,
+        dias: dias,
+        nivel: nivel,
+        exercicios: [...exerciciosNaFicha], // Cria cópia do array
+        dataCriacao: new Date().toLocaleDateString()
+    };
+
+    // Salva ou atualiza
+    if (fichaAtualId) {
+        db.update("fichas", fichaAtualId, fichaData);
+    } else {
+        fichaAtualId = db.insert("fichas", fichaData);
+    }
+
+    // Feedback e fecha o modal
+    alert(`Ficha "${nome}" salva com sucesso!`);
+    bootstrap.Modal.getInstance(document.getElementById('configFichaModal')).hide();
+});
+
+// Função para carregar uma ficha no modal de configuração
+function carregarFichaNoModal(fichaId) {
+    const ficha = db.get("fichas").find(f => f.id === fichaId);
+    if (ficha) {
+        fichaAtualId = fichaId;
+        document.getElementById('nomeFicha').value = ficha.nome;
+        document.getElementById('diasFicha').value = ficha.dias;
+        document.getElementById('nivelFicha').value = ficha.nivel || 'Iniciante';
+    }
+}
