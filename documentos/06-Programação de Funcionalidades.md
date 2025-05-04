@@ -75,5 +75,33 @@ Exemplo da telas:
 
 <hr>
 
-### Tela realizada x (RF-xx ; RF-xx)
+### Tela de Ediçao e Criaçao de Ficha (RF-07; ) 
 
+Responsável: Arthur Pádua de Carvalho
+
+Cria a area de Fichas de Treinamento, onde e possivel anexar os exercicios, vincular a uma ficha e realizar a criaçao e vizualizaçao da mesma.
+
+Exemplos de Telas: 
+
+- Ficha de Treinamento
+
+![Image](https://github.com/user-attachments/assets/2b564259-4c61-4b02-95cc-b09ceaa58842)
+
+- Aba de Criaçao da Ficha
+
+![Image](https://github.com/user-attachments/assets/b5abf181-8e8b-4c9d-af0f-44dfbb9162aa)
+
+! Area para visualizar fichas ja criadas.
+
+![Image](https://github.com/user-attachments/assets/475e4387-63f8-46c9-ba8d-f7304d801a0d)
+
+#### Requisito atendido 
+
+- RF-6 O personal trainer deve poder criar planilhas de treino personalizadas para seus alunos.
+
+#### Artefatos da funcionalidade
+- treino.js
+-treino.css
+-treino.html
+
+<hr>
