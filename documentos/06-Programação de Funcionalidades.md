@@ -75,7 +75,7 @@ Exemplo da telas:
 
 <hr>
 
-### Tela de Ediçao e Criaçao de Ficha (RF-07; ) 
+### Tela de Ediçao e Criaçao de Ficha (RF-07) 
 
 Responsável: Arthur Pádua de Carvalho
 
@@ -85,15 +85,18 @@ Exemplos de Telas:
 
 - Ficha de Treinamento
 
-![Image](https://github.com/user-attachments/assets/2b564259-4c61-4b02-95cc-b09ceaa58842)
+![image](https://github.com/user-attachments/assets/868f779e-d7ca-4c7e-a0d3-41ee5cdb407b)
+
 
 - Aba de Criaçao da Ficha
 
-![Image](https://github.com/user-attachments/assets/b5abf181-8e8b-4c9d-af0f-44dfbb9162aa)
+![image](https://github.com/user-attachments/assets/9019fd77-f763-4914-b4ab-d4d4cba56274)
 
-! Area para visualizar fichas ja criadas.
 
-![Image](https://github.com/user-attachments/assets/475e4387-63f8-46c9-ba8d-f7304d801a0d)
+- Area para visualizar fichas ja criadas.
+
+![image](https://github.com/user-attachments/assets/3ba62480-3553-4ad4-95b6-092e88b9002f)
+
 
 #### Requisito atendido 
 
@@ -105,3 +108,66 @@ Exemplos de Telas:
 - treino.html
 
 <hr>
+
+### Tela de cadastro de Aluno (RF-08)
+
+Responsável: Anna Clara Miguel Leocádio
+
+
+### Função de botão para adicionar vídeos
+
+- Página em branco (inicial)
+
+  
+![Image](https://github.com/user-attachments/assets/04683162-bd5a-47b6-8c67-477484a87854)
+
+- Local para adicionar o vídeo
+
+  
+![Image](https://github.com/user-attachments/assets/a57d5b13-6398-434b-ae0c-ed2bd4b6d265)
+
+- Local preenchido com o título e link do vídeo
+
+  
+![Image](https://github.com/user-attachments/assets/7cf14b71-53d2-45da-a1ed-44e3b53a534a)
+
+- Página com o vídeo adicionado
+
+  
+![Image](https://github.com/user-attachments/assets/9a1ec98b-f32c-4a26-95ef-c93c097dae37)
+
+- Função de apagar vídeo
+
+  
+![Image](https://github.com/user-attachments/assets/5dbca57f-f979-4d83-853a-342efc3e5fb5)
+
+- Mensagem de confirmação ao apagar vídeo
+
+  
+![Image](https://github.com/user-attachments/assets/09a8cfc4-b46f-4ae4-80b7-93cd793ae7ca)
+
+
+#### Requisito atendido
+
+RF-08 - O sistema deve incluir vídeos ou GIFS sobre como executar os treinos
+
+
+#### Artefatos da funcionalidade
+
+- video.html
+
+- gymflow.js
+
+- gymflow.css
+
+
+#### Instruções de acesso
+
+
+O usuário deve estar autenticado na plataforma.
+
+A funcionalidade de adicionar vídeo está disponível na tela "Vídeos".
+
+O botão "Adicionar Vídeo" abre um modal com os campos "Título" e "Link" (ou opção para upload do arquivo MP4).
+
+O vídeo será exibido na tela de vídeos após o envio.
