@@ -85,15 +85,18 @@ Exemplos de Telas:
 
 - Ficha de Treinamento
 
-![Image](https://github.com/user-attachments/assets/2b564259-4c61-4b02-95cc-b09ceaa58842)
+![image](https://github.com/user-attachments/assets/868f779e-d7ca-4c7e-a0d3-41ee5cdb407b)
+
 
 - Aba de Criaçao da Ficha
 
-![Image](https://github.com/user-attachments/assets/b5abf181-8e8b-4c9d-af0f-44dfbb9162aa)
+![image](https://github.com/user-attachments/assets/9019fd77-f763-4914-b4ab-d4d4cba56274)
+
 
 - Area para visualizar fichas ja criadas.
 
-![Image](https://github.com/user-attachments/assets/475e4387-63f8-46c9-ba8d-f7304d801a0d)
+![image](https://github.com/user-attachments/assets/3ba62480-3553-4ad4-95b6-092e88b9002f)
+
 
 #### Requisito atendido 
 
