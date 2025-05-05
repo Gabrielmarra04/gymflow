@@ -246,9 +246,9 @@ body {
 
 /*   Modal Styles tema  */
 .modal_container {
-    background-color: #45586c;
-    color: #fff;
-    padding: 0px;
+    background-color: #45586c !important;
+    color: #fff;   
+    padding: 0px !important;
   }
   .modal_container .form-text-erro {
       opacity: 0;
