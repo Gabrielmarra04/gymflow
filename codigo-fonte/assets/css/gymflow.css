@@ -121,11 +121,22 @@ body {
     border-radius: 10px;
 }
 
-.page_root .col-right .root_header .cabecalho {
+.page_root .col-right .root_header .breadcrumb-nav {
     color: #ffffff;
     font-size: 26px;
     margin: 0;
     flex-grow: 1;
+}
+.page_root .col-right .root_header .breadcrumb-nav ol{
+    margin: 0;
+}
+.breadcrumb-nav .breadcrumb-item::before , .breadcrumb-item.active {
+    color:rgba(176, 206, 226, 90%);
+
+}
+.page_root .col-right .root_header .breadcrumb-nav a{
+    color: #E95D2C;
+    text-decoration: none;
 }
 
 .page_root .col-right .root_header .logo-gym {

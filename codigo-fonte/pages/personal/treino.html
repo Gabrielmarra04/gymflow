@@ -8,7 +8,7 @@
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/css/gymflow.css">
- 
+
     <link rel="stylesheet" href="../../assets/css/personal/treino.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&display=swap" rel="stylesheet">
@@ -106,8 +106,14 @@
         </div>
         <div class="col-right">
             <header class="root_header">
-                <div class="icon-gym"></div>
-                <h1 class="cabecalho">Treinos</h1>
+
+                <nav aria-label="breadcrumb" class="breadcrumb-nav">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Treinos</a></li>                      
+                        <li class="breadcrumb-item active" aria-current="page">Cadastro de ficha</li>
+                    </ol>
+                </nav>
+
                 <div class="logo-gym">
                     <img class="pucminas" src="../../assets/img/pucminas.png" alt="PucMinas">
                     <div class="acadPuc">
@@ -152,8 +158,8 @@
                                     <div class="item-actions">
                                         <button class="btn-action-add bgg-primary " style=" font-size: 16px; "><i
                                                 class="bi bi-trash3"></i></button>
-                                                
-                                                
+
+
                                     </div>
                                 </li>
 
@@ -211,17 +217,17 @@
                             <div class="list-header">
                                 <input type="text" class="form-control" id="" placeholder="Buscar exercicio">
 
-                                 <!-- Botão para visualizar fichas -->
-            <button type="button" class="tema-botao-black" onclick="visualizarFichas()">
-            <i class="bi bi-collection"></i>
-            </button>
+                                <!-- Botão para visualizar fichas -->
+                                <button type="button" class="tema-botao-black" onclick="visualizarFichas()">
+                                    <i class="bi bi-collection"></i>
+                                </button>
 
                                 <!-- Button FICHA DE TREINAMENTO -->
                                 <button type="button" class="tema-botao-black" onclick="abrirModalConfigFicha()">
                                     <i class="bi bi-gear-fill"></i>
                                 </button>
                             </div>
-                
+
                             <!-- Modal de Configuração da Ficha -->
                             <div class="modal fade" id="configFichaModal" tabindex="-1" aria-hidden="true">
                                 <div class="modal-dialog">
@@ -231,15 +237,19 @@
                                                 <legend>Configurar Ficha</legend>
                                                 <div class="mb-3">
                                                     <label class="form-label">Nome da Ficha</label>
-                                                    <input type="text" class="form-control" id="nomeFicha" placeholder="Ex: Treino A">
+                                                    <input type="text" class="form-control" id="nomeFicha"
+                                                        placeholder="Ex: Treino A">
                                                 </div>
                                                 <div class="mb-3">
                                                     <label class="form-label">Dias da Semana</label>
-                                                    <input type="text" class="form-control" id="diasFicha" placeholder="Ex: Segunda, Quarta">
+                                                    <input type="text" class="form-control" id="diasFicha"
+                                                        placeholder="Ex: Segunda, Quarta">
                                                 </div>
                                                 <div class="modal-footer">
-                                                    <button type="button" class="tema-botao-segundario" data-bs-dismiss="modal">Cancelar</button>
-                                                    <button type="button" class="tema-botao" onclick="salvarConfigFicha()">
+                                                    <button type="button" class="tema-botao-segundario"
+                                                        data-bs-dismiss="modal">Cancelar</button>
+                                                    <button type="button" class="tema-botao"
+                                                        onclick="salvarConfigFicha()">
                                                         <i class="bi bi-save"></i> Salvar
                                                     </button>
                                                 </div>
@@ -247,9 +257,9 @@
                                         </div>
                                     </div>
                                 </div>
-                         
-                           
-                               
+
+
+
                             </div>
                             <ul class="list-body" id="lista-exercicios-ficha">
                                 <li class="list-item">
@@ -261,14 +271,14 @@
                                         <span>Grupo Muscular: Peito</span>
                                     </div>
                                     <div class="item-actions">
-                                    
-                                                class="bi bi-pencil-square"></i></i></button>
+
+                                        class="bi bi-pencil-square"></i></i></button>
                                         <button class="btn-action-add bgg-primary"><i class="bi bi-x"></i></button>
                                     </div>
                                 </li>
 
                             </ul>
-                            
+
 
                             <!-- modal update Exercício -->
                             <div class="modal fade" id="updateExercicioModal" data-bs-keyboard="false"
@@ -332,29 +342,30 @@
             </main>
 
             <script>
-    // Função para abrir o modal de configuração
-    function abrirModalConfigFicha() {
-        const modal = new bootstrap.Modal(document.getElementById('configFichaModal'));
-        modal.show();
-    }
+                // Função para abrir o modal de configuração
+                function abrirModalConfigFicha() {
+                    const modal = new bootstrap.Modal(document.getElementById('configFichaModal'));
+                    modal.show();
+                }
 
-    // Função para salvar as configurações
-    function salvarConfigFicha() {
-        const nome = document.getElementById('nomeFicha').value;
-        const dias = document.getElementById('diasFicha').value;
-        
-        if(!nome || !dias) {
-            alert('Preencha todos os campos!');
-            return;
-        }
-        
-        // salvar no banco de dados ou fazer o que precisar
-        console.log('Ficha configurada:', { nome, dias });
-        alert('Configurações salvas!');
-        
-        // Fecha o modal
-        bootstrap.Modal.getInstance(document.getElementById('configFichaModal')).hide();}
-                
+                // Função para salvar as configurações
+                function salvarConfigFicha() {
+                    const nome = document.getElementById('nomeFicha').value;
+                    const dias = document.getElementById('diasFicha').value;
+
+                    if (!nome || !dias) {
+                        alert('Preencha todos os campos!');
+                        return;
+                    }
+
+                    // salvar no banco de dados ou fazer o que precisar
+                    console.log('Ficha configurada:', { nome, dias });
+                    alert('Configurações salvas!');
+
+                    // Fecha o modal
+                    bootstrap.Modal.getInstance(document.getElementById('configFichaModal')).hide();
+                }
+
             </script>
             <div>
 
