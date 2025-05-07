@@ -109,7 +109,7 @@ Exemplos de Telas:
 
 <hr>
 
-### Tela de cadastro de Aluno (RF-08)
+### Tela de cadastro de vídeos (RF-08)
 
 Responsável: Anna Clara Miguel Leocádio
 
