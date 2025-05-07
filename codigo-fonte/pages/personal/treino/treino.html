@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymFlow - Painel do Personal</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../../../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../assets/css/gymflow.css">
+
+    <link rel="stylesheet" href="../../../assets/css/personal/treino.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <div class="container page_root">
+        <div class="col-left">
+            <nav class="menu">
+                <img class="logo" src="../../../assets/img/GF.png">
+                <ul>
+                    <li class="item-menu ">
+                        <a href="../home.html">
+
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
+                                stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-home">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                                <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                                <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                            </svg>
+
+                        </a>
+                    </li>
+                    <li class="item-menu active">
+                        <a href="./treino.html">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="icon icon-tabler icons-tabler-outline icon-tabler-barbell">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M2 12h1" />
+                                <path d="M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2" />
+                                <path
+                                    d="M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1z" />
+                                <path d="M9 12h6" />
+                                <path
+                                    d="M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1z" />
+                                <path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2" />
+                                <path d="M22 12h-1" />
+                            </svg>
+                        </a>
+
+                    </li>
+                    <li class="item-menu">
+                        <a href="../videos.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path
+                                    d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" />
+                                <path d="M10 9l5 3l-5 3z" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="item-menu">
+                        <a href="../perfil.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="icon icon-tabler icons-tabler-outline icon-tabler-user-circle">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                                <path d="M12 10m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+                                <path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="item-menu">
+                        <a href="../../../index.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
+                                stroke-linejoin="round"
+                                class="icon icon-tabler icons-tabler-outline icon-tabler-logout-2">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path
+                                    d="M10 8v-2a2 2 0 0 1 2 -2h7a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-2" />
+                                <path d="M15 12h-12l3 -3" />
+                                <path d="M6 15l-3 -3" />
+                            </svg>
+                        </a>
+                    </li>
+
+                </ul>
+
+
+            </nav>
+        </div>
+        <div class="col-right">
+            <header class="root_header">
+
+                <nav aria-label="breadcrumb" class="breadcrumb-nav">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Treinos</a></li>                      
+                        <li class="breadcrumb-item active" aria-current="page">Cadastro de ficha</li>
+                    </ol>
+                </nav>
+
+                <div class="logo-gym">
+                    <img class="pucminas" src="../../../assets/img/pucminas.png" alt="PucMinas">
+                    <div class="acadPuc">
+                        <span class="academia">Academia Puc Minas</span>
+                        <span class="personal">Personal Trainer</span>
+                    </div>
+                </div>
+            </header>
+            <main class="root_body">
+
+
+
+                <!-- INICIO MELQUI -->
+                <div class="list-container">
+
+                </div>
+
+            </main>
+
+            <script>
+                // Função para abrir o modal de configuração
+                function abrirModalConfigFicha() {
+                    const modal = new bootstrap.Modal(document.getElementById('configFichaModal'));
+                    modal.show();
+                }
+
+                // Função para salvar as configurações
+                function salvarConfigFicha() {
+                    const nome = document.getElementById('nomeFicha').value;
+                    const dias = document.getElementById('diasFicha').value;
+
+                    if (!nome || !dias) {
+                        alert('Preencha todos os campos!');
+                        return;
+                    }
+
+                    // salvar no banco de dados ou fazer o que precisar
+                    console.log('Ficha configurada:', { nome, dias });
+                    alert('Configurações salvas!');
+
+                    // Fecha o modal
+                    bootstrap.Modal.getInstance(document.getElementById('configFichaModal')).hide();
+                }
+
+            </script>
+            <div>
+
+                <!--Pé da Pagina-->
+                <footer class="root_foot">
+                    <span> GYMFLOW - Seu parceiro de treino | <a href="#">📞 Suporte</a> | <a href="#">📜 Termos de
+                            Uso</a></span>
+                </footer>
+
+            </div>
+
+        </div>
+
+        <!-- Bootstrap JS -->
+        <script src="../../../assets/js/bootstrap.bundle.min.js"></script>
+        <!-- JavaScript do Projeto -->
+        <script src="../../../db/localStorage.js"></script>
+        <script src="../../../assets/js/treino.js"></script>
+        <script src="../../../assets/js/gymflow.js"></script>
+</body>
+
+</html>
