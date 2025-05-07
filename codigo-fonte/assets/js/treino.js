@@ -137,7 +137,7 @@ function showListaExercicios() {
             li.className = "list-item"; // Adiciona a classe ao item de lista
             li.innerHTML = `
                 <div class="item-icon">
-                    <img src="../../assets/img/treinos/subindo.png" alt="Exercício">
+                    <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
                 </div>
                 <div class="item-title">
                     <span>${exercicio.nome}</span>
@@ -170,7 +170,7 @@ function showListaExerciciosFicha() {
             li.className = "list-item"; // Adiciona a classe ao item de lista
             li.innerHTML = `
                 <div class="item-icon">
-                    <img src="../../assets/img/treinos/subindo.png" alt="Exercício">
+                    <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
                 </div>
                 <div class="item-title">
                     <span>${exercicio.nome}</span>
@@ -234,7 +234,7 @@ function atualizarFichaTreinamento() {
         li.className = "list-item";
         li.innerHTML = `
             <div class="item-icon">
-                <img src="../../assets/img/treinos/subindo.png" alt="Exercício">
+                <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
             </div>
             <div class="item-title">
                 <span>${exercicio.nome}</span>
