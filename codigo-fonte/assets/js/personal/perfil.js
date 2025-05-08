@@ -45,11 +45,13 @@ function renderizarAlunos() {
     const tr = document.createElement('tr');
 
     tr.innerHTML = `
-      <td class="text-start fw-semibold">${aluno.nome}</td>
-      <td class="text-uppercase">${aluno.genero}</td>
-      <td>${aluno.nivel}</td>
+      <td class="text-start fw-semibold">
+  ${aluno.nome} ${aluno.tipo === 'personal' ? '<span class="badge bg-info ms-1">PERSONAL</span>' : ''}
+</td>
+      <td class="text-uppercase">${aluno.tipo === 'personal' ? '-' : aluno.genero}</td>
+      <td>${aluno.tipo === 'personal' ? '-' : aluno.nivel}</td>
       <td>${aluno.idade} Anos</td>
-      <td>${aluno.imc}</td>
+      <td>${aluno.tipo === 'personal' ? '-' : aluno.imc}</td>
       <td>
         <button class="btn btn-sm btn-warning me-2" onclick="editarAluno(${index})">Editar</button>
         <button class="btn btn-sm btn-danger" onclick="excluirAluno(${index})">
@@ -75,27 +77,41 @@ function excluirAluno(index) {
 
 // Função para editar aluno
 function editarAluno(index) {
-  const aluno = alunos[index];
-
-  document.getElementById('nome').value = aluno.nome;
-  document.getElementById('genero').value = aluno.genero;
-  document.getElementById('idade').value = aluno.idade;
-  document.getElementById('nivel').value = aluno.nivel;
-  document.getElementById('altura').value = aluno.altura || '';
-  document.getElementById('peso').value = aluno.peso || '';
-  document.getElementById('resultadoIMC').value = aluno.imc;
-  document.getElementById('usuario').value = aluno.usuario || '';
-  document.getElementById('senha').value = aluno.senha || '';
-
+  const pessoa = alunos[index];
   indiceEditando = index;
 
-  // Mudar o texto do botão para "Salvar Edição"
-  document.getElementById('btnSalvarAluno').textContent = 'Salvar Edição';
-  document.getElementById('modalAlunoLabel').textContent = ('Editar Aluno');
+  if (pessoa.tipo === 'personal') {
+    // Preencher modal de Personal
+    document.getElementById('nomePersonal').value = pessoa.nome;
+    document.getElementById('idadePersonal').value = pessoa.idade;
+    document.getElementById('usuarioPersonal').value = pessoa.usuario;
+    document.getElementById('senhaPersonal').value = pessoa.senha;
 
-  const modal = new bootstrap.Modal(document.getElementById('modalAluno'));
-  modal.show();
+    document.getElementById('modalPersonalLabel').textContent = 'Editar Personal';
+    document.getElementById('btnSalvarPersonal').textContent = 'Salvar Edição';
+
+    const modal = new bootstrap.Modal(document.getElementById('modalPersonal'));
+    modal.show();
+  } else {
+    // Preencher modal de Aluno
+    document.getElementById('nome').value = pessoa.nome;
+    document.getElementById('genero').value = pessoa.genero;
+    document.getElementById('idade').value = pessoa.idade;
+    document.getElementById('nivel').value = pessoa.nivel;
+    document.getElementById('altura').value = pessoa.altura || '';
+    document.getElementById('peso').value = pessoa.peso || '';
+    document.getElementById('resultadoIMC').value = pessoa.imc || '';
+    document.getElementById('usuario').value = pessoa.usuario;
+    document.getElementById('senha').value = pessoa.senha;
+
+    document.getElementById('modalAlunoLabel').textContent = 'Editar Aluno';
+    document.getElementById('btnSalvarAluno').textContent = 'Salvar Edição';
+
+    const modal = new bootstrap.Modal(document.getElementById('modalAluno'));
+    modal.show();
+  }
 }
+
 
 // Botão Salvar (Cadastrar ou Editar)
 document.getElementById('btnSalvarAluno').addEventListener('click', function() {
@@ -150,4 +166,49 @@ modalAluno.addEventListener('hidden.bs.modal', function () {
   // Também pode limpar o formulário se quiser
   document.querySelectorAll('#modalAluno input').forEach(input => input.value = '');
   document.querySelectorAll('#modalAluno select').forEach(select => select.selectedIndex = 0);
+});
+
+function abrirModalPersonal() {
+  const modal = new bootstrap.Modal(document.getElementById('modalPersonal'));
+  modal.show();
+}
+// Botão Salvar Personal
+document.getElementById('btnSalvarPersonal').addEventListener('click', function () {
+  const nome = document.getElementById('nomePersonal').value.trim();
+  const idade = document.getElementById('idadePersonal').value;
+  const usuario = document.getElementById('usuarioPersonal').value.trim();
+  const senha = document.getElementById('senhaPersonal').value.trim();
+
+  if (!nome || !usuario || !senha) {
+    alert('Preencha Nome, Usuário e Senha.');
+    return;
+  }
+
+  const novoPersonal = { nome, idade, usuario, senha, tipo: 'personal' };
+
+  if (indiceEditando !== null) {
+    alunos[indiceEditando] = novoPersonal;
+    indiceEditando = null;
+  } else {
+    alunos.push(novoPersonal);
+  }
+
+  salvarAlunos();
+  renderizarAlunos();
+
+  const modal = bootstrap.Modal.getInstance(document.getElementById('modalPersonal'));
+  modal.hide();
+
+  // Resetar campos
+  document.querySelectorAll('#modalPersonal input').forEach(input => input.value = '');
+  document.getElementById('btnSalvarPersonal').textContent = 'Salvar';
+  document.getElementById('modalPersonalLabel').textContent = 'Cadastrar Personal';
+});
+
+// Modal de Personal - resetar ao fechar
+document.getElementById('modalPersonal').addEventListener('hidden.bs.modal', function () {
+  indiceEditando = null;
+  document.querySelectorAll('#modalPersonal input').forEach(input => input.value = '');
+  document.getElementById('btnSalvarPersonal').textContent = 'Salvar';
+  document.getElementById('modalPersonalLabel').textContent = 'Cadastrar Personal';
 });
