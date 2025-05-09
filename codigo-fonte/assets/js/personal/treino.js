@@ -118,7 +118,7 @@ function deleteExercicio(id) {
     if (confirm("Você tem certeza que deseja excluir este exercício?")) { // Confirmação antes de excluir
         db.delete("exercicios", id); // Chama a função de exclusão do banco de dados
         showListaExercicios(); // Atualiza a lista de exercícios exibida
-        showListaExerciciosFicha()
+  
         alert("Exercício excluído com sucesso!"); // Exibe mensagem de sucesso      
     }
 }
@@ -156,7 +156,7 @@ function showListaExercicios() {
         });
     }
 }
-function showListaExerciciosFicha() {
+/*function showListaExerciciosFicha() {
 
     let listaExercicios = db.get("exercicios"); // Obtém a lista de exercícios do banco de dados
     let tabela = document.querySelector("#lista-exercicios-ficha"); // Seleciona a tabela onde os exercícios serão exibidos
@@ -187,6 +187,7 @@ function showListaExerciciosFicha() {
 
 }
 showListaExerciciosFicha(); // Chama a função para exibir a lista de exercícios ao carregar a página
+*/
 showListaExercicios(); // Chama a função para exibir a lista de exercícios ao carregar a página
 
 /*  
