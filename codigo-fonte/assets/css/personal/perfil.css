@@ -4,17 +4,6 @@ body {
   margin: 0;
 }
 
-.container.page_root {
-  display: flex;
-  height: 100vh;
-}
-
-.col-right {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
 .root_body {
   flex: 1;
   overflow-y: auto;
