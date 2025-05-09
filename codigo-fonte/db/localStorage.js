@@ -18,13 +18,13 @@ class GymFlowStorage {
        if(this.db[tabela] == undefined) {
             this.db[tabela] = []; // Cria a tabela se não existir
         }
-        let exercicio ={
+        let linha ={
             id: Date.now().toString(), // Adiciona um ID único aos dados
             ... dados // Adiciona os dados passados como parâmetro
            
         }
       
-        this.db[tabela].push(exercicio); // Adiciona o novo dado à tabela
+        this.db[tabela].push(linha); // Adiciona o novo dado à tabela
       
         this._save(); // Salva as alterações no localStorage
     }
