@@ -23,7 +23,7 @@
                 <img class="logo" src="../../../assets/img/GF.png">
                 <ul>
                     <li class="item-menu ">
-                        <a href="./home.html">
+                        <a href="../home.html">
 
 
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -127,9 +127,137 @@
             </header>
             <main class="root_body">
 
+                <!-- TODOS OS MODAIS -->
+
+                <!-- modal novo Exercício -->
+                <div class="modal fade" id="novoExercicioModal" data-bs-keyboard="false" data-bs-backdrop="static"
+                    tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content modal_container">
+
+                            <div class="modal-body">
+                                <fieldset class="fieldset">
+                                    <legend>Cadastro de Exercício</legend>
+                                    <div class="mb-3">
+                                        <label for="exampleFormControlInput1" class="form-label">Nome do
+                                            exercício</label>
+                                        <input type="text" class="form-control" id="form_name_exercicio"
+                                            placeholder="Ex: Supino">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="exampleFormControlInput1" class="form-label">Grupo
+                                            muscular</label>
+                                        <input type="text" class="form-control" id="form_name_grupo"
+                                            placeholder="Ex: Peito">
+                                    </div>
+                                    <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
+                                    <div class="modal-footer">
+                                        <button type="button" class="tema-botao-segundario"
+                                            data-bs-dismiss="modal">Cancelar</button>
+
+                                        <button type="button" class="tema-botao" id="salvarExercicio">Salvar</button>
+                                    </div>
+
+                                </fieldset>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
 
 
-                <!-- INICIO MELQUI -->
+                <!-- modal update Exercício -->
+                <div class="modal fade" id="updateExercicioModal" data-bs-keyboard="false" data-bs-backdrop="static"
+                    tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content modal_container">
+
+                            <div class="modal-body">
+                                <fieldset class="fieldset">
+                                    <legend>Modificar de Exercício</legend>
+                                    <input type="hidden" id="form_id_exercicio" value="">
+                                    <div class="row mb-3">
+                                        <div class="col">
+                                            <label for="exampleFormControlInput1" class="form-label">Séries
+                                                x Repetição</label>
+                                            <input type="text" class="form-control" id="form_series_repeticao"
+                                                placeholder="Ex: 3x10">
+                                        </div>
+                                        <div class="col">
+                                            <label for="exampleFormControlInput1" class="form-label">Carga
+                                                (kg)</label>
+                                            <input type="text" class="form-control" id="form_carga"
+                                                placeholder="Ex: 10kg">
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col">
+                                            <label for="exampleFormControlInput1" class="form-label">Descanso entre as
+                                                séries</label>
+                                            <input type="text" class="form-control" id="form_descanso"
+                                                placeholder="Ex: 1:00">
+                                        </div>
+                                        <div class="col">
+
+                                        </div>
+
+                                    </div>
+                                    <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
+
+                                    <div class="modal-footer">
+                                        <button type="button" class="tema-botao-segundario"
+                                            data-bs-dismiss="modal">Cancelar</button>
+                                        <button type="button" class="tema-botao "
+                                            id="atualizarExercicio">Salvar</button>
+                                    </div>
+
+                                </fieldset>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal de Configuração da Ficha -->
+                <div class="modal fade" id="configFichaModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content modal_container">
+                            <div class="modal-body">
+                                <fieldset class="fieldset">
+                                    <legend>Configurar Ficha</legend>
+                                    <div class="mb-3">
+                                        <label class="form-label">Nome da Ficha</label>
+                                        <input type="text" class="form-control" id="nomeFicha"
+                                            placeholder="Ex: Treino A">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Dias da Semana</label>
+                                        <input type="text" class="form-control" id="diasFicha"
+                                            placeholder="Ex: Segunda, Quarta">
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="tema-botao-segundario"
+                                            data-bs-dismiss="modal">Cancelar</button>
+                                        <button type="button" class="tema-botao" onclick="salvarConfigFicha()">
+                                            <i class="bi bi-save"></i> Salvar
+                                        </button>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+
+
+                <!-- FIM TODOS OS MODAIS -->
+
+
                 <div class="list-container">
 
                     <div class="list-left">
@@ -169,44 +297,7 @@
                             </ul>
 
 
-                            <!-- modal novo Exercício -->
-                            <div class="modal fade" id="novoExercicioModal" data-bs-keyboard="false"
-                                data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel"
-                                aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content modal_container">
 
-                                        <div class="modal-body">
-                                            <fieldset class="fieldset">
-                                                <legend>Cadastro de Exercício</legend>
-                                                <div class="mb-3">
-                                                    <label for="exampleFormControlInput1" class="form-label">Nome do
-                                                        exercício</label>
-                                                    <input type="text" class="form-control" id="form_name_exercicio"
-                                                        placeholder="Ex: Supino">
-                                                </div>
-                                                <div class="mb-3">
-                                                    <label for="exampleFormControlInput1" class="form-label">Grupo
-                                                        muscular</label>
-                                                    <input type="text" class="form-control" id="form_name_grupo"
-                                                        placeholder="Ex: Peito">
-                                                </div>
-                                                <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="tema-botao-segundario"
-                                                        data-bs-dismiss="modal">Cancelar</button>
-
-                                                    <button type="button" class="tema-botao"
-                                                        id="salvarExercicio">Salvar</button>
-                                                </div>
-
-                                            </fieldset>
-
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
 
                         </fieldset>
 
@@ -231,98 +322,13 @@
                                 </button>
                             </div>
 
-                            <!-- Modal de Configuração da Ficha -->
-                            <div class="modal fade" id="configFichaModal" tabindex="-1" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content modal_container">
-                                        <div class="modal-body">
-                                            <fieldset class="fieldset">
-                                                <legend>Configurar Ficha</legend>
-                                                <div class="mb-3">
-                                                    <label class="form-label">Nome da Ficha</label>
-                                                    <input type="text" class="form-control" id="nomeFicha"
-                                                        placeholder="Ex: Treino A">
-                                                </div>
-                                                <div class="mb-3">
-                                                    <label class="form-label">Dias da Semana</label>
-                                                    <input type="text" class="form-control" id="diasFicha"
-                                                        placeholder="Ex: Segunda, Quarta">
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="tema-botao-segundario"
-                                                        data-bs-dismiss="modal">Cancelar</button>
-                                                    <button type="button" class="tema-botao"
-                                                        onclick="salvarConfigFicha()">
-                                                        <i class="bi bi-save"></i> Salvar
-                                                    </button>
-                                                </div>
-                                            </fieldset>
-                                        </div>
-                                    </div>
-                                </div>
 
-
-
-                            </div>
                             <ul class="list-body" id="lista-exercicios-ficha">
-                             
+
 
                             </ul>
 
 
-                            <!-- modal update Exercício -->
-                            <div class="modal fade" id="updateExercicioModal" data-bs-keyboard="false"
-                                data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel"
-                                aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content modal_container">
-
-                                        <div class="modal-body">
-                                            <fieldset class="fieldset">
-                                                <legend>Modificar de Exercício</legend>
-                                                <input type="hidden" id="form_id_exercicio" value="">
-                                                <div class="row mb-3">
-                                                    <div class="col">
-                                                        <label for="exampleFormControlInput1" class="form-label">Séries
-                                                            x Repetição</label>
-                                                        <input type="text" class="form-control"
-                                                            id="form_series_repeticao" placeholder="Ex: 3x10">
-                                                    </div>
-                                                    <div class="col">
-                                                        <label for="exampleFormControlInput1" class="form-label">Carga
-                                                            (kg)</label>
-                                                        <input type="text" class="form-control" id="form_carga"
-                                                            placeholder="Ex: 10kg">
-                                                    </div>
-                                                </div>
-                                                <div class="row mb-3">
-                                                    <div class="col">
-                                                        <label for="exampleFormControlInput1"
-                                                            class="form-label">Descanso entre as séries</label>
-                                                        <input type="text" class="form-control" id="form_descanso"
-                                                            placeholder="Ex: 1:00">
-                                                    </div>
-                                                    <div class="col">
-
-                                                    </div>
-
-                                                </div>
-                                                <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
-
-                                                <div class="modal-footer">
-                                                    <button type="button" class="tema-botao-segundario"
-                                                        data-bs-dismiss="modal">Cancelar</button>
-                                                    <button type="button" class="tema-botao "
-                                                        id="atualizarExercicio">Salvar</button>
-                                                </div>
-
-                                            </fieldset>
-
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
 
                         </fieldset>
                     </div>
