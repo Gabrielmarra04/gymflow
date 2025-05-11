@@ -105,7 +105,7 @@
         </div>
         <div class="col-right">
 
-            <header class="root_header">
+            <header class="root_header extended-header">
                 <div class="header-main">
                     <nav aria-label="breadcrumb" class="breadcrumb-nav">
                         <ol class="breadcrumb">
@@ -122,12 +122,9 @@
                         </div>
                     </div>
                 </div>
+                <div class="extended-header-content">
 
-            </header>
-
-            <main class="root_body">
-                <!-- botão para criar Aluno -->
-                <div class="text-end mb-3" role="group">
+                    <!-- botão para criar Aluno -->
                     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAluno">
                         Cadastrar Aluno
                     </button>
@@ -137,7 +134,21 @@
                         title="Clique para cadastrar um Personal">
                         <span class="visually-hidden">Personal</span>
                     </button>
+
                 </div>
+            </header>
+
+            <main class="root_body">
+                <!-- <div class="text-end mb-3" role="group">
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAluno">
+                        Cadastrar Aluno
+                    </button>
+                    <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split"
+                        onclick="abrirModalPersonal()" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Clique para cadastrar um Personal">
+                        <span class="visually-hidden">Personal</span>
+                    </button>
+                </div> -->
                 <!-- modal para criar Aluno -->
                 <div class="modal fade" id="modalAluno" tabindex="-1" aria-labelledby="modalAlunoLabel"
                     aria-hidden="true">
