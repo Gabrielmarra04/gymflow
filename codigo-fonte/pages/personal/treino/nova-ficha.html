@@ -231,6 +231,7 @@
                                         <label class="form-label">Nome da Ficha</label>
                                         <input type="text" class="form-control" id="nomeFicha"
                                             placeholder="Ex: Treino A">
+
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label">Dias da Semana</label>
@@ -260,41 +261,43 @@
 
                 <div class="list-container">
 
-                    <div class="list-left">
-                        <fieldset class="fildset list">
+                    <div class="list-left" style="width: 80%;">
+                        <fieldset class="fieldset ">
                             <legend>TODOS EXERCÍCIOS</legend>
+                            <div class="list">
+                                <div class="list-header">
+                                    <input type="text" class="form-control" id="" placeholder="Buscar exercicio">
+                                    <!-- Button novo Exercício -->
+                                    <button type="button" class="tema-botao-black">
+                                        <i class="bi bi-funnel"></i>
+                                    </button>
+                                    <!-- Button novo Exercício -->
+                                    <button type="button" class="tema-botao-black" data-bs-toggle="modal"
+                                        data-bs-target="#novoExercicioModal">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </button>
+                                </div>
 
-                            <div class="list-header">
-                                <input type="text" class="form-control" id="" placeholder="Buscar exercicio">
-                                <!-- Button novo Exercício -->
-                                <button type="button" class="tema-botao-black">
-                                    <i class="bi bi-funnel"></i>
-                                </button>
-                                <!-- Button novo Exercício -->
-                                <button type="button" class="tema-botao-black" data-bs-toggle="modal"
-                                    data-bs-target="#novoExercicioModal">
-                                    <i class="bi bi-pencil-square"></i>
-                                </button>
+                                <ul class="list-body" id="lista-exercicios">
+                                    <li class="list-item">
+                                        <div class="item-icon">
+                                            <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
+                                        </div>
+                                        <div class="item-title">
+                                            <span>Supino</span>
+                                            <span>Grupo Muscular: Peito</span>
+                                        </div>
+                                        <div class="item-actions">
+                                            <button class="btn-action-add bgg-primary " style=" font-size: 16px; "><i
+                                                    class="bi bi-trash3"></i></button>
+
+
+                                        </div>
+                                    </li>
+
+                                </ul>
                             </div>
 
-                            <ul class="list-body" id="lista-exercicios">
-                                <li class="list-item">
-                                    <div class="item-icon">
-                                        <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
-                                    </div>
-                                    <div class="item-title">
-                                        <span>Supino</span>
-                                        <span>Grupo Muscular: Peito</span>
-                                    </div>
-                                    <div class="item-actions">
-                                        <button class="btn-action-add bgg-primary " style=" font-size: 16px; "><i
-                                                class="bi bi-trash3"></i></button>
-
-
-                                    </div>
-                                </li>
-
-                            </ul>
 
 
 
@@ -305,28 +308,151 @@
 
 
                     <div class="list-right">
-                        <fieldset class="fildset list">
-                            <legend>FICHA DE TREINAMENTO...</legend>
+                        <fieldset class="fieldset">
+                            <legend>NOVA FICHA DE TREINAMENTO</legend>
+                            <div class="list">
+                                <div class="list-header">
+                                    <div class="input-group ">
 
-                            <div class="list-header">
-                                <input type="text" class="form-control" id="" placeholder="Buscar exercicio">
+                                        <input type="text" class="form-control " id="nomeFicha"
+                                            placeholder="Ex: Treino A">
+                                        <label class="input-group-text dropdown-toggle user_selected"
+                                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                            <input type="hidden" id="id_user" value="">
+                                            <span id="nome_user" style="">Dias</span>
 
-                                <!-- Botão para visualizar fichas -->
-                                <button type="button" class="tema-botao-black" onclick="visualizarFichas()">
-                                    <i class="bi bi-collection"></i>
-                                </button>
+                                            <i class="bi bi-calendar-day"></i>
+                                        </label>
 
-                                <!-- Button FICHA DE TREINAMENTO -->
-                                <button type="button" class="tema-botao-black" onclick="abrirModalConfigFicha()">
-                                    <i class="bi bi-gear-fill"></i>
-                                </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+
+                                            <div id="">
+                                                <li class="dropdown-item-text">
+                                                    <div class="form-check">
+                                                        <input type="checkbox" class="form-check-input" id="seg">
+                                                        <label class="form-check-label" for="seg">
+                                                            Segunda
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                                <li class="dropdown-item-text">
+                                                    <div class="form-check">
+                                                        <input type="checkbox" class="form-check-input" id="ter">
+                                                        <label class="form-check-label" for="ter">
+                                                            Terça
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                                <li class="dropdown-item-text">
+                                                    <div class="form-check">
+                                                        <input type="checkbox" class="form-check-input" id="qua">
+                                                        <label class="form-check-label" for="qua">
+                                                            Quarta
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                                <li class="dropdown-item-text">
+                                                    <div class="form-check">
+                                                        <input type="checkbox" class="form-check-input" id="qui">
+                                                        <label class="form-check-label" for="qui">
+                                                            Quinta
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                                <li class="dropdown-item-text">
+                                                    <div class="form-check">
+                                                        <input type="checkbox" class="form-check-input" id="sex">
+                                                        <label class="form-check-label" for="sex">
+                                                            Sexta
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                                <li class="dropdown-item-text">
+                                                    <div class="form-check">
+                                                        <input type="checkbox" class="form-check-input" id="sab">
+                                                        <label class="form-check-label" for="sab">
+                                                            Sabado
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                                 <li class="dropdown-item-text">
+                                                    <div class="form-check">
+                                                        <input type="checkbox" class="form-check-input"   id="dom">
+                                                        <label class="form-check-label" for="dom">
+                                                            Domingo
+                                                        </label>
+                                                    </div>
+                                                </li>
+                                                
+                                                
+                                                
+
+
+                                            </div>
+
+
+                                        </ul>
+
+
+
+
+                                        <label class="input-group-text dropdown-toggle user_selected"
+                                            data-bs-toggle="dropdown" data-bs-auto-close="false" aria-expanded="false">
+                                            <input type="hidden" id="id_user" value="">
+                                            <span id="nome_user" style="">Usuario</span>
+
+                                            <i class="bi bi-person-lines-fill"></i>
+                                        </label>
+
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <div class="input-group input-group-sm input_search_user">
+                                                <input type="text" class="form-control " id=""
+                                                    placeholder="Buscar usuario">
+                                            </div>
+                                            <div id="user_list_seach">
+                                                <li>
+                                                    <h6 class="dropdown-header">Nenhum usuário foi cadastrado.</h6>
+                                                </li>
+
+
+                                            </div>
+
+
+                                        </ul>
+
+                                    </div>
+
+
+
+
+
+
+
+                                    <!-- Botão para visualizar fichas 
+                                    <button type="button" class="tema-botao-black" onclick="visualizarFichas()">
+                                        <i class="bi bi-collection"></i>
+                                    </button>
+
+                               
+                                    <button type="button" class="tema-botao-black" onclick="abrirModalConfigFicha()">
+                                        <i class="bi bi-gear-fill"></i>
+                                    </button>
+                                -->
+                                </div>
+
+
+                                <ul class="list-body" id="lista-exercicios-ficha">
+                                    <li class='list-item'>
+                                        <div class='item-title'><span>Nenhum exercício na ficha</span></div>
+                                    </li>
+
+                                </ul>
+                                <div class="list-footer">
+                                    <button type="button" class="tema-botao" onclick="salvarConfigFicha()">
+                                        Salvar ficha</button>
+                                </div>
                             </div>
 
-
-                            <ul class="list-body" id="lista-exercicios-ficha">
-
-
-                            </ul>
 
 
 

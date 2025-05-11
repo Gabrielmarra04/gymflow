@@ -90,112 +90,152 @@ button {
   margin-bottom: -50px;
 }
 
-
-
-
-
-.list-container{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    gap: 10px;
-    margin-top: 20px;
-    
-    
+.list-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  gap: 10px;
+  margin-top: 20px;
 }
-.list-container div > fieldset {
+.list-container .fieldset {
+}
+
+.list-container .list {
   height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
-.list-container .list-left , .list-container .list-right{
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    padding: 10px;
-    
+.list-container .list-header,
+.list-container .list-footer {
+  flex-shrink: 0; /* Impede que o header e footer encolham */
+}
+.list-container .list-header .user_selected{
+
+}
+.list-container .list-header .user_selected{
+cursor:pointer;
 }
 
-.list .list-header{
-    display: flex;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-        border-radius: 8px;
-        margin-bottom: 10px;
+.list-container .list-header .user_selected #nome_user{
+    width: 100px;
+    text-align: start;
+    margin-right: 5px;
 }
-.list .list-header button{
-    width: 50px;
-    height: 36px;
-    padding: 0;
-    margin: 0;
-    margin-left: 7px;
-    font-size: 21px;
-    line-height: 1px;
+.list-container .list-header  .input_search_user{
+    margin: auto;
+    width: 176px;
 }
-.list .list-body{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 0;
+.list-container .list-header .dropdown-header{
+    width: 200px;
+    white-space: break-spaces;
+    text-align: center;
 }
-.list .list-body .list-item{
-    display: flex;
-    justify-content: space-between;
-    flex-direction: row;
-    align-items: center;
-    padding: 7px;
+.list-container .list-body {
+  flex-grow: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+}
+.list-container .list .list-footer {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+}
+.list-container .list .list-footer button {
+  width: 300px;
+ 
+}
+.list-container .list-left,
+.list-container .list-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+}
 
-    border-radius: 8px;
-    background-color: #45586C;
+.list .list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.list .list-header button {
+  width: 50px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  margin-left: 7px;
+  font-size: 21px;
+  line-height: 1px;
+}
+.list .list-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+}
+.list .list-body .list-item {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  align-items: center;
+  padding: 7px;
+
+  border-radius: 8px;
+  background-color: #45586c;
 }
 .list .list-body .list-item .item-icon {
-    width: 50px;
+  width: 50px;
 }
-.list .list-body .list-item .item-icon img{
-    width: 50px;
-    height: 50px;
-  
-    margin-right: 10px;
-}
-.list .list-body .list-item .item-title{
-    font-size: 16px;
-    font-weight: bold;
-    color: #fff;
-    display: flex;
-    width: 100%;
-    padding-left: 7px;
-    flex-direction: column;
-}
-.list .list-body .list-item .item-title span:nth-child(2){
-    font-size: 14px;
-    font-weight: normal;
-    color: #fff;
-}
-.list .list-body .list-item .item-actions{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    width: 103px;
-}
-.list .list-body .list-item .item-actions button{
-    border-radius: 100%;
-    width: 30px;
-    height: 30px;
-    margin: 0;
-    color: #fff;
-    font-size: 29px;
-    line-height: 1px;
-    font-weight: bold;
-    padding: 0;
-    background-color: rgba(176, 206, 226, 0.4);
+.list .list-body .list-item .item-icon img {
+  width: 50px;
+  height: 50px;
 
+  margin-right: 10px;
+}
+.list .list-body .list-item .item-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  display: flex;
+  width: 100%;
+  padding-left: 7px;
+  flex-direction: column;
+}
+.list .list-body .list-item .item-title span:nth-child(2) {
+  font-size: 14px;
+  font-weight: normal;
+  color: #fff;
+}
+.list .list-body .list-item .item-actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 103px;
+}
+.list .list-body .list-item .item-actions button {
+  border-radius: 100%;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  color: #fff;
+  font-size: 29px;
+  line-height: 1px;
+  font-weight: bold;
+  padding: 0;
+  background-color: rgba(176, 206, 226, 0.4);
 }
 .container-left {
-  margin:  auto;
+  margin: auto;
 }
 
 .modal_container input:invalid {
@@ -207,7 +247,7 @@ button {
 .list-group .list-item {
   padding: 10px;
   margin-bottom: 5px;
-  background-color: #45586C;
+  background-color: #45586c;
   border-radius: 5px;
 }
 
@@ -249,5 +289,3 @@ button {
 #visualizarFichasModal .border-bottom {
   border-bottom: 1px solid #45586c !important;
 }
-
-
