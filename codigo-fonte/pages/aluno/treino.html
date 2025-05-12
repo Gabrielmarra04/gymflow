@@ -150,6 +150,19 @@
   <script src="../../assets/js/gymflow.js"></script>
   <script src="../../db/localStorage.js"></script>
   <script src="../../assets/js/treinos.js"></script>
+  <script>
+    // Script para verificar se a URL contém um parâmetro de treino e redirecionar para a página de detalhes
+    document.addEventListener('DOMContentLoaded', function() {
+      // Verificar se há um parâmetro na URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const treinoParam = urlParams.get('treino');
+      
+      // Se houver um parâmetro treino, redirecionar para a página de detalhes
+      if (treinoParam) {
+        window.location.href = `./treino/treino-detalhe.html?treino=${treinoParam}`;
+      }
+    });
+  </script>
 </body>
 
 </html>

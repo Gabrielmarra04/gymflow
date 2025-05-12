@@ -710,3 +710,97 @@ fieldset legend {
         right: 10px;
     }
 }
+
+/* Estilos para a página de detalhes do treino */
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(176, 206, 226, 0.1);
+}
+
+.table-hover > tbody > tr:hover {
+    background-color: rgba(233, 93, 44, 0.1);
+}
+
+.table {
+    color: #fff;
+    border-color: #45586C;
+}
+
+.table thead th {
+    border-bottom: 2px solid #45586C;
+    color: #E95D2C;
+    font-weight: 600;
+}
+
+.table td, .table th {
+    border-top: 1px solid #45586C;
+    padding: 12px;
+}
+
+.alert {
+    background-color: #45586C;
+    border: none;
+    color: #fff;
+}
+
+.alert-warning {
+    background-color: rgba(233, 93, 44, 0.2);
+    border-left: 4px solid #E95D2C;
+}
+
+.alert-info {
+    background-color: rgba(176, 206, 226, 0.2);
+    border-left: 4px solid #B0CEE2;
+}
+
+.btn-outline-primary {
+    color: #E95D2C;
+    border-color: #E95D2C;
+}
+
+.btn-outline-primary:hover {
+    background-color: #E95D2C;
+    color: #fff;
+    border-color: #E95D2C;
+}
+
+/* Responsividade para a tabela de exercícios */
+@media (max-width: 768px) {
+    .table-responsive {
+        border: 0;
+    }
+    
+    .table thead {
+        display: none;
+    }
+    
+    .table tr {
+        margin-bottom: 15px;
+        display: block;
+        border: 1px solid #45586C;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .table td {
+        display: block;
+        text-align: right;
+        position: relative;
+        padding-left: 50%;
+        border-top: none;
+        border-bottom: 1px solid #45586C;
+    }
+    
+    .table td:last-child {
+        border-bottom: none;
+    }
+    
+    .table td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        font-weight: 600;
+        text-align: left;
+        color: #E95D2C;
+    }
+}

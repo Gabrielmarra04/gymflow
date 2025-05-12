@@ -192,8 +192,26 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Adicionar evento de clique para visualizar detalhes
         card.addEventListener('click', () => {
-            // TODO: Implementar visualização detalhada da ficha
+            // Log para depuração
             console.log('Ficha clicada:', ficha);
+            
+            // Criar URL amigável baseada no nome do treino
+            let urlTreino = ficha.id; // Usar ID como fallback
+            
+            // Se houver um nome de treino, usar para criar um parâmetro mais amigável
+            if (ficha.nome) {
+                // Normalizar o nome para URL (remover acentos, espaços, caracteres especiais)
+                urlTreino = ficha.nome
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '') // Remove acentos
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]/g, '-') // Substitui caracteres especiais por hífens
+                    .replace(/-+/g, '-') // Remove hífens duplicados
+                    .replace(/^-|-$/g, ''); // Remove hífens no início e fim
+            }
+            
+            // Navegar para a página de detalhes do treino usando query parameter
+            window.location.href = `./treino/treino-detalhe.html?treino=${encodeURIComponent(urlTreino)}&id=${ficha.id}`;
         });
         
         return card;
@@ -250,34 +268,49 @@ document.addEventListener('DOMContentLoaded', function() {
             exerciciosList.className = 'list-group mt-3';
             
             treino.exercicios.forEach(exercicio => {
-                const exercicioItem = document.createElement('li');
-                exercicioItem.className = 'list-group-item';
-                exercicioItem.innerHTML = `
-                    <strong>${exercicio.nome}</strong>
-                    <div>${exercicio.series} séries x ${exercicio.repeticoes} repetições</div>
-                    ${exercicio.observacao ? `<small class="text-muted">${exercicio.observacao}</small>` : ''}
-                `;
-                exerciciosList.appendChild(exercicioItem);
+                const item = document.createElement('li');
+                item.className = 'list-group-item';
+                item.textContent = exercicio.nome;
+                exerciciosList.appendChild(item);
             });
             
             cardBody.appendChild(exerciciosList);
         }
         
-        // Adicionar footer com data de criação
-        const cardFooter = document.createElement('div');
-        cardFooter.className = 'card-footer text-muted';
-        
-        const dataCriacao = treino.dataCriacao 
-            ? new Date(treino.dataCriacao).toLocaleDateString('pt-BR')
-            : 'Data não disponível';
-        
-        cardFooter.innerHTML = `
-            <small>Criado em: ${dataCriacao}</small>
+        // Adicionar metadados do treino
+        const metaData = document.createElement('div');
+        metaData.className = 'card-footer text-muted';
+        metaData.innerHTML = `
+            <small>Criado em: ${new Date(treino.dataCriacao).toLocaleDateString()}</small>
+            <small class="float-end">${treino.exercicios ? treino.exercicios.length : 0} exercícios</small>
         `;
         
         card.appendChild(cardHeader);
         card.appendChild(cardBody);
-        card.appendChild(cardFooter);
+        card.appendChild(metaData);
+        
+        // Adicionar evento de clique para abrir detalhes
+        card.addEventListener('click', () => {
+            console.log('Treino clicado:', treino);
+            
+            // Criar URL amigável baseada no nome do treino
+            let urlTreino = treino.id; // Usar ID como fallback
+            
+            // Se houver um nome de treino, usar para criar um parâmetro mais amigável
+            if (treino.nome) {
+                // Normalizar o nome para URL (remover acentos, espaços, caracteres especiais)
+                urlTreino = treino.nome
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '') // Remove acentos
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]/g, '-') // Substitui caracteres especiais por hífens
+                    .replace(/-+/g, '-') // Remove hífens duplicados
+                    .replace(/^-|-$/g, ''); // Remove hífens no início e fim
+            }
+            
+            // Navegar para a página de detalhes do treino usando query parameter
+            window.location.href = `./treino/treino-detalhe.html?treino=${encodeURIComponent(urlTreino)}&id=${treino.id}`;
+        });
         
         return card;
     }
