@@ -111,7 +111,7 @@
             <img class="pucminas" src="../../assets/img/pucminas.png" alt="PucMinas">
             <div class="acadPuc">
               <span class="academia">Academia Puc Minas</span>
-              <span class="personal">Personal Trainer</span>
+              <span class="personal" id="userName">Personal Trainer</span>
             </div>
           </div>
         </div>
@@ -152,16 +152,27 @@
   <script src="../../assets/js/treinos.js"></script>
   <script>
     // Script para verificar se a URL contém um parâmetro de treino e redirecionar para a página de detalhes
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       // Verificar se há um parâmetro na URL
       const urlParams = new URLSearchParams(window.location.search);
       const treinoParam = urlParams.get('treino');
-      
+
       // Se houver um parâmetro treino, redirecionar para a página de detalhes
       if (treinoParam) {
         window.location.href = `./treino/treino-detalhe.html?treino=${treinoParam}`;
       }
     });
+
+    // Carregar e exibir o nome do usuário atual
+    document.addEventListener('DOMContentLoaded', function () {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const userNameElement = document.getElementById('userName');
+
+      if (currentUser && currentUser.nome) {
+        userNameElement.textContent = currentUser.nome;
+      }
+    });
+
   </script>
 </body>
 

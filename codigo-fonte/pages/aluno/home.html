@@ -116,7 +116,7 @@
                         <img class="pucminas" src="../../assets/img/pucminas.png" alt="PucMinas">
                         <div class="acadPuc">
                             <span class="academia">Academia Puc Minas</span>
-                            <span class="personal">Personal Trainer</span>
+                            <span class="personal" id="userName">Personal Trainer</span>
                         </div>
                     </div>
                 </div>
@@ -141,6 +141,17 @@
     <script src="../../assets/js/bootstrap.bundle.min.js"></script>
     <!-- JavaScript do Projeto -->
     <script src="../../assets/js/gymflow.js"></script>
+    <script>
+        // Carregar e exibir o nome do usuário atual
+        document.addEventListener('DOMContentLoaded', function () {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userNameElement = document.getElementById('userName');
+
+            if (currentUser && currentUser.nome) {
+                userNameElement.textContent = currentUser.nome;
+            }
+        });
+    </script>
 </body>
 
 </html>

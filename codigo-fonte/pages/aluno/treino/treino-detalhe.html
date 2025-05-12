@@ -83,13 +83,15 @@
         <div class="header-main" style="display: flex; align-items: center; justify-content: space-between;">
           <!-- Custom breadcrumb that replaces the default breadcrumb -->
           <div class="custom-breadcrumb" id="custom-breadcrumb">
-            <a href="../treino.html" class="breadcrumb-link">TREINO</a> <span class="custom-breadcrumb-separator">&gt;</span> <span id="breadcrumb-treino-nome">Detalhes do Treino</span>
+            <a href="../treino.html" class="breadcrumb-link">TREINO</a> <span
+              class="custom-breadcrumb-separator">&gt;</span> <span id="breadcrumb-treino-nome">Detalhes do
+              Treino</span>
           </div>
           <div class="logo-gym">
             <img class="pucminas" src="../../../assets/img/pucminas.png" alt="PucMinas">
             <div class="acadPuc">
               <span class="academia">Academia Puc Minas</span>
-              <span class="personal">Personal Trainer</span>
+              <span class="personal" id="userName">Personal Trainer</span>
             </div>
           </div>
         </div>
@@ -101,17 +103,17 @@
             <div class="col-12">
               <!-- We don't need this heading anymore as we have the custom breadcrumb -->
               <!-- <h1 id="treino-nome" class="mb-4">Detalhes do Treino</h1> -->
-              
+
               <div class="text-center">
                 <button class="start-training-btn">Iniciar treino</button>
               </div>
-              
+
               <!-- Controles de modo treinamento (ocultos por padrão) -->
               <div class="training-mode-controls">
                 <div class="timer-box">
                   <span class="timer-display">00:00</span>
                 </div>
-                
+
                 <div class="progress-container">
                   <div class="progress-label">Concluído até agora</div>
                   <div class="progress-bar-container">
@@ -119,10 +121,10 @@
                     <div class="progress-text">0%</div>
                   </div>
                 </div>
-                
+
                 <button class="end-training-btn">Finalizar treino</button>
               </div>
-              
+
               <div id="exerciciosContainer" class="exercise-list mt-4">
                 <!-- Aqui serão carregados os exercícios do treino -->
                 <div class="d-flex justify-content-center">
@@ -149,6 +151,17 @@
   <script src="../../../assets/js/gymflow.js"></script>
   <script src="../../../db/localStorage.js"></script>
   <script src="../../../assets/js/treino-detalhe.js"></script>
+  <script>
+    // Carregar e exibir o nome do usuário atual
+    document.addEventListener('DOMContentLoaded', function () {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const userNameElement = document.getElementById('userName');
+
+      if (currentUser && currentUser.nome) {
+        userNameElement.textContent = currentUser.nome;
+      }
+    });
+  </script>
 </body>
 
-</html> 
+</html>
