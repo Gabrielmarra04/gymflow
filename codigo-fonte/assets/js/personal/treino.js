@@ -37,7 +37,11 @@ document.querySelector("#salvarExercicio").addEventListener("click", function ()
     }
     else {
 
-        db.insert("exercicios", { nome: form_name_exercicio.value, grupo: form_name_grupo.value });
+        db.insert("exercicios", { 
+            nome: form_name_exercicio.value, 
+            grupo: form_name_grupo.value,
+            imagem: "../../../assets/img/treinos/subindo.png" // Default image path
+        });
         form_name_exercicio.value = ""; // Limpa o campo de entrada
         form_name_grupo.value = ""; // Limpa o campo de entrada
         alert("Exercício salvo com sucesso!");
@@ -87,27 +91,16 @@ document.querySelector("#atualizarExercicio").addEventListener("click", function
         return;
     }
 
-    // Atualiza conforme a origem do exercício
-    if (exercicioEditando === 'ficha') {
-        // Atualiza na ficha temporária
-        const index = exerciciosNaFicha.findIndex(ex => ex.id == exercicioId);
-        if (index !== -1) {
-            exerciciosNaFicha[index] = {
-                ...exerciciosNaFicha[index],
-                seriesReps,
-                carga,
-                descanso
-            };
-            atualizarFichaTreinamento();
-        }
-    } else {
-        // Atualiza no banco de dados (código original do seu colega)
-        db.update("exercicios", exercicioId, { 
-            series_repeticao: seriesReps, 
-            carga: carga, 
-            descanso: descanso 
-        });
-        showListaExercicios();
+    // Atualiza o exercício na ficha
+    const exercicioIndex = exerciciosNaFicha.findIndex(ex => ex.id == exercicioId);
+    if (exercicioIndex !== -1) {
+        exerciciosNaFicha[exercicioIndex] = {
+            ...exerciciosNaFicha[exercicioIndex],
+            seriesReps,
+            carga,
+            descanso
+        };
+        atualizarFichaTreinamento();
     }
 
     bootstrap.Modal.getInstance(updateExercicioModal).hide();
@@ -135,6 +128,7 @@ function showListaExercicios() {
         listaExercicios.forEach(exercicio => { // Itera sobre cada exercício na lista
             let li = document.createElement("li"); // Cria um novo item de lista
             li.className = "list-item"; // Adiciona a classe ao item de lista
+            // TODO: usar imagem correta
             li.innerHTML = `
                 <div class="item-icon">
                     <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
@@ -235,7 +229,7 @@ function atualizarFichaTreinamento() {
         li.className = "list-item";
         li.innerHTML = `
             <div class="item-icon">
-                <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
+                <img src="${exercicio.imagem}" alt="Exercício">
             </div>
             <div class="item-title">
                 <span>${exercicio.nome}</span>
@@ -266,62 +260,106 @@ function removerDaFicha(exercicioId) {
     }
 }
 
-javascript
-document.querySelector("#atualizarExercicio").addEventListener("click", function() {
-    const exercicioId = document.querySelector("#form_id_exercicio").value;
-    const seriesReps = document.querySelector("#form_series_repeticao").value;
-    const carga = document.querySelector("#form_carga").value;
-    const descanso = document.querySelector("#form_descanso").value;
-
-    if (!seriesReps || !carga || !descanso) {
-        document.querySelector('.form-text-erro').style.opacity = "1";
-        setTimeout(() => document.querySelector('.form-text-erro').style.opacity = "0", 2000);
-        return;
-    }
-
-    // Atualiza o exercício na ficha
-    const exercicioIndex = exerciciosNaFicha.findIndex(ex => ex.id == exercicioId);
-    if (exercicioIndex !== -1) {
-        exerciciosNaFicha[exercicioIndex] = {
-            ...exerciciosNaFicha[exercicioIndex],
-            seriesReps,
-            carga,
-            descanso
-        };
-        atualizarFichaTreinamento();
-    }
-
-    bootstrap.Modal.getInstance(updateExercicioModal).hide();
-});
 // Inicializa a ficha quando a página carrega
 document.addEventListener('DOMContentLoaded', function() {
     atualizarFichaTreinamento();
 });
+
 // Função para salvar a ficha (atualizada)
 function salvarConfigFicha() {
-    const nome = document.getElementById('nomeFicha').value;
-    const dias = document.getElementById('diasFicha').value;
+    console.log("Função salvarConfigFicha do treino.js foi chamada");
     
-    if (!nome || !dias) {
-        alert('Preencha todos os campos!');
+    // Obter os dados da ficha
+    const nomeFicha = document.getElementById('nomeFicha').value;
+    console.log("Valor do campo nomeFicha:", nomeFicha);
+    
+    const userId = document.getElementById('id_user').value;
+    console.log("Valor do campo id_user:", userId);
+    
+    const diasSelecionados = document.getElementById('id_dias').value;
+    console.log("Valor do campo id_dias:", diasSelecionados);
+    
+    // Verificar se o elemento nomeFicha existe
+    console.log("Elemento nomeFicha:", document.getElementById('nomeFicha'));
+    
+    // Validações básicas
+    if (!nomeFicha) {
+        console.log("Nome da ficha não foi preenchido");
+        alert('Digite um nome para a ficha de treino');
+        return;
+    }
+    
+    if (!userId) {
+        alert('Selecione um aluno para esta ficha de treino');
+        return;
+    }
+    
+    if (!diasSelecionados) {
+        alert('Selecione pelo menos um dia da semana para o treino');
         return;
     }
     
     if (exerciciosNaFicha.length === 0) {
-        alert('Adicione exercícios à ficha antes de salvar!');
+        alert('Adicione pelo menos um exercício à ficha de treino');
         return;
     }
     
-    // Salva no banco de dados
-    db.insert("fichas", { 
-        nome: nome, 
-        dias: dias,
-        exercicios: exerciciosNaFicha,
-        dataCriacao: new Date().toLocaleDateString()
+    // Obter informações sobre os dias selecionados
+    const diasCheckboxes = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
+    const diasCompletos = {
+        'seg': 'Segunda',
+        'ter': 'Terça',
+        'qua': 'Quarta',
+        'qui': 'Quinta',
+        'sex': 'Sexta',
+        'sab': 'Sábado',
+        'dom': 'Domingo'
+    };
+    
+    const diasArray = diasSelecionados.split(',');
+    const diasTexto = diasArray.map(dia => diasCompletos[dia]).join(', ');
+    
+    // Criar objeto de ficha de treino
+    const novaFicha = {
+        nome: nomeFicha,
+        alunoId: userId,
+        alunoNome: document.getElementById('nome_user').textContent,
+        diasSemana: diasArray,
+        diasTexto: diasTexto,
+        exercicios: [...exerciciosNaFicha],
+        dataCriacao: new Date().toLocaleDateString(),
+        createdBy: 'personal'
+    };
+    
+    // Salvar no banco de dados
+    db.insert("fichas", novaFicha);
+    
+    console.log('Ficha salva:', novaFicha);
+    alert(`Ficha "${nomeFicha}" foi salva com sucesso!`);
+    
+    // Limpar o formulário após salvar
+    limparFormularioFicha();
+}
+
+// Função para limpar o formulário de ficha
+function limparFormularioFicha() {
+    // Limpar campos
+    document.getElementById('nomeFicha').value = '';
+    document.getElementById('id_user').value = '';
+    document.getElementById('nome_user').textContent = 'Usuario';
+    document.getElementById('id_dias').value = '';
+    document.getElementById('nome_dias').textContent = 'Dias';
+    
+    // Desmarcar todos os checkboxes
+    const diasCheckboxes = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
+    diasCheckboxes.forEach(dia => {
+        const checkbox = document.getElementById(dia);
+        if (checkbox) checkbox.checked = false;
     });
     
-    alert('Ficha salva com sucesso!');
-    bootstrap.Modal.getInstance(document.getElementById('configFichaModal')).hide();
+    // Limpar lista de exercícios
+    exerciciosNaFicha = [];
+    atualizarFichaTreinamento();
 }
 
 // Função para visualizar fichas
@@ -379,32 +417,4 @@ function visualizarFichas() {
     document.getElementById('visualizarFichasModal').addEventListener('hidden.bs.modal', function() {
         document.body.removeChild(modalContainer);
     });
-}
-
-
-// Função para salvar a ficha (atualizada)
-function salvarConfigFicha() {
-    const nome = document.getElementById('nomeFicha').value;
-    const dias = document.getElementById('diasFicha').value;
-    
-    if (!nome || !dias) {
-        alert('Preencha todos os campos!');
-        return;
-    }
-    
-    if (exerciciosNaFicha.length === 0) {
-        alert('Adicione exercícios à ficha antes de salvar!');
-        return;
-    }
-    
-    // Salva no banco de dados
-    db.insert("fichas", { 
-        nome: nome, 
-        dias: dias,
-        exercicios: [...exerciciosNaFicha], // Cria uma cópia do array
-        dataCriacao: new Date().toLocaleDateString()
-    });
-    
-    alert(`Ficha "${nome}" salva com sucesso!`);
-    bootstrap.Modal.getInstance(document.getElementById('configFichaModal')).hide();
 }
