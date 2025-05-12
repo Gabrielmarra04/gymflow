@@ -15,18 +15,25 @@ document.addEventListener('DOMContentLoaded', function() {
     init();
 
     function init() {
-        setupEventListeners();
-        loadVideos();
+        // Verificar se estamos na página de vídeos antes de inicializar
+        if (elements.form) {
+            setupEventListeners();
+            loadVideos();
+        }
     }
 
     function setupEventListeners() {
-        // Modal
-        elements.openBtn.addEventListener('click', openModal);
-        elements.closeBtn.addEventListener('click', closeModal);
-        window.addEventListener('click', outsideClick);
+        // Modal - verificar se os elementos existem
+        if (elements.openBtn) elements.openBtn.addEventListener('click', openModal);
+        if (elements.closeBtn) elements.closeBtn.addEventListener('click', closeModal);
+        
+        // Verificar se o modal existe antes de adicionar o evento de clique fora
+        if (elements.modal) {
+            window.addEventListener('click', outsideClick);
+        }
 
         // Formulário
-        elements.form.addEventListener('submit', handleFormSubmit);
+        if (elements.form) elements.form.addEventListener('submit', handleFormSubmit);
     }
 
     function openModal() {
@@ -40,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function outsideClick(e) {
-        if (e.target === elements.modal) {
+        if (elements.modal && e.target === elements.modal) {
             closeModal();
         }
     }

@@ -124,13 +124,15 @@ document.getElementById('btnSalvarAluno').addEventListener('click', function() {
   const imc = document.getElementById('resultadoIMC').value;
   const usuario = document.getElementById('usuario').value.trim();
   const senha = document.getElementById('senha').value.trim();
+  const tipoDeConta = 'aluno';
+  const id = crypto.randomUUID();
 
   if (!nome || !usuario || !senha) {
     alert('Preencha Nome, Usuário e Senha.');
     return;
   }
 
-  const novoAluno = { nome, genero, idade, nivel, altura, peso, imc, usuario, senha };
+  const novoAluno = { id, nome, genero, idade, nivel, altura, peso, imc, usuario, senha, tipoDeConta };
 
   if (indiceEditando !== null) {
     alunos[indiceEditando] = novoAluno;
@@ -178,13 +180,14 @@ document.getElementById('btnSalvarPersonal').addEventListener('click', function 
   const idade = document.getElementById('idadePersonal').value;
   const usuario = document.getElementById('usuarioPersonal').value.trim();
   const senha = document.getElementById('senhaPersonal').value.trim();
+  const id = crypto.randomUUID();
 
   if (!nome || !usuario || !senha) {
     alert('Preencha Nome, Usuário e Senha.');
     return;
   }
 
-  const novoPersonal = { nome, idade, usuario, senha, tipo: 'personal' };
+  const novoPersonal = { id, nome, idade, usuario, senha, tipo: 'personal' };
 
   if (indiceEditando !== null) {
     alunos[indiceEditando] = novoPersonal;

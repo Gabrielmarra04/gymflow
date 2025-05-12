@@ -229,7 +229,7 @@
                                     <legend>Configurar Ficha</legend>
                                     <div class="mb-3">
                                         <label class="form-label">Nome da Ficha</label>
-                                        <input type="text" class="form-control" id="nomeFicha"
+                                        <input type="text" class="form-control" id="modalNomeFicha"
                                             placeholder="Ex: Treino A">
 
                                     </div>
@@ -318,8 +318,8 @@
                                             placeholder="Ex: Treino A">
                                         <label class="input-group-text dropdown-toggle user_selected"
                                             data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
-                                            <input type="hidden" id="id_user" value="">
-                                            <span id="nome_user" style="">Dias</span>
+                                            <input type="hidden" id="id_dias" value="">
+                                            <span id="nome_dias" style="">Dias</span>
 
                                             <i class="bi bi-calendar-day"></i>
                                         </label>
@@ -406,18 +406,14 @@
 
                                         <ul class="dropdown-menu dropdown-menu-end">
                                             <div class="input-group input-group-sm input_search_user">
-                                                <input type="text" class="form-control " id=""
+                                                <input type="text" class="form-control" id="buscarUsuarioInput"
                                                     placeholder="Buscar usuario">
                                             </div>
                                             <div id="user_list_seach">
                                                 <li>
                                                     <h6 class="dropdown-header">Nenhum usuário foi cadastrado.</h6>
                                                 </li>
-
-
                                             </div>
-
-
                                         </ul>
 
                                     </div>
@@ -448,7 +444,7 @@
 
                                 </ul>
                                 <div class="list-footer">
-                                    <button type="button" class="tema-botao" onclick="salvarConfigFicha()">
+                                    <button type="button" class="tema-botao" onclick="console.log('Botão salvar clicado', document.getElementById('nomeFicha').value); salvarConfigFicha();">
                                         Salvar ficha</button>
                                 </div>
                             </div>
@@ -470,25 +466,51 @@
                     modal.show();
                 }
 
-                // Função para salvar as configurações
-                function salvarConfigFicha() {
-                    const nome = document.getElementById('nomeFicha').value;
-                    const dias = document.getElementById('diasFicha').value;
+                // Configurar seleção de dias da semana
+                document.addEventListener('DOMContentLoaded', function() {
+                    const diasCheckboxes = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
+                    const diasCompletos = {
+                        'seg': 'Segunda',
+                        'ter': 'Terça',
+                        'qua': 'Quarta',
+                        'qui': 'Quinta',
+                        'sex': 'Sexta',
+                        'sab': 'Sábado',
+                        'dom': 'Domingo'
+                    };
 
-                    if (!nome || !dias) {
-                        alert('Preencha todos os campos!');
-                        return;
+                    diasCheckboxes.forEach(dia => {
+                        const checkbox = document.getElementById(dia);
+                        if (checkbox) {
+                            checkbox.addEventListener('change', atualizarDiasSelecionados);
+                        }
+                    });
+
+                    function atualizarDiasSelecionados() {
+                        const selecionados = diasCheckboxes.filter(dia => document.getElementById(dia).checked);
+                        const nomesDias = selecionados.map(dia => diasCompletos[dia]);
+                        
+                        // Atualizar o texto exibido
+                        const nomeDiasElement = document.getElementById('nome_dias');
+                        if (nomeDiasElement) {
+                            if (nomesDias.length === 0) {
+                                nomeDiasElement.textContent = 'Dias';
+                            } else if (nomesDias.length <= 3) {
+                                nomeDiasElement.textContent = nomesDias.join(', ');
+                            } else {
+                                nomeDiasElement.textContent = `${nomesDias.length} dias selecionados`;
+                            }
+                        }
+
+                        // Armazenar IDs dos dias selecionados
+                        const idDiasElement = document.getElementById('id_dias');
+                        if (idDiasElement) {
+                            idDiasElement.value = selecionados.join(',');
+                        }
                     }
-
-                    // salvar no banco de dados ou fazer o que precisar
-                    console.log('Ficha configurada:', { nome, dias });
-                    alert('Configurações salvas!');
-
-                    // Fecha o modal
-                    bootstrap.Modal.getInstance(document.getElementById('configFichaModal')).hide();
-                }
-
+                });
             </script>
+            
             <div>
 
                 <!--Pé da Pagina-->
@@ -501,12 +523,17 @@
 
         </div>
 
-        <!-- Bootstrap JS -->
-        <script src="../../../assets/js/bootstrap.bundle.min.js"></script>
-        <!-- JavaScript do Projeto -->
-        <script src="../../../db/localStorage.js"></script>
-        <script src="../../../assets/js/personal/treino.js"></script>
-        <script src="../../../assets/js/gymflow.js"></script>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="../../../assets/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript do Projeto -->
+    <script src="../../../db/localStorage.js"></script>
+    <script src="../../../assets/js/personal/treino.js"></script>
+    <script src="../../../assets/js/gymflow.js"></script>
+    <!-- Nova Ficha JS -->
+    <script src="../../../assets/js/personal/nova-ficha.js"></script>
+
 </body>
 
 </html>
