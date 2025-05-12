@@ -46,12 +46,15 @@
                                     <i class="bi bi-eye" id="toggleIcon"></i>
                                 </span>
                             </div>
+                            <div id="loginError" class="alert alert-danger d-none" role="alert">
+                                Login ou senha inválidos. Por favor, tente novamente.
+                            </div>
                             <div class="form-link">
                                 <a href="#">Esqueceu sua senha?</a>
                             </div>
 
                         </form>
-                        <a href="pages/personal/home.html" class="btn btn-entrar">Entrar</a>
+                        <button onclick="if(validarLogin()) window.location.href='pages/personal/home.html'" class="btn btn-entrar">Entrar</button>
                         <div class="form-link">
                             <span>Ainda não tem uma conta?</span>
                             <a href="#">Cadastre-se</a>

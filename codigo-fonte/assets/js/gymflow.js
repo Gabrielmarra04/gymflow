@@ -243,7 +243,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// Função para alternar visibilidade de senha (se necessário)
+// Função para alternar visibilidade de senha
 function togglePassword() {
     const passwordInput = document.getElementById('floatingPassword');
     const toggleIcon = document.getElementById('toggleIcon');
@@ -252,4 +252,44 @@ function togglePassword() {
     passwordInput.type = isPassword ? 'text' : 'password';
     toggleIcon.classList.toggle('bi-eye', !isPassword);
     toggleIcon.classList.toggle('bi-eye-slash', isPassword);
+}
+
+// Função de validação de login
+window.validarLogin = function() {    
+    const login = document.getElementById('floatingInput');
+    const senha = document.getElementById('floatingPassword');
+    const errorDiv = document.getElementById('loginError');
+
+    // Default admin login check
+       if (login.value === 'admin' && senha.value === 'admin') {
+        errorDiv.classList.add('d-none');
+        return true;
+    }
+    
+    if (!login || !senha || !errorDiv) {
+        console.error('Elementos do formulário não encontrados');
+        return false;
+    }
+    
+    // Validação básica
+    if (login.value.trim() === '' || senha.value.trim() === '') {
+        errorDiv.classList.remove('d-none');
+        return false;
+    }
+
+    // Verificar credenciais no localStorage
+    const users = JSON.parse(localStorage.getItem('alunos') || '[]');
+    console.log(users);
+    const user = users.find(u => u.usuario === login.value && u.senha === senha.value);
+    
+    if (!user) {
+        errorDiv.classList.remove('d-none');
+        return false;
+    }
+    
+    // Armazenar usuário logado
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    
+    errorDiv.classList.add('d-none');
+    return true;
 }
