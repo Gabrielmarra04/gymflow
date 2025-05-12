@@ -1,0 +1,393 @@
+/* Exercise Details Page Styles */
+body {
+    background: #1A2730;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Header and Breadcrumb Styles */
+.root_header {
+    margin-bottom: 2rem;
+}
+
+.header-main {
+    background: #45586C;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.custom-breadcrumb {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 28px;
+    line-height: 1.2;
+    padding: 8px 0;
+}
+
+.breadcrumb-link {
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.breadcrumb-link:hover {
+    color: #E95D2C;
+}
+
+.custom-breadcrumb-separator {
+    color: #FFFFFF;
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.2;
+    padding: 0 4px;
+}
+
+.breadcrumb-current {
+    color: #FFFFFF;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .custom-breadcrumb > * {
+        font-size: clamp(20px, 3.5vw, 32px);
+    }
+    
+    .breadcrumb-link {
+        max-width: min(250px, 25%);
+    }
+}
+
+@media (max-width: 768px) {
+    .custom-breadcrumb,
+    .custom-breadcrumb-separator,
+    .breadcrumb-current {
+        font-size: 20px;
+    }
+    
+    .breadcrumb-link {
+        max-width: min(200px, 20%);
+    }
+    
+    .academia {
+        font-size: 20px;
+        line-height: 24px;
+    }
+
+    .personal {
+        font-size: 13px;
+        line-height: 16px;
+    }
+}
+
+/* Logo Gym Styles */
+.logo-gym {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pucminas {
+    height: 83px;
+    width: auto;
+}
+
+.acadPuc {
+    display: flex;
+    flex-direction: column;
+}
+
+.academia {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 29px;
+    color: #FFFFFF;
+}
+
+.personal {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 18px;
+    color: #FFFFFF;
+}
+
+/* Page Layout */
+.page_root {
+    display: flex;
+    min-height: 100vh;
+    padding-left: 0;
+}
+
+.col-left {
+    width: 134px;
+    background: #45586C;
+    border-radius: 10px;
+    padding: 40px 0;
+    margin-right: 30px;
+}
+
+.col-right {
+    flex: 1;
+    padding-right: 20px;
+}
+
+/* Exercise Content Styles */
+.exercise-content {
+    margin-bottom: 2rem;
+    padding-left: 0;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    background: rgba(176, 206, 226, 0.5);
+    border-radius: 10px;
+    padding: 10px 20px;
+    color: #FFFFFF;
+    text-decoration: none;
+    width: fit-content;
+    margin-bottom: 1.5rem;
+}
+
+.back-button i {
+    margin-right: 10px;
+    font-size: 20px;
+}
+
+.back-button span {
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.exercise-title {
+    font-weight: 700;
+    font-size: 32px;
+    color: #FFFFFF;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.exercise-layout {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 2rem;
+}
+
+.exercise-image-container {
+    flex: 0 0 auto;
+    width: 40%;
+    max-width: 450px;
+}
+
+.exercise-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    aspect-ratio: 1/1;
+    background-color: #ffffff;
+}
+
+.exercise-details-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Meta boxes row */
+.meta-boxes-row {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.meta-box {
+    flex: 1;
+    background: rgba(176, 206, 226, 0.5);
+    border-radius: 10px;
+    padding: 1rem;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.meta-box-title {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 1rem;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.meta-box-value {
+    font-size: 18px;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+/* Carga box styles */
+.carga-box {
+    background: rgba(176, 206, 226, 0.5);
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.carga-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.edit-carga-btn {
+    width: 20px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: #FFFFFF;
+}
+
+.edit-carga-btn i {
+    font-size: 16px;
+}
+
+.carga-value-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carga-edit-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    justify-content: center;
+}
+
+.carga-input {
+    width: 60px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 5px;
+    padding: 0 5px;
+    font-family: 'Inter';
+    font-size: 16px;
+    text-align: center;
+}
+
+.carga-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.carga-btn {
+    width: 25px;
+    height: 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+}
+
+.carga-btn.confirm {
+    background-color: #28a745;
+}
+
+.carga-btn.cancel {
+    background-color: #dc3545;
+}
+
+/* Notes Section */
+.notes-section {
+    background: rgba(176, 206, 226, 0.5);
+    border-radius: 10px;
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.notes-title {
+    font-weight: 700;
+    font-size: 18px;
+    color: #FFFFFF;
+    margin-bottom: 1rem;
+}
+
+.notes-input {
+    flex: 1;
+    min-height: 150px;
+    background: rgba(217, 217, 217, 0.5);
+    border: none;
+    border-radius: 8px;
+    padding: 1rem;
+    color: #FFFFFF;
+    font-size: 16px;
+    margin-bottom: 1rem;
+    resize: none;
+}
+
+.notes-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.save-button {
+    background: #E95D2C;
+    border: none;
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 10px;
+    cursor: pointer;
+    width: 100%;
+    height: 44px;
+    text-transform: uppercase;
+}
+
+.save-button:hover {
+    background: #d54d1f;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .exercise-layout {
+        flex-direction: column;
+    }
+
+    .exercise-image-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .exercise-image {
+        max-height: 400px;
+        object-fit: contain;
+    }
+
+    .meta-boxes-row {
+        flex-direction: column;
+    }
+
+    .meta-box {
+        width: 100%;
+    }
+} 

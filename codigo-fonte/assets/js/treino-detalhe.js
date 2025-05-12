@@ -331,12 +331,19 @@ document.addEventListener('DOMContentLoaded', function() {
         const card = document.createElement('div');
         card.className = 'exercise-card';
         
+        // Adicionar cursor pointer e evento de clique
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const treinoId = urlParams.get('id');
+            window.location.href = `exercicio-detalhe.html?treino=${treinoId}&exercicio=${exercicio.id}`;
+        });
+        
         // Criar a área da imagem
         const imageContainer = document.createElement('div');
         imageContainer.className = 'exercise-image';
         
         // Tentar carregar uma imagem para o exercício ou usar um ícone de placeholder
-        console.log(exercicio);
         const imageSrc = exercicio.imagem;
         if (imageSrc) {
             const img = document.createElement('img');
