@@ -4,17 +4,6 @@ body {
   margin: 0;
 }
 
-.container.page_root {
-  display: flex;
-  height: 100vh;
-}
-
-.col-right {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
 .root_body {
   flex: 1;
   overflow-y: auto;
@@ -27,7 +16,11 @@ body {
   padding: 30px 10px 0px 10px;
 }
 
-.col-right .root_body .btn-primary {
+.extended-header .header-main {
+  box-shadow: 0px 1px 6px #000000b8;
+}
+
+.col-right .root_header .btn-primary {
   background-color: #E95D2C;
   color: #fff;
   border-radius: 5px;

@@ -105,7 +105,7 @@
         </div>
         <div class="col-right">
 
-            <header class="root_header">
+            <header class="root_header extended-header">
                 <div class="header-main">
                     <nav aria-label="breadcrumb" class="breadcrumb-nav">
                         <ol class="breadcrumb">
@@ -122,16 +122,33 @@
                         </div>
                     </div>
                 </div>
+                <div class="extended-header-content">
 
+                    <!-- botão para criar Aluno -->
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAluno">
+                        Cadastrar Aluno
+                    </button>
+                    <!-- botão para criar Personal -->
+                    <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split"
+                        onclick="abrirModalPersonal()" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Clique para cadastrar um Personal">
+                        <span class="visually-hidden">Personal</span>
+                    </button>
+
+                </div>
             </header>
 
             <main class="root_body">
-                <!-- botão para criar Aluno -->
-                <div class="text-end mb-3"><button class="btn btn-primary" data-bs-toggle="modal"
-                        data-bs-target="#modalAluno">
+                <!-- <div class="text-end mb-3" role="group">
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAluno">
                         Cadastrar Aluno
                     </button>
-                </div>
+                    <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split"
+                        onclick="abrirModalPersonal()" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Clique para cadastrar um Personal">
+                        <span class="visually-hidden">Personal</span>
+                    </button>
+                </div> -->
                 <!-- modal para criar Aluno -->
                 <div class="modal fade" id="modalAluno" tabindex="-1" aria-labelledby="modalAlunoLabel"
                     aria-hidden="true">
@@ -211,6 +228,48 @@
                         </div>
                     </div>
                 </div>
+                <!-- Modal Personal -->
+                <div class="modal fade" id="modalPersonal" tabindex="-1" aria-labelledby="modalPersonalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content p-4">
+                            <h5 class="modal-title mb-3" id="modalPersonalLabel">Cadastrar Personal</h5>
+                            <!-- Nome e idade -->
+                            <form id="formAluno">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nome</label>
+                                        <input type="text" class="form-control" id="nomePersonal" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Idade</label>
+                                        <input type="number" class="form-control" id="idadePersonal" required>
+                                    </div>
+
+                                </div>
+                                <!-- usuario e senha -->
+                                <div class="row mb-3 mt-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Usuário</label>
+                                        <input type="text" class="form-control" id="usuarioPersonal" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Senha</label>
+                                        <input type="password" class="form-control" id="senhaPersonal" required>
+                                    </div>
+                                </div>
+
+                                <div class="button-container mt-4">
+                                    <div>
+                                        <button class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
+                                        <button type="button" class="btn btn-save"
+                                            id="btnSalvarPersonal">Salvar</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
                 <!-- List para editar Aluno -->
                 <div class="table-responsive mt-4">
                     <table class="table table-bordered table-dark table-hover text-white text-center align-middle"
@@ -244,7 +303,14 @@
     <!-- Bootstrap JS -->
     <script src="../../assets/js/bootstrap.bundle.min.js"></script>
     <!-- JavaScript do Projeto -->
-    <script src="../../assets/js/personal/perfil.js"></script>
+    <script src="../../assets/js/personal/perfil.js">
+        document.addEventListener('DOMContentLoaded', function () {
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (el) {
+                return new bootstrap.Tooltip(el);
+            });
+        });
+    </script>
 </body>
 
 </html>
