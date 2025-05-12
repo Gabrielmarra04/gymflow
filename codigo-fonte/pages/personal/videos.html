@@ -96,14 +96,14 @@
             </nav>
         </div>
         <div class="col-right">
-          
 
-            
+
+
             <header class="root_header">
                 <div class="header-main">
                     <nav aria-label="breadcrumb" class="breadcrumb-nav">
                         <ol class="breadcrumb">
-                        <!-- <li class="breadcrumb-item"><a href="#">Treinos</a></li> -->                      
+                            <!-- <li class="breadcrumb-item"><a href="#">Treinos</a></li> -->
                             <li class="breadcrumb-item active" aria-current="page">Vídeos</li>
                         </ol>
                     </nav>
@@ -111,11 +111,11 @@
                         <img class="pucminas" src="../../assets/img/pucminas.png" alt="PucMinas">
                         <div class="acadPuc">
                             <span class="academia">Academia Puc Minas</span>
-                            <span class="personal">Personal Trainer</span>
+                            <span class="personal" id="userName">Personal Trainer</span>
                         </div>
                     </div>
                 </div>
-               
+
             </header>
 
             <main class="root_body">
@@ -177,6 +177,17 @@
     <script src="../../assets/js/bootstrap.bundle.min.js"></script>
     <!-- JavaScript do Projeto -->
     <script src="../../assets/js/gymflow.js"></script>
+    <script>
+        // Carregar e exibir o nome do usuário atual
+        document.addEventListener('DOMContentLoaded', function () {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userNameElement = document.getElementById('userName');
+
+            if (currentUser && currentUser.nome) {
+                userNameElement.textContent = currentUser.nome;
+            }
+        });
+    </script>
 </body>
 
 </html>

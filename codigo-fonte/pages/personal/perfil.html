@@ -118,7 +118,7 @@
                         <img class="pucminas" src="../../assets/img/pucminas.png" alt="PucMinas">
                         <div class="acadPuc">
                             <span class="academia">Academia Puc Minas</span>
-                            <span class="personal">Personal Trainer</span>
+                            <span class="personal" id="userName">Personal Trainer</span>
                         </div>
                     </div>
                 </div>
@@ -303,12 +303,23 @@
     <!-- Bootstrap JS -->
     <script src="../../assets/js/bootstrap.bundle.min.js"></script>
     <!-- JavaScript do Projeto -->
-    <script src="../../assets/js/personal/perfil.js">
+    <script src="../../assets/js/personal/perfil.js"></script>
+    <script>
         document.addEventListener('DOMContentLoaded', function () {
             const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
             tooltipTriggerList.map(function (el) {
                 return new bootstrap.Tooltip(el);
             });
+        });
+
+        // Carregar e exibir o nome do usuário atual
+        document.addEventListener('DOMContentLoaded', function () {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userNameElement = document.getElementById('userName');
+
+            if (currentUser && currentUser.nome) {
+                userNameElement.textContent = currentUser.nome;
+            }
         });
     </script>
 </body>
