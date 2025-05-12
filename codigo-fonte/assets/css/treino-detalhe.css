@@ -1,6 +1,13 @@
 /* Estilos específicos para a página de detalhes do treino */
 
 /* Customização do breadcrumb */
+.header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px; /* Ensure consistent height */
+}
+
 .custom-breadcrumb {
   font-family: 'Inter', sans-serif;
   font-style: normal;
@@ -8,7 +15,20 @@
   font-size: 40px;
   line-height: 48px;
   color: #FFFFFF;
-  margin-bottom: 20px;
+  margin-bottom: 0; /* Remove bottom margin */
+  display: flex;
+  align-items: center; /* Center vertically */
+}
+
+.breadcrumb-link {
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb-link:hover {
+  color: #E95D2C;
+  text-decoration: none;
 }
 
 .custom-breadcrumb-separator {
@@ -167,13 +187,14 @@
   font-family: 'Inter', sans-serif;
   font-style: normal;
   font-weight: 700;
-  font-size: 28px;
+  font-size: 24px;
   line-height: 34px;
-  padding: 8px 25px;
+  padding: 8px 15px;
   cursor: pointer;
-  width: 250px;
+  min-width: 200px;
   height: 51px;
   text-align: center;
+  white-space: nowrap;
 }
 
 .end-training-btn:hover {

@@ -336,7 +336,8 @@ document.addEventListener('DOMContentLoaded', function() {
         imageContainer.className = 'exercise-image';
         
         // Tentar carregar uma imagem para o exercício ou usar um ícone de placeholder
-        const imageSrc = getExerciseImage(exercicio.nome);
+        console.log(exercicio);
+        const imageSrc = exercicio.imagem;
         if (imageSrc) {
             const img = document.createElement('img');
             img.src = imageSrc;
@@ -400,26 +401,26 @@ document.addEventListener('DOMContentLoaded', function() {
         return card;
     }
     
-    function getExerciseImage(exerciseName) {
-        // Esta função pode ser expandida para incluir mais imagens específicas
-        // para diferentes tipos de exercícios
-        if (!exerciseName) return null;
+    // function getExerciseImage(exerciseName) {
+    //     // Esta função pode ser expandida para incluir mais imagens específicas
+    //     // para diferentes tipos de exercícios
+    //     if (!exerciseName) return null;
         
-        const exerciseNameLower = exerciseName.toLowerCase();
+    //     const exerciseNameLower = exerciseName.toLowerCase();
         
-        // Mapear nomes de exercícios para imagens
-        // No futuro, isso poderia vir de uma base de dados
-        if (exerciseNameLower.includes('agachamento')) {
-            return '../../../assets/img/exercicios/agachamento.jpg';
-        } else if (exerciseNameLower.includes('leg') || exerciseNameLower.includes('perna')) {
-            return '../../../assets/img/exercicios/leg.jpg';
-        } else if (exerciseNameLower.includes('elevação') || exerciseNameLower.includes('gluteo')) {
-            return '../../../assets/img/exercicios/hip.jpg';
-        } else if (exerciseNameLower.includes('extensora') || exerciseNameLower.includes('cadeira')) {
-            return '../../../assets/img/exercicios/extensora.jpg';
-        }
+    //     // Mapear nomes de exercícios para imagens
+    //     // No futuro, isso poderia vir de uma base de dados
+    //     if (exerciseNameLower.includes('agachamento')) {
+    //         return '../../../assets/img/exercicios/agachamento.jpg';
+    //     } else if (exerciseNameLower.includes('leg') || exerciseNameLower.includes('perna')) {
+    //         return '../../../assets/img/exercicios/leg.jpg';
+    //     } else if (exerciseNameLower.includes('elevação') || exerciseNameLower.includes('gluteo')) {
+    //         return '../../../assets/img/exercicios/hip.jpg';
+    //     } else if (exerciseNameLower.includes('extensora') || exerciseNameLower.includes('cadeira')) {
+    //         return '../../../assets/img/exercicios/extensora.jpg';
+    //     }
         
-        // Se não encontrou uma imagem específica
-        return null;
-    }
+    //     // Se não encontrou uma imagem específica
+    //     return null;
+    // }
 }); 

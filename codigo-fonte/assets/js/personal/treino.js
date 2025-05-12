@@ -37,7 +37,11 @@ document.querySelector("#salvarExercicio").addEventListener("click", function ()
     }
     else {
 
-        db.insert("exercicios", { nome: form_name_exercicio.value, grupo: form_name_grupo.value });
+        db.insert("exercicios", { 
+            nome: form_name_exercicio.value, 
+            grupo: form_name_grupo.value,
+            imagem: "../../../assets/img/treinos/subindo.png" // Default image path
+        });
         form_name_exercicio.value = ""; // Limpa o campo de entrada
         form_name_grupo.value = ""; // Limpa o campo de entrada
         alert("Exercício salvo com sucesso!");
@@ -124,6 +128,7 @@ function showListaExercicios() {
         listaExercicios.forEach(exercicio => { // Itera sobre cada exercício na lista
             let li = document.createElement("li"); // Cria um novo item de lista
             li.className = "list-item"; // Adiciona a classe ao item de lista
+            // TODO: usar imagem correta
             li.innerHTML = `
                 <div class="item-icon">
                     <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
@@ -224,7 +229,7 @@ function atualizarFichaTreinamento() {
         li.className = "list-item";
         li.innerHTML = `
             <div class="item-icon">
-                <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
+                <img src="${exercicio.imagem}" alt="Exercício">
             </div>
             <div class="item-title">
                 <span>${exercicio.nome}</span>
