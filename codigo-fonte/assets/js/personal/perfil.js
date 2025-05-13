@@ -1,4 +1,5 @@
-const alunos = [];
+// Inicializar o banco de dados com GymFlowStorage
+const db = new GymFlowStorage('gymflow');
 let indiceEditando = null;
 
 // Função para calcular IMC
@@ -22,24 +23,13 @@ function calcularIMC() {
   document.getElementById('resultadoIMC').value = classificacao;
 }
 
-// Função para salvar no localStorage
-function salvarAlunos() {
-  localStorage.setItem('alunos', JSON.stringify(alunos));
-}
-
-// Função para carregar alunos do localStorage
-function carregarAlunos() {
-  const dadosSalvos = localStorage.getItem('alunos');
-  if (dadosSalvos) {
-    alunos.push(...JSON.parse(dadosSalvos));
-    renderizarAlunos();
-  }
-}
-
 // Função para renderizar alunos na tela
 function renderizarAlunos() {
   const lista = document.getElementById('listaAlunos');
   lista.innerHTML = '';
+  
+  // Obter alunos da tabela 'alunos' no GymFlowStorage
+  const alunos = db.get('alunos');
 
   alunos.forEach((aluno, index) => {
     const tr = document.createElement('tr');
@@ -53,32 +43,31 @@ function renderizarAlunos() {
       <td>${aluno.idade} Anos</td>
       <td>${aluno.tipo === 'personal' ? '-' : aluno.imc}</td>
       <td>
-        <button class="btn btn-sm btn-warning me-2" onclick="editarAluno(${index})">Editar</button>
-        <button class="btn btn-sm btn-danger" onclick="excluirAluno(${index})">
+        <button class="btn btn-sm btn-warning me-2" onclick="editarAluno('${aluno.id}')">Editar</button>
+        <button class="btn btn-sm btn-danger" onclick="excluirAluno('${aluno.id}')">
           <i class="bi-trash"></i>
         </button>
       </td>
-
     `;
 
     lista.appendChild(tr);
   });
 }
 
-
 // Função para excluir aluno
-function excluirAluno(index) {
+function excluirAluno(id) {
   if (confirm('Tem certeza que deseja excluir este aluno?')) {
-    alunos.splice(index, 1);
-    salvarAlunos();
+    // Usar o método delete do GymFlowStorage
+    db.delete('alunos', id);
     renderizarAlunos();
   }
 }
 
 // Função para editar aluno
-function editarAluno(index) {
-  const pessoa = alunos[index];
-  indiceEditando = index;
+function editarAluno(id) {
+  // Buscar aluno pelo ID usando o método getById do GymFlowStorage
+  const pessoa = db.getById('alunos', id);
+  indiceEditando = id;
 
   if (pessoa.tipo === 'personal') {
     // Preencher modal de Personal
@@ -112,7 +101,6 @@ function editarAluno(index) {
   }
 }
 
-
 // Botão Salvar (Cadastrar ou Editar)
 document.getElementById('btnSalvarAluno').addEventListener('click', function() {
   const nome = document.getElementById('nome').value.trim();
@@ -125,23 +113,23 @@ document.getElementById('btnSalvarAluno').addEventListener('click', function() {
   const usuario = document.getElementById('usuario').value.trim();
   const senha = document.getElementById('senha').value.trim();
   const tipoDeConta = 'aluno';
-  const id = crypto.randomUUID();
 
   if (!nome || !usuario || !senha) {
     alert('Preencha Nome, Usuário e Senha.');
     return;
   }
 
-  const novoAluno = { id, nome, genero, idade, nivel, altura, peso, imc, usuario, senha, tipoDeConta };
+  const novoAluno = { nome, genero, idade, nivel, altura, peso, imc, usuario, senha, tipoDeConta };
 
   if (indiceEditando !== null) {
-    alunos[indiceEditando] = novoAluno;
+    // Atualizar aluno existente usando o método update do GymFlowStorage
+    db.update('alunos', indiceEditando, novoAluno);
     indiceEditando = null;
   } else {
-    alunos.push(novoAluno);
+    // Inserir novo aluno usando o método insert do GymFlowStorage
+    db.insert('alunos', novoAluno);
   }
 
-  salvarAlunos();
   renderizarAlunos();
 
   const modal = bootstrap.Modal.getInstance(document.getElementById('modalAluno'));
@@ -156,7 +144,8 @@ document.getElementById('btnSalvarAluno').addEventListener('click', function() {
 });
 
 // Carregar os alunos quando abrir a página
-carregarAlunos();
+// Já não precisamos carregar do localStorage pois GymFlowStorage faz isso automaticamente
+renderizarAlunos();
 
 const modalAluno = document.getElementById('modalAluno');
 
@@ -174,29 +163,30 @@ function abrirModalPersonal() {
   const modal = new bootstrap.Modal(document.getElementById('modalPersonal'));
   modal.show();
 }
+
 // Botão Salvar Personal
 document.getElementById('btnSalvarPersonal').addEventListener('click', function () {
   const nome = document.getElementById('nomePersonal').value.trim();
   const idade = document.getElementById('idadePersonal').value;
   const usuario = document.getElementById('usuarioPersonal').value.trim();
   const senha = document.getElementById('senhaPersonal').value.trim();
-  const id = crypto.randomUUID();
 
   if (!nome || !usuario || !senha) {
     alert('Preencha Nome, Usuário e Senha.');
     return;
   }
 
-  const novoPersonal = { id, nome, idade, usuario, senha, tipo: 'personal' };
+  const novoPersonal = { nome, idade, usuario, senha, tipo: 'personal' };
 
   if (indiceEditando !== null) {
-    alunos[indiceEditando] = novoPersonal;
+    // Atualizar personal existente usando o método update do GymFlowStorage
+    db.update('alunos', indiceEditando, novoPersonal);
     indiceEditando = null;
   } else {
-    alunos.push(novoPersonal);
+    // Inserir novo personal usando o método insert do GymFlowStorage
+    db.insert('alunos', novoPersonal);
   }
 
-  salvarAlunos();
   renderizarAlunos();
 
   const modal = bootstrap.Modal.getInstance(document.getElementById('modalPersonal'));
