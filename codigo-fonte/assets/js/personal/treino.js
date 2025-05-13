@@ -318,6 +318,12 @@ function salvarConfigFicha() {
     
     const diasArray = diasSelecionados.split(',');
     const diasTexto = diasArray.map(dia => diasCompletos[dia]).join(', ');
+
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    if (!currentUser) { 
+        alert('Usuário não identificado. Por favor, faça login novamente.');
+        return;
+    }
     
     // Criar objeto de ficha de treino
     const novaFicha = {
@@ -328,8 +334,10 @@ function salvarConfigFicha() {
         diasTexto: diasTexto,
         exercicios: [...exerciciosNaFicha],
         dataCriacao: new Date().toLocaleDateString(),
-        createdBy: 'personal'
+        createdBy: currentUser.id
     };
+
+    console.log(currentUser);
     
     // Salvar no banco de dados
     db.insert("fichas", novaFicha);
