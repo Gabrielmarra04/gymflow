@@ -18,6 +18,10 @@ body {
     font-family: 'Amiko', sans-serif;
 }
 
+.extended-header .header-main {
+    box-shadow: 0px 1px 6px #000000b8;
+}
+
 .page_root {
     max-width: 1440px;
     margin: 0 auto;
@@ -389,6 +393,12 @@ fieldset legend {
     margin-top: 20px;
 }
 
+.video-card .video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+
 /* Cartão de vídeo */
 .video-card {
     background: #45586C;
@@ -682,7 +692,7 @@ fieldset legend {
         min-height: 220px;
         padding-bottom: 20px;
     }
-    
+
     .ficha-card .ficha-image {
         position: relative;
         width: 100%;
@@ -692,7 +702,7 @@ fieldset legend {
         border-radius: 16px 16px 0 0;
         margin-bottom: 10px;
     }
-    
+
     .ficha-card .ficha-title,
     .ficha-card .ficha-professor,
     .ficha-card .ficha-nome,
@@ -704,7 +714,7 @@ fieldset legend {
         margin-bottom: 10px;
         width: auto;
     }
-    
+
     .ficha-card .ficha-label {
         top: 10px;
         right: 10px;
@@ -712,11 +722,11 @@ fieldset legend {
 }
 
 /* Estilos para a página de detalhes do treino */
-.table-striped > tbody > tr:nth-of-type(odd) {
+.table-striped>tbody>tr:nth-of-type(odd) {
     background-color: rgba(176, 206, 226, 0.1);
 }
 
-.table-hover > tbody > tr:hover {
+.table-hover>tbody>tr:hover {
     background-color: rgba(233, 93, 44, 0.1);
 }
 
@@ -731,7 +741,8 @@ fieldset legend {
     font-weight: 600;
 }
 
-.table td, .table th {
+.table td,
+.table th {
     border-top: 1px solid #45586C;
     padding: 12px;
 }
@@ -768,11 +779,11 @@ fieldset legend {
     .table-responsive {
         border: 0;
     }
-    
+
     .table thead {
         display: none;
     }
-    
+
     .table tr {
         margin-bottom: 15px;
         display: block;
@@ -780,7 +791,7 @@ fieldset legend {
         border-radius: 8px;
         overflow: hidden;
     }
-    
+
     .table td {
         display: block;
         text-align: right;
@@ -789,11 +800,11 @@ fieldset legend {
         border-top: none;
         border-bottom: 1px solid #45586C;
     }
-    
+
     .table td:last-child {
         border-bottom: none;
     }
-    
+
     .table td:before {
         content: attr(data-label);
         position: absolute;

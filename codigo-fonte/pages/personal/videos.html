@@ -99,7 +99,7 @@
 
 
 
-            <header class="root_header">
+            <header class="root_header extended-header">
                 <div class="header-main">
                     <nav aria-label="breadcrumb" class="breadcrumb-nav">
                         <ol class="breadcrumb">
@@ -115,17 +115,15 @@
                         </div>
                     </div>
                 </div>
-
-            </header>
-
-            <main class="root_body">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h1 class="title m-0">Vídeos</h1>
+                <div class="extended-header-content">
                     <button id="openVideoForm" class="tema-botao">
                         <i class="bi bi-plus-circle"></i> Adicionar vídeo
                     </button>
                 </div>
 
+            </header>
+
+            <main class="root_body">
                 <!-- Modal para adicionar vídeo -->
                 <div id="videoFormModal" class="modal-video">
                     <div class="modal-content">
@@ -143,10 +141,10 @@
                                 <input type="url" id="videoUrl" class="form-control" placeholder="https://...">
                             </div>
 
-                            <div class="form-group mb-4">
+                            <!-- <div class="form-group mb-4">
                                 <label for="videoFile">Ou selecione um arquivo:</label>
                                 <input type="file" id="videoFile" class="form-control" accept="video/*">
-                            </div>
+                            </div> -->
 
                             <div class="d-flex justify-content-end gap-2">
                                 <button type="button" id="closeVideoForm" class="tema-botao-segundario">
