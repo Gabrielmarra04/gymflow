@@ -145,7 +145,7 @@
 .meta-box-title {
     font-weight: 700;
     font-size: 16px;
-    margin-bottom: 1rem;
+    margin-bottom: 0;
     color: #FFFFFF;
     text-align: center;
 }
@@ -179,6 +179,9 @@
     cursor: pointer;
     padding: 0;
     color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .edit-carga-btn i {

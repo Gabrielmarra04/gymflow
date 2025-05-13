@@ -144,7 +144,18 @@ document.addEventListener('DOMContentLoaded', function() {
             const checkElement = card.querySelector('.exercise-check');
             if (checkElement) {
                 checkElement.classList.remove('completed');
+                const checkIcon = card.querySelector('.bi-check-lg');
+                if (checkIcon) {
+                    checkIcon.remove();
+                }
+                const exerciseNumber = card.querySelector('.exercise-number');
+                if (exerciseNumber) {
+                    exerciseNumber.remove();
+                }
+
             }
+
+            checkElement.remove();
         });
     }
     
