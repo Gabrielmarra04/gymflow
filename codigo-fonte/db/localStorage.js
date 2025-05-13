@@ -13,6 +13,22 @@ class GymFlowStorage {
     get(tabela){
        return this.db[tabela] || []; // Retorna os dados da tabela especificada ou um array vazio se a tabela não existir
     }
+    get(tabela, limit = Infinity, offset = 0) {
+    if (this.db[tabela] == undefined) {
+        return []; // Se a tabela não existir, retorna um array vazio
+    }
+
+    // Validações básicas
+    if (!Number.isInteger(limit) || limit < 1) {
+        limit = Infinity; // Se limit for inválido, retorna todos
+    }
+    if (!Number.isInteger(offset) || offset < 0) {
+        offset = 0; // Se offset for inválido, começa do início
+    }   
+    
+    // Retorna a fatia dos dados com base em limit e offset
+    return this.db[tabela].slice(offset, offset + limit);
+}
     getById(tabela, id) {
         if (this.db[tabela] == undefined) {
             return null; // Se a tabela não existir, retorna null
