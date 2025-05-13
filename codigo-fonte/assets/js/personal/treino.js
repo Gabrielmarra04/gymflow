@@ -1,20 +1,3 @@
-/**
- * @file treino.js
- * @description Este arquivo contém as operações CRUD para gerenciar exercícios no aplicativo GymFlow.
- * Inclui funcionalidades para criar, ler, atualizar e excluir exercícios, além de atualizar dinamicamente a interface do usuário.
- * 
- * @author Melqui
- *
- * @requires GymFlowStorage - Classe de armazenamento personalizada para gerenciar os dados do aplicativo.
- * @requires bootstrap.Modal - Biblioteca de modais do Bootstrap para manipulação de modais.
- * 
- * @see https://getbootstrap.com/docs/5.0/components/modal/ - Documentação do Modal do Bootstrap
- * 
- * @todo Adicionar tratamento de erros para operações no banco de dados.
- * @todo Refatorar código repetitivo em funções reutilizáveis.
- * @todo Melhorar a acessibilidade para interações com modais.
- */
-
 
 
 
@@ -105,6 +88,132 @@ document.querySelector("#atualizarExercicio").addEventListener("click", function
 
     bootstrap.Modal.getInstance(updateExercicioModal).hide();
 });
+
+
+
+
+class Fichas {
+
+    constructor() {
+
+        this.dias = [];
+        this.user_id = "";
+        this.dataCriacao = new Date().toLocaleDateString();
+        this.exercicios = [];
+    }
+
+
+    updateInputDias() {
+        const form_input_dias = document.querySelector("#form_input_dias");
+
+        if (this.dias.length > 0) {
+            form_input_dias.innerText = this.dias.join(", "); // Atualiza o valor do input oculto com os dias selecionados
+        } else {
+            form_input_dias.innerText = "Dias"; // Limpa o valor do input oculto se nenhum dia estiver selecionado
+        }
+
+    }
+    adicionarExercicio(exercicio_id) {
+        this.exercicios.push({
+            exercicio_id: exercicio_id,
+            instrucoes: {
+                seriesReps: "3x10", // Valor padrão
+                carga: "10kg",      // Valor padrão
+                descanso: "1:00"    // Valor padrão
+            },
+
+        });
+
+        this.listarExercicios();
+
+    }
+    removerExercicio(exercicio_id) {
+        this.exercicios = this.exercicios.filter(ex => ex.id !== exercicioId);
+    }
+    atualizarExercicio(exercicio_id, dadosAtualizados) {
+        const index = this.exercicios.findIndex(ex => ex.id === exercicioId);
+        if (index !== -1) {
+            this.exercicios[index] = { ...this.exercicios[index], ...dadosAtualizados };
+        }
+    }
+    listarExercicios() {
+
+        const listaFicha = document.querySelector("#lista-exercicios-ficha");
+        listaFicha.innerHTML = "";
+
+        if (this.exercicios.length === 0) {
+            listaFicha.innerHTML = "<li class='list-item'><div class='item-title'><span>Nenhum exercício na ficha</span></div></li>";
+            return;
+        }
+
+        this.exercicios.forEach(data => {
+            let exercicio = db.getById("exercicios", data.exercicio_id);
+            if (!exercicio) {
+                console.error(`Exercício com ID ${exercicio.exercicio_id} não encontrado.`);
+                return;
+            }
+
+            const li = document.createElement("li");
+            li.className = "list-item";
+            li.innerHTML = `
+                <div class="item-icon">
+                    <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
+                </div>
+                <div class="item-title">
+                    <span>${exercicio.nome}</span>
+                    <span>Grupo Muscular: ${exercicio.grupo}</span>
+                    <small>Séries: ${data.instrucoes.seriesReps} | Carga: ${data.instrucoes.carga} | Descanso: ${data.instrucoes.descanso}</small>
+                </div>
+                <div class="item-actions">
+                    <button class="btn-action-add" data-bs-toggle="modal" 
+                        data-bs-target="#updateExercicioModal" data-id="${data.instrucoes.exercicio_id}" 
+                        style="font-size:16px;">
+                        <i class="bi bi-pencil-square"></i>
+                    </button>
+                    <button class="btn-action-add bgg-primary" onclick="removerDaFicha('${data.instrucoes.exercicio_id}')">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+            `;
+            listaFicha.appendChild(li);
+        });
+    }
+    salvarFicha() {
+        document.querySelector("#form_nome_ficha").value;
+    }
+
+}
+
+
+const ficha = new Fichas(); // Cria uma nova instância da classe Fichas
+document.querySelectorAll('.form_option_day').forEach(option => {
+    option.addEventListener('click', function () {
+        const dia = this.getAttribute('data-value'); // Obtém o dia selecionado
+
+        if (this.checked) {
+            ficha.dias.push(dia); // Adiciona o dia à lista de dias
+        } else {
+            ficha.dias = ficha.dias.filter(d => d !== dia); // Remove o dia da lista de dias    
+        }
+        ficha.updateInputDias(); // Atualiza o input oculto com os dias selecionados
+
+    });
+});
+
+document.querySelectorAll('.btn-add-exercicio-ficha').forEach(button => {
+    button.addEventListener('click', function () {
+        const exercicioId = this.getAttribute('data-id'); // Obtém o ID do exercício
+
+        if (!ficha.exercicios.some(ex => ex.exercicio_id === exercicioId)) {
+            ficha.adicionarExercicio(exercicioId); // Adiciona o exercício à ficha
+            alert("Exercício adicionado à ficha!"); // Exibe mensagem de sucesso
+        } else {
+            alert("Este exercício já está na ficha!"); // Exibe mensagem de erro
+        }
+
+    });
+});
+
 
 /* Deletar exercicio */
 function deleteExercicio(id) {

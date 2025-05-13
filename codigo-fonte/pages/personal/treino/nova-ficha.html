@@ -307,20 +307,17 @@
                     </div>
 
 
-                    <div class="list-right">
+                   <div class="list-right">
                         <fieldset class="fieldset">
                             <legend>NOVA FICHA DE TREINAMENTO</legend>
                             <div class="list">
                                 <div class="list-header">
                                     <div class="input-group ">
 
-                                        <input type="text" class="form-control " id="nomeFicha"
-                                            placeholder="Ex: Treino A">
-                                        <label class="input-group-text dropdown-toggle user_selected"
-                                            data-bs-toggle="dropdown" data-bs-auto-close="outside"
-                                            aria-expanded="false">
-                                            <input type="hidden" id="id_dias" value="">
-                                            <span id="nome_dias" style="">Dias</span>
+                                        <input type="text" class="form-control " id="form_nome_ficha" placeholder="Ex: Treino A">
+
+                                        <label class="input-group-text dropdown-toggle user_selected"  data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">                                          
+                                            <span id="form_input_dias" class="form_input_selected" style="">Dias</span>
 
                                             <i class="bi bi-calendar-day"></i>
                                         </label>
@@ -330,7 +327,7 @@
                                             <div id="">
                                                 <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input" id="seg">
+                                                        <input type="checkbox" class="form-check-input form_option_day" data-value="seg" id="seg">
                                                         <label class="form-check-label" for="seg">
                                                             Segunda
                                                         </label>
@@ -338,7 +335,7 @@
                                                 </li>
                                                 <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input" id="ter">
+                                                        <input type="checkbox" class="form-check-input form_option_day" data-value="ter" id="ter">
                                                         <label class="form-check-label" for="ter">
                                                             Terça
                                                         </label>
@@ -346,7 +343,7 @@
                                                 </li>
                                                 <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input" id="qua">
+                                                        <input type="checkbox" class="form-check-input form_option_day" data-value="qua" id="qua">
                                                         <label class="form-check-label" for="qua">
                                                             Quarta
                                                         </label>
@@ -354,7 +351,7 @@
                                                 </li>
                                                 <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input" id="qui">
+                                                        <input type="checkbox" class="form-check-input form_option_day" data-value="qui" id="qui">
                                                         <label class="form-check-label" for="qui">
                                                             Quinta
                                                         </label>
@@ -362,7 +359,7 @@
                                                 </li>
                                                 <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input" id="sex">
+                                                        <input type="checkbox" class="form-check-input form_option_day" data-value="sex" id="sex"   >
                                                         <label class="form-check-label" for="sex">
                                                             Sexta
                                                         </label>
@@ -370,23 +367,23 @@
                                                 </li>
                                                 <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input" id="sab">
+                                                        <input type="checkbox" class="form-check-input form_option_day" data-value="sab" id="sab">
                                                         <label class="form-check-label" for="sab">
                                                             Sabado
                                                         </label>
                                                     </div>
                                                 </li>
-                                                <li class="dropdown-item-text">
+                                                 <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input" id="dom">
+                                                        <input type="checkbox" class="form-check-input form_option_day"   data-value="dom" id="dom">
                                                         <label class="form-check-label" for="dom">
                                                             Domingo
                                                         </label>
                                                     </div>
                                                 </li>
-
-
-
+                                                
+                                                
+                                                
 
 
                                             </div>
@@ -398,24 +395,27 @@
 
 
                                         <label class="input-group-text dropdown-toggle user_selected"
-                                            data-bs-toggle="dropdown" data-bs-auto-close="outside"
-                                            aria-expanded="false">
+                                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                                             <input type="hidden" id="id_user" value="">
-                                            <span id="nome_user" style="">Usuario</span>
+                                            <span id="nome_user" class="form_input_selected" style="">Usuario</span>
 
                                             <i class="bi bi-person-lines-fill"></i>
                                         </label>
 
                                         <ul class="dropdown-menu dropdown-menu-end">
                                             <div class="input-group input-group-sm input_search_user">
-                                                <input type="text" class="form-control" id="buscarUsuarioInput"
+                                                <input type="text" class="form-control " id=""
                                                     placeholder="Buscar usuario">
                                             </div>
                                             <div id="user_list_seach">
                                                 <li>
                                                     <h6 class="dropdown-header">Nenhum usuário foi cadastrado.</h6>
                                                 </li>
+
+
                                             </div>
+
+
                                         </ul>
 
                                     </div>
@@ -446,8 +446,7 @@
 
                                 </ul>
                                 <div class="list-footer">
-                                    <button type="button" class="tema-botao"
-                                        onclick="console.log('Botão salvar clicado', document.getElementById('nomeFicha').value); salvarConfigFicha();">
+                                    <button type="button" class="tema-botao" onclick="salvarConfigFicha()">
                                         Salvar ficha</button>
                                 </div>
                             </div>

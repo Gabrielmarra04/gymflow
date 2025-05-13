@@ -117,10 +117,13 @@ button {
 cursor:pointer;
 }
 
-.list-container .list-header .user_selected #nome_user{
+.list-container .list-header .user_selected .form_input_selected{
     width: 100px;
     text-align: start;
     margin-right: 5px;
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
 }
 .list-container .list-header  .input_search_user{
     margin: auto;
