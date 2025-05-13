@@ -127,7 +127,17 @@ cursor:pointer;
 }
 .list-container .list-header  .input_search_user{
     margin: auto;
+    margin-bottom: 10px;
     width: 176px;
+}
+#user_list_seach .dropdown-item{
+  cursor: pointer;  
+   width: 200px;
+    text-align: start;
+    margin-right: 5px;
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
 }
 .list-container .list-header .dropdown-header{
     width: 200px;

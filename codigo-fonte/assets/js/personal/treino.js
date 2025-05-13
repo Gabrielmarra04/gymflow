@@ -110,7 +110,7 @@ class Fichas {
         const self = this;
         FichaTreino.addEventListener('click', (event) => {
 
-            
+
             // *******************************
             // REMOVER EXERCICIO DA FICHA
             const btn_remove_exercicio_ficha = event.target.closest('.btn-remove-exercicio-ficha');
@@ -118,14 +118,14 @@ class Fichas {
                 const exercicioId = btn_remove_exercicio_ficha.getAttribute('data-id');
                 self.removerExercicio(exercicioId);
             }
- 
+
             // *******************************
             // PREPARAR O MODAL PARA ATUALIZAR EXERCICIO NA FICHA
             const btn_update_instrucoes_exercicio = event.target.closest('.btn-update-instrucoes-ficha');
             if (btn_update_instrucoes_exercicio) {
                 const exercicioId = btn_update_instrucoes_exercicio.getAttribute('data-id');
-               
-               
+
+
                 document.querySelector("#form_id_exercicio").value = exercicioId;
                 // Preenche o modal com os dados
                 let instrucoes = self.getInstrucoesExercicio(exercicioId);
@@ -136,7 +136,7 @@ class Fichas {
                 }
 
             }
-            
+
             // *******************************
             // ATUALIZAR EXERCICIO NA FICHA
             const btn_save_update_instrucoes = event.target.closest('#atualizarExercicioFicha');
@@ -154,21 +154,108 @@ class Fichas {
 
                 // Atualiza o exercício na ficha
                 self.atualizarInstrucoes(exercicioId, { instrucoes: { seriesReps, carga, descanso } });
-             
+
                 self.listarExercicios();
-                 bootstrap.Modal.getInstance(document.getElementById('updateExercicioModal')).hide();
+                bootstrap.Modal.getInstance(document.getElementById('updateExercicioModal')).hide();
             }
-            
 
 
+            // *******************************
+            // SELECIONAR USUÁRIO
+            let selected_user = event.target.closest(".selected-user");
+            if (selected_user) {
+                const userId = selected_user.getAttribute('data-id');
+                const userName = selected_user.innerText;
+                this.user_id = userId; // Armazena o ID do usuário selecionado               
+                document.querySelector("#nome_user").innerText = userName;
+               
+            }
 
+
+            // *******************************
+            // SALVAR FICHA
+            const btn_salvar_ficha = event.target.closest("#salvarFicha");
+            if (btn_salvar_ficha) {
+                const nomeFicha = document.querySelector("#form_nome_ficha").value;                        
+
+                if (!nomeFicha || !this.user_id || this.dias.length === 0 || this.exercicios.length === 0) {
+                    alert('Preencha todos os campos obrigatórios.');
+                    return;
+                }
+                // Cria a ficha
+                const novaFicha = {
+                    nome: nomeFicha,
+                    alunoId: this.user_id,
+                    alunoNome: document.querySelector("#nome_user").innerText,
+                    diasSemana: this.dias,
+                    exercicios: this.exercicios,
+                    dataCriacao: this.dataCriacao,
+                    createdBy: 'personal'
+                };
+
+                db.insert("fichas", novaFicha);
+                alert(`Ficha "${nomeFicha}" foi salva com sucesso!`);
+                window.location.href = './treino.html'
+            }
         });
+
+
+        
+
+        // *******************************
+        // FILTRAR USUÁRIOS
+        let input_search_user = document.querySelector("#input_search_user");
+        if (input_search_user) {
+            input_search_user.addEventListener("input", (event) => {
+                const busca = event.target.value.trim();
+                this.listusers(busca);
+            });
+        }
+
+        this.listusers(); // Chama a função para listar os usuários ao carregar a página
+    }
+
+    listusers(busca) {
+        let listaAlunos = [];
+
+        // Seleciona a tabela onde os alunos serão exibidos
+        let tabela = document.querySelector("#user_list_seach");
+        tabela.innerHTML = "";
+
+        // Verifica se há um termo de busca
+        if (busca) {
+            // Usa a função find para buscar alunos pelo nome
+            const alunoEncontrado = db.find("alunos", "nome", busca);
+            // Se encontrou, adiciona ao array, limitando a 3 resultados
+            if (alunoEncontrado) {
+                listaAlunos = [alunoEncontrado];
+                // Opcional: busca mais resultados com get para complementar até 3
+                listaAlunos = db.get("alunos", 3).filter(aluno =>
+                    String(aluno.nome).toLowerCase().includes(String(busca).toLowerCase())
+                ).slice(0, 3);
+            }
+        } else {
+            // Se não há busca, obtém os 3 primeiros alunos
+            listaAlunos = db.get("alunos", 3);
+        }
+
+        // Verifica se há alunos para exibir
+        if (listaAlunos.length === 0) {
+            tabela.innerHTML = "<li class='list-item'><h6 class='dropdown-header'>Nenhum aluno encontrado</h6></li>";
+        } else {
+            listaAlunos.forEach(aluno => {
+                let li = document.createElement("li");
+                li.className = "dropdown-item selected-user";
+                li.setAttribute('data-id', aluno.id);
+                li.innerHTML = aluno.nome;
+                tabela.appendChild(li);
+            });
+        }
     }
 
 
     updateInputDias() {
         const form_input_dias = document.querySelector("#form_input_dias");
-
         if (this.dias.length > 0) {
             form_input_dias.innerText = this.dias.join(", "); // Atualiza o valor do input oculto com os dias selecionados
         } else {
