@@ -103,9 +103,14 @@ Exemplos de Telas:
 - RF-6 O personal trainer deve poder criar planilhas de treino personalizadas para seus alunos.
 
 #### Artefatos da funcionalidade
-- treino.js
+- gymflow.js
+https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/js/gymflow.js
+
 - treino.css
-- treino.html
+https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/css/gymflow.css
+
+- videos.html
+https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/pages/personal/videos.html
 
 <hr>
 
