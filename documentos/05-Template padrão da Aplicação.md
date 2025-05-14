@@ -18,4 +18,4 @@ Para o logotipo do nosso sistema, foi criada a seguinte imagem. <br>
   <img src="https://github.com/user-attachments/assets/0bea9995-3463-4ba1-b97c-d48b1d624340" alt="Logotipo GF" style="width: 100px;">
 
 
-Para melhor visualização detalhada, o Código-fonte do sistema se encontra no seguinte link, <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/tree/main/codigo-fonte">Clicando aqui.</a>
+Para melhor visualização detalhada, o Código-fonte do sistema se encontra no seguinte link, <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/pages/template.html">Clicando aqui.</a>
