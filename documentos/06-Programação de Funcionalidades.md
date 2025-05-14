@@ -103,14 +103,16 @@ Exemplos de Telas:
 - RF-06 O personal trainer deve poder criar planilhas de treino personalizadas para seus alunos.
 
 #### Artefatos da funcionalidade
+
 - gymflow.js
 https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/js/gymflow.js
 
 - treino.css
-https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/css/gymflow.css
+https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/css/personal/treino.css
 
-- videos.html
-https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/pages/personal/videos.html
+- treino.html
+https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/pages/personal/treino/treino.html
+
 
 <hr>
 
@@ -164,8 +166,8 @@ https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/
 - treino.css
 https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/css/gymflow.css
 
-- treino.html
-https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/pages/personal/treino/treino.html
+- videos.html
+https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/pages/personal/videos.html
 
 
 #### Instruções de acesso
