@@ -33,9 +33,9 @@ Exemplo da telas:
 
 #### Artefatos da funcionalidade
 
-- perfil.js
-- perfil.css
-- perfil.html
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/js/personal/perfil.js">perfil.js</a>
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/css/personal/perfil.css">perfil.css</a>
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/pages/personal/perfil.html">perfil.html</a>
 
 <hr>
 
@@ -75,7 +75,7 @@ Exemplo da telas:
 
 <hr>
 
-### Tela de Ediçao e Criaçao de Ficha (RF-07) 
+### Tela de Ediçao e Criaçao de Ficha (RF-06) 
 
 Responsável: Arthur Pádua de Carvalho
 
@@ -100,7 +100,7 @@ Exemplos de Telas:
 
 #### Requisito atendido 
 
-- RF-6 O personal trainer deve poder criar planilhas de treino personalizadas para seus alunos.
+- RF-06 O personal trainer deve poder criar planilhas de treino personalizadas para seus alunos.
 
 #### Artefatos da funcionalidade
 - gymflow.js
