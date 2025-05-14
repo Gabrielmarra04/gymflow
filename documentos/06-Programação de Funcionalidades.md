@@ -158,12 +158,14 @@ RF-08 - O sistema deve incluir vídeos ou GIFS sobre como executar os treinos
 
 
 #### Artefatos da funcionalidade
-
-- video.html
-
 - gymflow.js
+https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/js/gymflow.js
 
-- gymflow.css
+- treino.css
+https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/css/gymflow.css
+
+- treino.html
+https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/pages/personal/treino/treino.html
 
 
 #### Instruções de acesso
