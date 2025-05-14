@@ -355,11 +355,6 @@ class Fichas {
     // FIM METODOS PARA MANIPULAR INSTRUÇÕES DE EXERCICIOS NA FICHA
 
 
-
-    salvarFicha() {
-        document.querySelector("#form_nome_ficha").value;
-    }
-
 }
 
 

@@ -1,3 +1,6 @@
+let db = new GymFlowStorage("gymflow");
+
+
 document.addEventListener('DOMContentLoaded', function() {
     // Elementos do DOM
     const elements = {
@@ -285,7 +288,7 @@ window.validarLogin = function() {
     }
 
     // Verificar credenciais no localStorage
-    const users = JSON.parse(localStorage.getItem('alunos') || '[]');
+    const users = db.get('alunos');
     console.log(users);
     const user = users.find(u => u.usuario === login.value && u.senha === senha.value);
     
