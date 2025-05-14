@@ -69,9 +69,9 @@ Exemplo da telas:
 
 #### Artefatos da funcionalidade
 
-- treino.js
-- treino.css
-- treino.html
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/js/personal/treino.js" >treino.js</a>
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/css/personal/treino.css" >treino.css</a>
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/pages/personal/treino/treino.html" >treino.html</a>
 
 <hr>
 
