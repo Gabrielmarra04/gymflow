@@ -133,36 +133,103 @@
                 <!-- INICIO MELQUI -->
                 <div class="list-container">
 
+                    <div class="accordion" id="listFichas">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#flush-collapseOne" aria-expanded="false"
+                                    aria-controls="flush-collapseOne">
+                                    #1 - Aluno: Lucas Lima
+                                </button>
+                            </h2>
+                            <div id="flush-collapseOne" class="accordion-collapse collapse"
+                                data-bs-parent="#listFichas">
+                                <div class="accordion-body">
+
+
+                                    <div class="accordion" id="subfichas">
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                                    data-bs-target="#collapseOne" aria-expanded="true"
+                                                    aria-controls="collapseOne">
+
+                                                    <ul class="list-group list-group-horizontal list-ficha-header">
+                                                        <li class="list-group-item  flex-fill">Ficha: Treino A</li>
+                                                        <li class="list-group-item flex-fill">Dias da Semana:
+                                                            <div class="groupDays" style=" margin-left: 5px; ">
+                                                                <span class="badge bgg-primary">Seg</span>
+                                                                <span class="badge bgg-primary">Ter</span>
+                                                                <span class="badge bgg-primary">Qua</span>
+                                                                <span class="badge bgg-primary">Qui</span>
+
+                                                            </div>
+
+
+                                                        </li>
+                                                        <li class="list-group-item flex-fill">Data de Criação:
+                                                            13/05/2025</li>
+                                                        <li class="list-group-item flex-fill">
+                                                            <div class="btngroup">
+
+                                                                <span class="badge text-bg-light">Editar</span>
+                                                                <span class="badge text-bg-danger">Excluir</span>
+
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+
+
+                                                </button>
+                                            </h2>
+                                            <div id="collapseOne" class="accordion-collapse collapse show"
+                                                data-bs-parent="#subfichas">
+                                                <div class="accordion-body">
+                                                    <ul class="list-group list-ficha-exercicio">
+                                                        <li class="list-group-item">
+                                                            <ul
+                                                                class="list-group list-group-horizontal list-ficha-item-exercicio">
+                                                                <li class="list-group-item flex-fill">Exercício: Tríceps
+                                                                    Pulley (Tríceps)</li>
+                                                                <li class="list-group-item flex-fill">Séries/Reps: 3x10
+                                                                </li>
+                                                                <li class="list-group-item flex-fill">Carga: 10kg </li>
+                                                                <li class="list-group-item flex-fill">Descanso: 1:00
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="list-group-item">
+                                                            <ul
+                                                                class="list-group list-group-horizontal list-ficha-item-exercicio">
+                                                                <li class="list-group-item flex-fill">Exercício: Tríceps
+                                                                    Pulley (Tríceps)</li>
+                                                                <li class="list-group-item flex-fill">Séries/Reps: 3x10
+                                                                </li>
+                                                                <li class="list-group-item flex-fill">Carga: 10kg </li>
+                                                                <li class="list-group-item flex-fill">Descanso: 1:00
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+                                        
+                                       
+                                        
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                   
+                    </div>
                 </div>
 
             </main>
 
-            <script>
-                // Função para abrir o modal de configuração
-                function abrirModalConfigFicha() {
-                    const modal = new bootstrap.Modal(document.getElementById('configFichaModal'));
-                    modal.show();
-                }
-
-                // Função para salvar as configurações
-                function salvarConfigFicha() {
-                    const nome = document.getElementById('nomeFicha').value;
-                    const dias = document.getElementById('diasFicha').value;
-
-                    if (!nome || !dias) {
-                        alert('Preencha todos os campos!');
-                        return;
-                    }
-
-                    // salvar no banco de dados ou fazer o que precisar
-                    console.log('Ficha configurada:', { nome, dias });
-                    alert('Configurações salvas!');
-
-                    // Fecha o modal
-                    bootstrap.Modal.getInstance(document.getElementById('configFichaModal')).hide();
-                }
-
-            </script>
             <div>
 
                 <!--Pé da Pagina-->
@@ -179,8 +246,9 @@
         <script src="../../../assets/js/bootstrap.bundle.min.js"></script>
         <!-- JavaScript do Projeto -->
         <script src="../../../db/localStorage.js"></script>
-        <script src="../../../assets/js/personal/treino.js"></script>
         <script src="../../../assets/js/gymflow.js"></script>
+        <script src="../../../assets/js/personal/treino.js"></script>
+        
         <script>
             // Carregar e exibir o nome do usuário atual
             document.addEventListener('DOMContentLoaded', function () {

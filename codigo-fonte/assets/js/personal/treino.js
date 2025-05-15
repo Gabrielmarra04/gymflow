@@ -1,69 +1,65 @@
 
 
 
-let db = new GymFlowStorage("gymflow"); // Cria uma nova instância do banco de dados
+
 
 novoExercicioModal = document.getElementById('novoExercicioModal'); // Seleciona o modal de novo exercício
 /* salvar exercicio */
-document.querySelector("#salvarExercicio").addEventListener("click", function () {
+try {
+    document.querySelector("#salvarExercicio").addEventListener("click", function () {
 
-    let form_name_exercicio = document.querySelector("#form_name_exercicio");
-    let form_name_grupo = document.querySelector("#form_name_grupo");
+        let form_name_exercicio = document.querySelector("#form_name_exercicio");
+        let form_name_grupo = document.querySelector("#form_name_grupo");
 
-    if (form_name_exercicio.value == "" || form_name_grupo.value == "") {
-        document.querySelector('.form-text-erro').style.opacity = "1"; // Exibe o erro
-        setTimeout(function () {
-            document.querySelector('.form-text-erro').style.opacity = "0";
-        }, 2000);
+        if (form_name_exercicio.value == "" || form_name_grupo.value == "") {
+            document.querySelector('.form-text-erro').style.opacity = "1"; // Exibe o erro
+            setTimeout(function () {
+                document.querySelector('.form-text-erro').style.opacity = "0";
+            }, 2000);
 
 
+        }
+        else {
+
+            db.insert("exercicios", {
+                nome: form_name_exercicio.value,
+                grupo: form_name_grupo.value,
+                imagem: "../../../assets/img/treinos/subindo.png" // Default image path
+            });
+            form_name_exercicio.value = ""; // Limpa o campo de entrada
+            form_name_grupo.value = ""; // Limpa o campo de entrada
+            alert("Exercício salvo com sucesso!");
+            // Fecha o modal
+            bootstrap.Modal.getInstance(novoExercicioModal).hide(); // Fecha o modal de adicionar exercício
+
+            showListaExercicios(); // Atualiza a lista de exercícios exibida
+
+        }
+    })
+
+    function deleteExercicio(id) {
+        if (confirm("Você tem certeza que deseja excluir este exercício?")) { // Confirmação antes de excluir
+            db.delete("exercicios", id); // Chama a função de exclusão do banco de dados
+            showListaExercicios(); // Atualiza a lista de exercícios exibida
+
+            alert("Exercício excluído com sucesso!"); // Exibe mensagem de sucesso      
+        }
     }
-    else {
 
-        db.insert("exercicios", {
-            nome: form_name_exercicio.value,
-            grupo: form_name_grupo.value,
-            imagem: "../../../assets/img/treinos/subindo.png" // Default image path
-        });
-        form_name_exercicio.value = ""; // Limpa o campo de entrada
-        form_name_grupo.value = ""; // Limpa o campo de entrada
-        alert("Exercício salvo com sucesso!");
-        // Fecha o modal
-        bootstrap.Modal.getInstance(novoExercicioModal).hide(); // Fecha o modal de adicionar exercício
+    function showListaExercicios() {
 
-        showListaExercicios(); // Atualiza a lista de exercícios exibida
+        let listaExercicios = db.get("exercicios"); // Obtém a lista de exercícios do banco de dados
+        let tabela = document.querySelector("#lista-exercicios"); // Seleciona a tabela onde os exercícios serão exibidos
+        tabela.innerHTML = ""; // Limpa o conteúdo da tabela
 
-    }
-})
-
-
-
-
-
-
-function deleteExercicio(id) {
-    if (confirm("Você tem certeza que deseja excluir este exercício?")) { // Confirmação antes de excluir
-        db.delete("exercicios", id); // Chama a função de exclusão do banco de dados
-        showListaExercicios(); // Atualiza a lista de exercícios exibida
-
-        alert("Exercício excluído com sucesso!"); // Exibe mensagem de sucesso      
-    }
-}
-
-function showListaExercicios() {
-
-    let listaExercicios = db.get("exercicios"); // Obtém a lista de exercícios do banco de dados
-    let tabela = document.querySelector("#lista-exercicios"); // Seleciona a tabela onde os exercícios serão exibidos
-    tabela.innerHTML = ""; // Limpa o conteúdo da tabela
-
-    if (listaExercicios.length == 0) {
-        tabela.innerHTML = "<li class='list-item'><div class='item-title'><span>Nenhum exercício encontrado</span></div></li>"; // Exibe mensagem se não houver exercícios
-    } else {
-        listaExercicios.forEach(exercicio => { // Itera sobre cada exercício na lista
-            let li = document.createElement("li"); // Cria um novo item de lista
-            li.className = "list-item"; // Adiciona a classe ao item de lista
-            // TODO: usar imagem correta
-            li.innerHTML = `
+        if (listaExercicios.length == 0) {
+            tabela.innerHTML = "<li class='list-item'><div class='item-title'><span>Nenhum exercício encontrado</span></div></li>"; // Exibe mensagem se não houver exercícios
+        } else {
+            listaExercicios.forEach(exercicio => { // Itera sobre cada exercício na lista
+                let li = document.createElement("li"); // Cria um novo item de lista
+                li.className = "list-item"; // Adiciona a classe ao item de lista
+                // TODO: usar imagem correta
+                li.innerHTML = `
                 <div class="item-icon">
                     <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
                 </div>
@@ -80,236 +76,236 @@ function showListaExercicios() {
                     </button>
                 </div>
             `; // Adiciona os dados do exercício ao item de lista
-            tabela.appendChild(li); // Adiciona o item de lista à tabela
-        });
-    }
-}
-
-showListaExercicios()
-
-
-
-
-class Fichas {
-
-    constructor() {
-
-        this.dias = [];
-        this.user_id = "";
-        this.dataCriacao = new Date().toLocaleDateString();
-        this.exercicios = [];
-
-
-        this.init(); // Chama o método init para configurar os listeners de eventos
-    }
-
-
-    // Configura os listeners de eventos uma única vez / Delegação de Eventos
-    init() {
-        const FichaTreino = document.querySelector("#ficha-treino");
-        const self = this;
-        FichaTreino.addEventListener('click', (event) => {
-
-
-            // *******************************
-            // REMOVER EXERCICIO DA FICHA
-            const btn_remove_exercicio_ficha = event.target.closest('.btn-remove-exercicio-ficha');
-            if (btn_remove_exercicio_ficha) {
-                const exercicioId = btn_remove_exercicio_ficha.getAttribute('data-id');
-                self.removerExercicio(exercicioId);
-            }
-
-            // *******************************
-            // PREPARAR O MODAL PARA ATUALIZAR EXERCICIO NA FICHA
-            const btn_update_instrucoes_exercicio = event.target.closest('.btn-update-instrucoes-ficha');
-            if (btn_update_instrucoes_exercicio) {
-                const exercicioId = btn_update_instrucoes_exercicio.getAttribute('data-id');
-
-
-                document.querySelector("#form_id_exercicio").value = exercicioId;
-                // Preenche o modal com os dados
-                let instrucoes = self.getInstrucoesExercicio(exercicioId);
-                if (instrucoes) {
-                    document.querySelector("#form_series_repeticao").value = instrucoes.seriesReps || '';
-                    document.querySelector("#form_carga").value = instrucoes.carga || '';
-                    document.querySelector("#form_descanso").value = instrucoes.descanso || '';
-                }
-
-            }
-
-            // *******************************
-            // ATUALIZAR EXERCICIO NA FICHA
-            const btn_save_update_instrucoes = event.target.closest('#atualizarExercicioFicha');
-            if (btn_save_update_instrucoes) {
-                const exercicioId = document.querySelector("#form_id_exercicio").value;
-                const seriesReps = document.querySelector("#form_series_repeticao").value;
-                const carga = document.querySelector("#form_carga").value;
-                const descanso = document.querySelector("#form_descanso").value;
-
-                if (!seriesReps || !carga || !descanso) {
-                    document.querySelector('.form-text-erro').style.opacity = "1";
-                    setTimeout(() => document.querySelector('.form-text-erro').style.opacity = "0", 2000);
-                    return;
-                }
-
-                // Atualiza o exercício na ficha
-                self.atualizarInstrucoes(exercicioId, { instrucoes: { seriesReps, carga, descanso } });
-
-                self.listarExercicios();
-                bootstrap.Modal.getInstance(document.getElementById('updateExercicioModal')).hide();
-            }
-
-
-            // *******************************
-            // SELECIONAR USUÁRIO
-            let selected_user = event.target.closest(".selected-user");
-            if (selected_user) {
-                const userId = selected_user.getAttribute('data-id');
-                const userName = selected_user.innerText;
-                this.user_id = userId; // Armazena o ID do usuário selecionado               
-                document.querySelector("#nome_user").innerText = userName;
-               
-            }
-
-
-            // *******************************
-            // SALVAR FICHA
-            const btn_salvar_ficha = event.target.closest("#salvarFicha");
-            if (btn_salvar_ficha) {
-                const nomeFicha = document.querySelector("#form_nome_ficha").value;                        
-
-                if (!nomeFicha || !this.user_id || this.dias.length === 0 || this.exercicios.length === 0) {
-                    alert('Preencha todos os campos obrigatórios.');
-                    return;
-                }
-                // Cria a ficha
-                const novaFicha = {
-                    nome: nomeFicha,
-                    alunoId: this.user_id,
-                    alunoNome: document.querySelector("#nome_user").innerText,
-                    diasSemana: this.dias,
-                    exercicios: this.exercicios,
-                    dataCriacao: this.dataCriacao,
-                    createdBy: 'personal'
-                };
-
-                db.insert("fichas", novaFicha);
-                alert(`Ficha "${nomeFicha}" foi salva com sucesso!`);
-                window.location.href = './treino.html'
-            }
-        });
-
-
-        
-
-        // *******************************
-        // FILTRAR USUÁRIOS
-        let input_search_user = document.querySelector("#input_search_user");
-        if (input_search_user) {
-            input_search_user.addEventListener("input", (event) => {
-                const busca = event.target.value.trim();
-                this.listusers(busca);
-            });
-        }
-
-        this.listusers(); // Chama a função para listar os usuários ao carregar a página
-    }
-
-    listusers(busca) {
-        let listaAlunos = [];
-
-        // Seleciona a tabela onde os alunos serão exibidos
-        let tabela = document.querySelector("#user_list_seach");
-        tabela.innerHTML = "";
-
-        // Verifica se há um termo de busca
-        if (busca) {
-            // Usa a função find para buscar alunos pelo nome
-            const alunoEncontrado = db.find("alunos", "nome", busca);
-            // Se encontrou, adiciona ao array, limitando a 3 resultados
-            if (alunoEncontrado) {
-                listaAlunos = [alunoEncontrado];
-                // Opcional: busca mais resultados com get para complementar até 3
-                listaAlunos = db.get("alunos", 3).filter(aluno =>
-                    String(aluno.nome).toLowerCase().includes(String(busca).toLowerCase())
-                ).slice(0, 3);
-            }
-        } else {
-            // Se não há busca, obtém os 3 primeiros alunos
-            listaAlunos = db.get("alunos", 3);
-        }
-
-        // Verifica se há alunos para exibir
-        if (listaAlunos.length === 0) {
-            tabela.innerHTML = "<li class='list-item'><h6 class='dropdown-header'>Nenhum aluno encontrado</h6></li>";
-        } else {
-            listaAlunos.forEach(aluno => {
-                let li = document.createElement("li");
-                li.className = "dropdown-item selected-user";
-                li.setAttribute('data-id', aluno.id);
-                li.innerHTML = aluno.nome;
-                tabela.appendChild(li);
+                tabela.appendChild(li); // Adiciona o item de lista à tabela
             });
         }
     }
 
+    showListaExercicios()
 
-    updateInputDias() {
-        const form_input_dias = document.querySelector("#form_input_dias");
-        if (this.dias.length > 0) {
-            form_input_dias.innerText = this.dias.join(", "); // Atualiza o valor do input oculto com os dias selecionados
-        } else {
-            form_input_dias.innerText = "Dias"; // Limpa o valor do input oculto se nenhum dia estiver selecionado
+
+
+
+    class Fichas {
+
+        constructor() {
+
+            this.dias = [];
+            this.user_id = "";
+            this.dataCriacao = new Date().toLocaleDateString();
+            this.exercicios = [];
+
+
+            this.init(); // Chama o método init para configurar os listeners de eventos
         }
 
-    }
 
-    // ************************************************************
-    // METODOS PARA MANIPULAR EXERCICIOS NA FICHA
-    adicionarExercicio(exercicio_id) {
-        this.exercicios.push({
-            exercicio_id: exercicio_id,
-            instrucoes: {
-                seriesReps: "3x10", // Valor padrão
-                carga: "10kg",      // Valor padrão
-                descanso: "1:00"    // Valor padrão
-            },
+        // Configura os listeners de eventos uma única vez / Delegação de Eventos
+        init() {
+            const FichaTreino = document.querySelector("#ficha-treino");
+            const self = this;
+            FichaTreino.addEventListener('click', (event) => {
 
-        });
 
-        this.listarExercicios();
+                // *******************************
+                // REMOVER EXERCICIO DA FICHA
+                const btn_remove_exercicio_ficha = event.target.closest('.btn-remove-exercicio-ficha');
+                if (btn_remove_exercicio_ficha) {
+                    const exercicioId = btn_remove_exercicio_ficha.getAttribute('data-id');
+                    self.removerExercicio(exercicioId);
+                }
 
-    }
-    removerExercicio(exercicio_id) {
+                // *******************************
+                // PREPARAR O MODAL PARA ATUALIZAR EXERCICIO NA FICHA
+                const btn_update_instrucoes_exercicio = event.target.closest('.btn-update-instrucoes-ficha');
+                if (btn_update_instrucoes_exercicio) {
+                    const exercicioId = btn_update_instrucoes_exercicio.getAttribute('data-id');
 
-        this.exercicios = this.exercicios.filter(ex => {
 
-            console.log(ex, String(exercicio_id))
-            return String(ex.exercicio_id) !== String(exercicio_id);
-        });
-        this.listarExercicios();
-    }
-    listarExercicios() {
+                    document.querySelector("#form_id_exercicio").value = exercicioId;
+                    // Preenche o modal com os dados
+                    let instrucoes = self.getInstrucoesExercicio(exercicioId);
+                    if (instrucoes) {
+                        document.querySelector("#form_series_repeticao").value = instrucoes.seriesReps || '';
+                        document.querySelector("#form_carga").value = instrucoes.carga || '';
+                        document.querySelector("#form_descanso").value = instrucoes.descanso || '';
+                    }
 
-        const listaFicha = document.querySelector("#lista-exercicios-ficha");
-        listaFicha.innerHTML = "";
+                }
 
-        if (this.exercicios.length === 0) {
-            listaFicha.innerHTML = "<li class='list-item'><div class='item-title'><span>Nenhum exercício na ficha</span></div></li>";
-            return;
+                // *******************************
+                // ATUALIZAR EXERCICIO NA FICHA
+                const btn_save_update_instrucoes = event.target.closest('#atualizarExercicioFicha');
+                if (btn_save_update_instrucoes) {
+                    const exercicioId = document.querySelector("#form_id_exercicio").value;
+                    const seriesReps = document.querySelector("#form_series_repeticao").value;
+                    const carga = document.querySelector("#form_carga").value;
+                    const descanso = document.querySelector("#form_descanso").value;
+
+                    if (!seriesReps || !carga || !descanso) {
+                        document.querySelector('.form-text-erro').style.opacity = "1";
+                        setTimeout(() => document.querySelector('.form-text-erro').style.opacity = "0", 2000);
+                        return;
+                    }
+
+                    // Atualiza o exercício na ficha
+                    self.atualizarInstrucoes(exercicioId, { instrucoes: { seriesReps, carga, descanso } });
+
+                    self.listarExercicios();
+                    bootstrap.Modal.getInstance(document.getElementById('updateExercicioModal')).hide();
+                }
+
+
+                // *******************************
+                // SELECIONAR USUÁRIO
+                let selected_user = event.target.closest(".selected-user");
+                if (selected_user) {
+                    const userId = selected_user.getAttribute('data-id');
+                    const userName = selected_user.innerText;
+                    this.user_id = userId; // Armazena o ID do usuário selecionado               
+                    document.querySelector("#nome_user").innerText = userName;
+
+                }
+
+
+                // *******************************
+                // SALVAR FICHA
+                const btn_salvar_ficha = event.target.closest("#salvarFicha");
+                if (btn_salvar_ficha) {
+                    const nomeFicha = document.querySelector("#form_nome_ficha").value;
+
+                    if (!nomeFicha || !this.user_id || this.dias.length === 0 || this.exercicios.length === 0) {
+                        alert('Preencha todos os campos obrigatórios.');
+                        return;
+                    }
+                    // Cria a ficha
+                    const novaFicha = {
+                        nome: nomeFicha,
+                        alunoId: this.user_id,
+                        alunoNome: document.querySelector("#nome_user").innerText,
+                        diasSemana: this.dias,
+                        exercicios: this.exercicios,
+                        dataCriacao: this.dataCriacao,
+                        createdBy: 'personal'
+                    };
+
+                    db.insert("fichas", novaFicha);
+                    alert(`Ficha "${nomeFicha}" foi salva com sucesso!`);
+                    window.location.href = './treino.html'
+                }
+            });
+
+
+
+
+            // *******************************
+            // FILTRAR USUÁRIOS
+            let input_search_user = document.querySelector("#input_search_user");
+            if (input_search_user) {
+                input_search_user.addEventListener("input", (event) => {
+                    const busca = event.target.value.trim();
+                    this.listusers(busca);
+                });
+            }
+
+            this.listusers(); // Chama a função para listar os usuários ao carregar a página
         }
 
-        this.exercicios.forEach(data => {
-            let exercicioInfo = db.getById("exercicios", data.exercicio_id);
-            let exercicioInstrucoes = data.instrucoes;
-            if (!exercicioInfo) {
-                console.error(`Exercício com ID ${exercicioInfo.exercicio_id} não encontrado.`);
+        listusers(busca) {
+            let listaAlunos = [];
+
+            // Seleciona a tabela onde os alunos serão exibidos
+            let tabela = document.querySelector("#user_list_seach");
+            tabela.innerHTML = "";
+
+            // Verifica se há um termo de busca
+            if (busca) {
+                // Usa a função find para buscar alunos pelo nome
+                const alunoEncontrado = db.find("alunos", "nome", busca);
+                // Se encontrou, adiciona ao array, limitando a 3 resultados
+                if (alunoEncontrado) {
+                    listaAlunos = [alunoEncontrado];
+                    // Opcional: busca mais resultados com get para complementar até 3
+                    listaAlunos = db.get("alunos", 3).filter(aluno =>
+                        String(aluno.nome).toLowerCase().includes(String(busca).toLowerCase())
+                    ).slice(0, 3);
+                }
+            } else {
+                // Se não há busca, obtém os 3 primeiros alunos
+                listaAlunos = db.get("alunos", 3);
+            }
+
+            // Verifica se há alunos para exibir
+            if (listaAlunos.length === 0) {
+                tabela.innerHTML = "<li class='list-item'><h6 class='dropdown-header'>Nenhum aluno encontrado</h6></li>";
+            } else {
+                listaAlunos.forEach(aluno => {
+                    let li = document.createElement("li");
+                    li.className = "dropdown-item selected-user";
+                    li.setAttribute('data-id', aluno.id);
+                    li.innerHTML = aluno.nome;
+                    tabela.appendChild(li);
+                });
+            }
+        }
+
+
+        updateInputDias() {
+            const form_input_dias = document.querySelector("#form_input_dias");
+            if (this.dias.length > 0) {
+                form_input_dias.innerText = this.dias.join(", "); // Atualiza o valor do input oculto com os dias selecionados
+            } else {
+                form_input_dias.innerText = "Dias"; // Limpa o valor do input oculto se nenhum dia estiver selecionado
+            }
+
+        }
+
+        // ************************************************************
+        // METODOS PARA MANIPULAR EXERCICIOS NA FICHA
+        adicionarExercicio(exercicio_id) {
+            this.exercicios.push({
+                exercicio_id: exercicio_id,
+                instrucoes: {
+                    seriesReps: "3x10", // Valor padrão
+                    carga: "10kg",      // Valor padrão
+                    descanso: "1:00"    // Valor padrão
+                },
+
+            });
+
+            this.listarExercicios();
+
+        }
+        removerExercicio(exercicio_id) {
+
+            this.exercicios = this.exercicios.filter(ex => {
+
+                console.log(ex, String(exercicio_id))
+                return String(ex.exercicio_id) !== String(exercicio_id);
+            });
+            this.listarExercicios();
+        }
+        listarExercicios() {
+
+            const listaFicha = document.querySelector("#lista-exercicios-ficha");
+            listaFicha.innerHTML = "";
+
+            if (this.exercicios.length === 0) {
+                listaFicha.innerHTML = "<li class='list-item'><div class='item-title'><span>Nenhum exercício na ficha</span></div></li>";
                 return;
             }
 
-            const li = document.createElement("li");
-            li.className = "list-item";
-            li.innerHTML = `
+            this.exercicios.forEach(data => {
+                let exercicioInfo = db.getById("exercicios", data.exercicio_id);
+                let exercicioInstrucoes = data.instrucoes;
+                if (!exercicioInfo) {
+                    console.error(`Exercício com ID ${exercicioInfo.exercicio_id} não encontrado.`);
+                    return;
+                }
+
+                const li = document.createElement("li");
+                li.className = "list-item";
+                li.innerHTML = `
                 <div class="item-icon">
                     <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
                 </div>
@@ -329,65 +325,164 @@ class Fichas {
                     </button>
                 </div>
             `;
-            listaFicha.appendChild(li);
+                listaFicha.appendChild(li);
+            });
+        }
+        // FIM METODOS PARA MANIPULAR EXERCICIOS NA FICHA
+
+
+
+        // ************************************************************
+        // METODOS PARA MANIPULAR INSTRUÇÕES DE EXERCICIOS NA FICHA
+        getInstrucoesExercicio(exercicio_id) {
+            const exercicio = this.exercicios.find(ex => ex.exercicio_id === exercicio_id);
+            if (exercicio) {
+                return exercicio.instrucoes;
+            }
+            return null; // Retorna null se o exercício não for encontrado
+
+        }
+        atualizarInstrucoes(exercicio_id, dadosAtualizados) {
+            const index = this.exercicios.findIndex(ex => ex.exercicio_id === exercicio_id);
+            if (index !== -1) {
+                this.exercicios[index] = { ...this.exercicios[index], ...dadosAtualizados };
+            }
+        }
+        // FIM METODOS PARA MANIPULAR INSTRUÇÕES DE EXERCICIOS NA FICHA
+
+
+    }
+
+
+    const ficha = new Fichas(); // Cria uma nova instância da classe Ficha
+
+
+    document.querySelectorAll('.form_option_day').forEach(option => {
+        option.addEventListener('click', function () {
+            const dia = this.getAttribute('data-value'); // Obtém o dia selecionado
+
+            if (this.checked) {
+                ficha.dias.push(dia); // Adiciona o dia à lista de dias
+            } else {
+                ficha.dias = ficha.dias.filter(d => d !== dia); // Remove o dia da lista de dias    
+            }
+            ficha.updateInputDias(); // Atualiza o input oculto com os dias selecionados
+
         });
-    }
-    // FIM METODOS PARA MANIPULAR EXERCICIOS NA FICHA
+    });
+
+    document.querySelectorAll('.btn-add-exercicio-ficha').forEach(button => {
+        button.addEventListener('click', function () {
+            const exercicioId = this.getAttribute('data-id'); // Obtém o ID do exercício
+
+            if (!ficha.exercicios.some(ex => ex.exercicio_id === exercicioId)) {
+                ficha.adicionarExercicio(exercicioId); // Adiciona o exercício à ficha
+
+            } else {
+
+            }
+
+        });
+    });
+
+} catch (error) {
+  
+}
 
 
 
-    // ************************************************************
-    // METODOS PARA MANIPULAR INSTRUÇÕES DE EXERCICIOS NA FICHA
-    getInstrucoesExercicio(exercicio_id) {
-        const exercicio = this.exercicios.find(ex => ex.exercicio_id === exercicio_id);
-        if (exercicio) {
-            return exercicio.instrucoes;
-        }
-        return null; // Retorna null se o exercício não for encontrado
+try {
 
-    }
-    atualizarInstrucoes(exercicio_id, dadosAtualizados) {
-        const index = this.exercicios.findIndex(ex => ex.exercicio_id === exercicio_id);
-        if (index !== -1) {
-            this.exercicios[index] = { ...this.exercicios[index], ...dadosAtualizados };
-        }
-    }
-    // FIM METODOS PARA MANIPULAR INSTRUÇÕES DE EXERCICIOS NA FICHA
 
+let listFichas = document.querySelector("#listFichas");
+if (listFichas) {
+    listFichas.innerHTML = ''; // Clear existing content
+    let users = db.get("alunos");
+    users.forEach((user, index) => {
+        let fichas = db.get("fichas").filter(ficha => ficha.alunoId === user.id);
+        
+        let diasMap = {
+            "seg": "Seg", "ter": "Ter", "qua": "Qua", "qui": "Qui", 
+            "sex": "Sex", "sab": "Sáb", "dom": "Dom"
+        };
+
+        let html = `
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapse-${user.id}" aria-expanded="false"
+                        aria-controls="flush-collapse-${user.id}">
+                        #${index + 1} - Aluno: ${user.nome}
+                    </button>
+                </h2>
+                <div id="flush-collapse-${user.id}" class="accordion-collapse collapse"
+                    data-bs-parent="#listFichas">
+                    <div class="accordion-body">
+                        <div class="accordion" id="subfichas-${user.id}">
+                            ${fichas.map(ficha => {
+                                let diasArray = Array.isArray(ficha.diasSemana) ? ficha.diasSemana : ficha.dias?.split(",");
+                                return `
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#collapse-${ficha.id}" aria-expanded="true"
+                                                aria-controls="collapse-${ficha.id}">
+                                                <ul class="list-group list-group-horizontal list-ficha-header">
+                                                    <li class="list-group-item flex-fill">Ficha: ${ficha.nome}</li>
+                                                    <li class="list-group-item flex-fill">Dias da Semana:
+                                                        <div class="groupDays" style="margin-left: 5px;">
+                                                            ${diasArray.map(dia => `<span class="badge bgg-primary">${diasMap[dia.trim()] || dia.trim()}</span>`).join(' ')}
+                                                        </div>
+                                                    </li>
+                                                    <li class="list-group-item flex-fill">Data de Criação: ${ficha.dataCriacao}</li>
+                                                    <li class="list-group-item flex-fill">
+                                                        <div class="btngroup">
+                                                            <span class="badge text-bg-light">Editar</span>
+                                                            <span class="badge text-bg-danger">Excluir</span>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </button>
+                                        </h2>
+                                        <div id="collapse-${ficha.id}" class="accordion-collapse collapse show"
+                                            data-bs-parent="#subfichas-${user.id}">
+                                            <div class="accordion-body">
+                                                <ul class="list-group list-ficha-exercicio">
+                                                    ${ficha.exercicios.map(ex => {
+                                                        let exercise = db.get("exercicios").find(e => e.id === (ex.exercicio_id || ex.id));
+                                                        let instrucoes = ex.instrucoes || ex;
+                                                        return `
+                                                            <li class="list-group-item">
+                                                                <ul class="list-group list-group-horizontal list-ficha-item-exercicio">
+                                                                    <li class="list-group-item flex-fill">Exercício: ${exercise.nome} (${exercise.grupo})</li>
+                                                                    <li class="list-group-item flex-fill">Séries/Reps: ${instrucoes.seriesReps}</li>
+                                                                    <li class="list-group-item flex-fill">Carga: ${instrucoes.carga}</li>
+                                                                    <li class="list-group-item flex-fill">Descanso: ${instrucoes.descanso}</li>
+                                                                </ul>
+                                                            </li>
+                                                        `;
+                                                    }).join('')}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        listFichas.insertAdjacentHTML('beforeend', html);
+    });
+}
+
+}catch (error) {
 
 }
 
 
-const ficha = new Fichas(); // Cria uma nova instância da classe Ficha
-
-
-document.querySelectorAll('.form_option_day').forEach(option => {
-    option.addEventListener('click', function () {
-        const dia = this.getAttribute('data-value'); // Obtém o dia selecionado
-
-        if (this.checked) {
-            ficha.dias.push(dia); // Adiciona o dia à lista de dias
-        } else {
-            ficha.dias = ficha.dias.filter(d => d !== dia); // Remove o dia da lista de dias    
-        }
-        ficha.updateInputDias(); // Atualiza o input oculto com os dias selecionados
-
-    });
-});
-
-document.querySelectorAll('.btn-add-exercicio-ficha').forEach(button => {
-    button.addEventListener('click', function () {
-        const exercicioId = this.getAttribute('data-id'); // Obtém o ID do exercício
-
-        if (!ficha.exercicios.some(ex => ex.exercicio_id === exercicioId)) {
-            ficha.adicionarExercicio(exercicioId); // Adiciona o exercício à ficha
-
-        } else {
-
-        }
-
-    });
-});
 
 
 
