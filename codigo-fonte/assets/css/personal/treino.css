@@ -168,6 +168,9 @@
   height: 100%;
   margin-right: 5px;
 }
+.list-container #listFichas h6{
+  text-align: center;
+}
 .list-container #listFichas .list-ficha-header {
   width: 96%;
 }

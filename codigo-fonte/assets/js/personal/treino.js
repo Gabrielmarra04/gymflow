@@ -396,11 +396,18 @@ try {
 
 let listFichas = document.querySelector("#listFichas");
 if (listFichas) {
-    listFichas.innerHTML = ''; // Clear existing content
+    listFichas.innerHTML = ''; 
     let users = db.get("alunos");
+
+    let fichas_length = 0;
     users.forEach((user, index) => {
         let fichas = db.get("fichas").filter(ficha => ficha.alunoId === user.id);
-        
+        if (fichas.length === 0) {
+            return; 
+        }
+
+        fichas_length += 1;
+
         let diasMap = {
             "seg": "Seg", "ter": "Ter", "qua": "Qua", "qui": "Qui", 
             "sex": "Sex", "sab": "Sáb", "dom": "Dom"
@@ -437,8 +444,8 @@ if (listFichas) {
                                                     <li class="list-group-item flex-fill">Data de Criação: ${ficha.dataCriacao}</li>
                                                     <li class="list-group-item flex-fill">
                                                         <div class="btngroup">
-                                                            <span class="badge text-bg-light">Editar</span>
-                                                            <span class="badge text-bg-danger">Excluir</span>
+                                                            <span class="badge text-bg-light" data-id="${ficha.id}">Editar</span>
+                                                            <span class="badge text-bg-danger" data-id="${ficha.id}">Excluir</span>
                                                         </div>
                                                     </li>
                                                 </ul>
@@ -476,6 +483,10 @@ if (listFichas) {
         
         listFichas.insertAdjacentHTML('beforeend', html);
     });
+
+    if (fichas_length === 0) {
+        listFichas.innerHTML = "<h6>Nenhuma ficha encontrada!</h6>";
+    }
 }
 
 }catch (error) {
