@@ -70,7 +70,7 @@
 | ----- | --------- | ---------- |
 | RF-01 | O Sistema deve permitir ao Aluno adicionar feedback ao finalizar uma ficha de treino  | Alta |
 | RF-02 | O sistema deve oferecer um sistema de login para separar os dados de cada usuário (personal trainer, aluno)        | Alta   |
-| RF-03  | Registro de desempenho: Inserção de séries, repetições, pesos e registro do histórico de treinos.  | Alta |
+| RF-03  | Realizar cadastro de Personal trainer, com acesso exclusivo para cadastro de itens  | Alta |
 | RF-04  | Deve ser possivel ao Aluno visualizar detalhes de cada exercício enquanto realiza a ficha  | Alta |
 | RF-05  | O sistema deve permitir que o Aluno marque treinos como concluídos ou cancelados e altere datas, se necessário.   | Média |
 | RF-06  | O personal trainer deve poder criar planilhas de treino personalizadas para seus alunos. | Alta  |
