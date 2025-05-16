@@ -1,5 +1,4 @@
-// Inicializar o banco de dados com GymFlowStorage
-const db = new GymFlowStorage('gymflow');
+
 let indiceEditando = null;
 
 // Função para calcular IMC
