@@ -112,14 +112,14 @@ document.getElementById('btnSalvarAluno').addEventListener('click', function() {
   const imc = document.getElementById('resultadoIMC').value;
   const usuario = document.getElementById('usuario').value.trim();
   const senha = document.getElementById('senha').value.trim();
-  const tipoDeConta = 'aluno';
+  const tipo = 'aluno';
 
   if (!nome || !usuario || !senha) {
     alert('Preencha Nome, Usuário e Senha.');
     return;
   }
 
-  const novoAluno = { nome, genero, idade, nivel, altura, peso, imc, usuario, senha, tipoDeConta };
+  const novoAluno = { nome, genero, idade, nivel, altura, peso, imc, usuario, senha, tipo };
 
   if (indiceEditando !== null) {
     // Atualizar aluno existente usando o método update do GymFlowStorage
