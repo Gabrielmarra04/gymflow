@@ -340,39 +340,44 @@ try {
     const session = JSON.parse(sessionStorage.getItem('session'));
     if (!session) {
         // Se não há sessão, redireciona para a página de login
-       if (!window.location.pathname.endsWith('/index.html')) {
+        if (!window.location.pathname.endsWith('/index.html')) {
             // Redireciona para a página index.html na raiz do projeto
             window.location.href = '/codigo-fonte/index.html';
         }
     } else {
-        const userType = session.tipo;
-        const currentPath = window.location.pathname;
-        
-        // Selecionar a div com a classe acadPuc
-        const acadPuc = document.querySelector('.acadPuc');        
-        // Selecionar o primeiro e o segundo span dentro da div
-        const userNamePerfil = acadPuc.querySelector('span:nth-child(1)'); 
-        const userTipoPerfil = acadPuc.querySelector('span:nth-child(2)'); 
-       
-        if (userNamePerfil && userTipoPerfil) {
-            userNamePerfil.textContent = session.nome;
-            userTipoPerfil.textContent = userType.charAt(0).toUpperCase() + userType.slice(1);
+        if (window.location.pathname.endsWith('/index.html')) {
+            sessionStorage.removeItem('session');
+        } else {
+            const userType = session.tipo;
+            const currentPath = window.location.pathname;
+
+            // Selecionar a div com a classe acadPuc
+            const acadPuc = document.querySelector('.acadPuc');
+            // Selecionar o primeiro e o segundo span dentro da div
+            const userNamePerfil = acadPuc.querySelector('span:nth-child(1)');
+            const userTipoPerfil = acadPuc.querySelector('span:nth-child(2)');
+
+            if (userNamePerfil && userTipoPerfil) {
+                userNamePerfil.textContent = session.nome;
+                userTipoPerfil.textContent = userType.charAt(0).toUpperCase() + userType.slice(1);
+            }
+
+            if (userType === 'admin' || userType === 'personal') {
+                // Verifica se já está na rota correta para evitar loop
+                if (!currentPath.includes('/pages/personal/')) {
+                    window.location.href = `${window.location.origin}/codigo-fonte/pages/personal/treino/treino.html`;
+                }
+            } else if (userType === 'aluno') {
+                // Verifica se já está na rota correta para evitar loop
+                if (!currentPath.includes('/pages/aluno/')) {
+                    window.location.href = `${window.location.origin}/codigo-fonte/pages/aluno/home.html`;
+                }
+            }
         }
 
-        if (userType === 'admin' || userType === 'personal') {
-            // Verifica se já está na rota correta para evitar loop
-            if (!currentPath.includes('/pages/personal/')) {
-                window.location.href = `${window.location.origin}/codigo-fonte/pages/personal/treino/treino.html`;
-            }
-        } else if (userType === 'aluno') {
-            // Verifica se já está na rota correta para evitar loop
-            if (!currentPath.includes('/pages/aluno/')) {
-                window.location.href =  `${window.location.origin}/codigo-fonte/pages/aluno/home.html`;
-            }
-        }
     }
 } catch (error) {
     console.error('Erro ao verificar login:', error);
-   
+
 }
 
