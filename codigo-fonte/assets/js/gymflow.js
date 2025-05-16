@@ -272,6 +272,7 @@ window.validarLogin = function() {
 
     // Default admin login check
        if (login.value === 'admin' && senha.value === 'admin') {
+        window.location.href = './pages/personal/treino/treino.html'
         errorDiv.classList.add('d-none');
         return true;
     }
@@ -295,6 +296,14 @@ window.validarLogin = function() {
     if (!user) {
         errorDiv.classList.remove('d-none');
         return false;
+    }
+    if (user.tipo == 'personal') {
+        window.location.href = './pages/personal/treino/treino.html'
+        return true;
+    }
+      if (user.tipo == 'aluno') {
+        window.location.href = './pages/aluno/home.html'
+        return true;
     }
     
     // Armazenar usuário logado
