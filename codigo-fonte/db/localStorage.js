@@ -32,18 +32,18 @@ class GymFlowStorage {
         }
         return this.db[tabela].find(item => item.id === id) || null; // Retorna o item com o ID especificado ou null se não existir
     }
-    find(tabela, campo, valor) {
+    find(tabela, campo, valor, limit = Infinity) {
         if (!this.db[tabela]) {
-            return null; // Se a tabela não existir, retorna null
+            return []; // Se a tabela não existir, retorna array vazio
         }
         // Procura por itens onde o campo contém o valor (case-insensitive)
-        return (
-            this.db[tabela].find(item => {
+        return this.db[tabela]
+            .filter(item => {
                 const itemValue = String(item[campo]).toLowerCase(); // Converte para string e minúsculas
                 const searchValue = String(valor).toLowerCase(); // Converte o valor buscado para minúsculas
                 return itemValue.includes(searchValue); // Verifica se o valor está contido
-            }) || null
-        ); // Retorna o primeiro item encontrado ou null
+            })
+            .slice(0, limit); // Limita o número de resultados retornados
     }
 
 

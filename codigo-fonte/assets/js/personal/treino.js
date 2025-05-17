@@ -221,18 +221,13 @@ try {
             // Verifica se há um termo de busca
             if (busca) {
                 // Usa a função find para buscar alunos pelo nome
-                const alunoEncontrado = db.find("alunos", "nome", busca);
-                // Se encontrou, adiciona ao array, limitando a 3 resultados
-                if (alunoEncontrado) {
-                    listaAlunos = [alunoEncontrado];
-                    // Opcional: busca mais resultados com get para complementar até 3
-                    listaAlunos = db.get("alunos", 3).filter(aluno =>
-                        String(aluno.nome).toLowerCase().includes(String(busca).toLowerCase())
-                    ).slice(0, 3);
-                }
+                const alunoEncontrado = db.find("alunos", "nome", busca,3);
+                listaAlunos =  alunoEncontrado.filter(aluno => aluno.tipo === "aluno");
+                
             } else {
                 // Se não há busca, obtém os 3 primeiros alunos
-                listaAlunos = db.get("alunos", 3);
+                listaAlunos = db.find("alunos", "tipo", "aluno",3);
+              
             }
 
             // Verifica se há alunos para exibir
@@ -386,7 +381,7 @@ try {
     });
 
 } catch (error) {
-  
+
 }
 
 
@@ -394,26 +389,26 @@ try {
 try {
 
 
-let listFichas = document.querySelector("#listFichas");
-if (listFichas) {
-    listFichas.innerHTML = ''; 
-    let users = db.get("alunos");
+    let listFichas = document.querySelector("#listFichas");
+    if (listFichas) {
+        listFichas.innerHTML = '';
+        let users = db.get("alunos");
 
-    let fichas_length = 0;
-    users.forEach((user, index) => {
-        let fichas = db.get("fichas").filter(ficha => ficha.alunoId === user.id);
-        if (fichas.length === 0) {
-            return; 
-        }
+        let fichas_length = 0;
+        users.forEach((user, index) => {
+            let fichas = db.get("fichas").filter(ficha => ficha.alunoId === user.id);
+            if (fichas.length === 0) {
+                return;
+            }
 
-        fichas_length += 1;
+            fichas_length += 1;
 
-        let diasMap = {
-            "seg": "Seg", "ter": "Ter", "qua": "Qua", "qui": "Qui", 
-            "sex": "Sex", "sab": "Sáb", "dom": "Dom"
-        };
+            let diasMap = {
+                "seg": "Seg", "ter": "Ter", "qua": "Qua", "qui": "Qui",
+                "sex": "Sex", "sab": "Sáb", "dom": "Dom"
+            };
 
-        let html = `
+            let html = `
             <div class="accordion-item">
                 <h2 class="accordion-header">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
@@ -427,8 +422,8 @@ if (listFichas) {
                     <div class="accordion-body">
                         <div class="accordion" id="subfichas-${user.id}">
                             ${fichas.map(ficha => {
-                                let diasArray = Array.isArray(ficha.diasSemana) ? ficha.diasSemana : ficha.dias?.split(",");
-                                return `
+                let diasArray = Array.isArray(ficha.diasSemana) ? ficha.diasSemana : ficha.dias?.split(",");
+                return `
                                     <div class="accordion-item">
                                         <h2 class="accordion-header">
                                             <button class="accordion-button" type="button" data-bs-toggle="collapse"
@@ -456,9 +451,9 @@ if (listFichas) {
                                             <div class="accordion-body">
                                                 <ul class="list-group list-ficha-exercicio">
                                                     ${ficha.exercicios.map(ex => {
-                                                        let exercise = db.get("exercicios").find(e => e.id === (ex.exercicio_id || ex.id));
-                                                        let instrucoes = ex.instrucoes || ex;
-                                                        return `
+                    let exercise = db.get("exercicios").find(e => e.id === (ex.exercicio_id || ex.id));
+                    let instrucoes = ex.instrucoes || ex;
+                    return `
                                                             <li class="list-group-item">
                                                                 <ul class="list-group list-group-horizontal list-ficha-item-exercicio">
                                                                     <li class="list-group-item flex-fill">Exercício: ${exercise.nome} (${exercise.grupo})</li>
@@ -468,28 +463,28 @@ if (listFichas) {
                                                                 </ul>
                                                             </li>
                                                         `;
-                                                    }).join('')}
+                }).join('')}
                                                 </ul>
                                             </div>
                                         </div>
                                     </div>
                                 `;
-                            }).join('')}
+            }).join('')}
                         </div>
                     </div>
                 </div>
             </div>
         `;
-        
-        listFichas.insertAdjacentHTML('beforeend', html);
-    });
 
-    if (fichas_length === 0) {
-        listFichas.innerHTML = "<h6>Nenhuma ficha encontrada!</h6>";
+            listFichas.insertAdjacentHTML('beforeend', html);
+        });
+
+        if (fichas_length === 0) {
+            listFichas.innerHTML = "<h6>Nenhuma ficha encontrada!</h6>";
+        }
     }
-}
 
-}catch (error) {
+} catch (error) {
 
 }
 
