@@ -45,12 +45,22 @@
   align-items: center;
   box-shadow: 0px 1px 6px #000000b8;
 }
+.painel-alertas .painel-alerta-header .painel-alerta-action span {
+  width: 33px;
+  height: 33px;
+  display: block;
+  padding: 6px 8px;
+}
+.painel-alertas .painel-alerta-header .painel-alerta-action .dropdown-toggle:after {
+  display: none;
+
+}
 .painel-alertas .painel-alerta-content {
   flex: 1 1 0;
   min-height: 0;
   overflow-y: auto;
   border-radius: 5px;
-  border: 1px solid;
+
   border-top: none;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
