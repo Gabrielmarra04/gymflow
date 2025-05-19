@@ -19,6 +19,7 @@ body {
 }
 .header-mini {
   margin-top: 5px;
+  margin-bottom: 5px;
 }
 .header-mini .header-main {
   height: 44px !important;

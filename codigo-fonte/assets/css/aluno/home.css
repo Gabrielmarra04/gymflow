@@ -1,3 +1,157 @@
+.root_body {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: self-start;
+  width: 100%;
+  height: 100%;
+}
+.root_body .root-body-left,
+.root_body .root-body-right {
+  min-height: 100%;
+  display: flex;
+}
+
+.root-body-right {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/**
+ * CSS do Painel de Alertas do Aluno
+ * ----------------------------------
+ * Este arquivo contém os estilos utilizados no painel de alertas
+ * da interface do aluno no sistema GymFlow.
+ * Responsável por definir a aparência e o layout dos alertas exibidos.
+ */
+
+.painel-alertas {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 400px;
+  margin-bottom: 13px;
+}
+.painel-alertas .painel-alerta-header {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  background: #45586c;
+  padding: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0px 1px 6px #000000b8;
+}
+.painel-alertas .painel-alerta-content {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  border-radius: 5px;
+  border: 1px solid;
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  padding: 4px 7px;
+  background: #45586c69;
+}
+.painel-alertas .painel-alerta-content::-webkit-scrollbar {
+  display: none; /* Oculta a barra de rolagem */
+}
+.alerta {
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: var(--transition);
+  border-left: 4px solid transparent;
+  background-color: #b0cee231;
+  position: relative;
+}
+
+.alerta:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.alerta.unread {
+  border-left-color: #f4511e;
+}
+
+.alerta.treino {
+  border-left-color: #d81b60;
+}
+
+.alerta.performance {
+  border-left-color: #8e24aa;
+}
+
+.alerta.motivacional {
+  border-left-color: #03a9f4;
+}
+
+.alerta-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.alerta.treino .alerta-icon {
+  background-color: #d81b60;
+}
+
+.alerta.performance .alerta-icon {
+  background-color: #8e24aa;
+}
+
+.alerta.motivacional .alerta-icon {
+  background-color: #03a9f4;
+}
+
+.alerta-content {
+  flex-grow: 1;
+}
+
+.alerta-title {
+  font-weight: 600;
+  margin-bottom: 5px;
+  font-size: 16px;
+}
+
+.alerta-message {
+  color: var(--gray-text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.alerta-time {
+  font-size: 12px;
+  color: var(--gray-text);
+  margin-top: 5px;
+}
+
+.alerta-actions {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  gap: 5px;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+/*****************************************************/
+
 .calendario-semana {
   display: flex;
   flex-direction: row;
