@@ -13,11 +13,11 @@
 
 [data-theme="light"] {
   /* Cores para tema claro */
-  --bg-color: #ffffff;
-  --text-color: #333333;
+  --bg-color: #b0cee2;
+  --text-color: ##1a2730;
   --primary-color: #007bff;
-  --menu-bg: #e9ecef;
-  --nav-bg: #e9ecef;
+  --menu-bg: #45586C;
+  --nav-bg: #45586C;
   --menu-border: #ced4da;
   --menu-icon: #424048;
   --menu-hover: #dee2e6;
