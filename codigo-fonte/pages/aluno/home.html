@@ -7,7 +7,7 @@
     <title>GymFlow - Painel do Aluno</title>
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
-
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
     <!-- CSS do Projeto -->
     <link rel="stylesheet" href="../../assets/css/gymflow.css">
     <link rel="stylesheet" href="../../assets/css/aluno/home.css">
@@ -185,10 +185,35 @@
                 </div>
                 <div class="root-body-right">
                     <div class="painel-alertas">
+
                         <div class="painel-alerta-header">
                             <span class="painel-alerta-titulo">Alertas Recentes</span>
-                            <span class="painel-alerta-action"><button class="btn tema-botao"><i
-                                        class="bi bi-gear-fill"></i></button></span>
+
+                            <div class="painel-alerta-action">
+                                <span class="tema-botao  dropdown-toggle"   data-bs-toggle="dropdown" data-bs-auto-close="outside"  aria-expanded="false">
+                                    <i class="bi bi-gear-fill"></i>
+                                </span>
+                                <ul class="dropdown-menu">
+                                    <li class="dropdown-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" role="switch"  id="form-action-alerta-treino">
+                                            <label class="form-check-label" for="form-action-alerta-treino">Lembretes de treino</label>
+                                        </div>
+                                    </li>
+                                    <li class="dropdown-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" role="switch"  id="form-action-alerta-performance">
+                                            <label class="form-check-label" for="form-action-alerta-performance">Atualizações de Performance</label>
+                                        </div>
+                                    </li>
+                                    <li class="dropdown-item">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" role="switch"  id="form-action-alerta-motivacional">
+                                            <label class="form-check-label" for="form-action-alerta-motivacional">Mensagens Motivacionais</label>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
                         <div class="painel-alerta-content">
 
