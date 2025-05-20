@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GymFlow - Painel do Aluno</title>
-   <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico">
   <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
   <!-- CSS do Projeto -->
@@ -22,9 +22,8 @@
       <nav class="menu">
         <img class="logo" src="../../assets/img/GF.png">
         <ul>
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Home">
             <a href="./home.html">
-
 
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -37,7 +36,7 @@
 
             </a>
           </li>
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Treinos">
             <a href="./treino.html">
 
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -55,7 +54,7 @@
             </a>
 
           </li>
-          <li class="item-menu active">
+          <li class="item-menu active" data-bs-toggle="tooltip" data-bs-placement="right" title="Vídeos">
             <a href="./videos.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -78,7 +77,7 @@
               </svg>
             </a>
           </li> -->
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Desconectar">
             <a href="../../index.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -152,6 +151,12 @@
          userNameElement.textContent = currentUser.nome;
        }
      });*/
+    document.addEventListener('DOMContentLoaded', function () {
+      const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+      tooltipTriggerList.map(function (el) {
+        return new bootstrap.Tooltip(el);
+      });
+    });
   </script>
 </body>
 
