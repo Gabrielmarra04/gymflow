@@ -314,4 +314,37 @@ document.addEventListener('DOMContentLoaded', function() {
         
         return card;
     }
-}); 
+});
+document.addEventListener('DOMContentLoaded', function () {
+    const btn = document.getElementById("btnSolicitarFicha");
+    const modal = new bootstrap.Modal(document.getElementById('modalFicha'));
+    const focoInput = document.getElementById('focoTreino');
+
+    const diasEntre = (d1, d2) => Math.floor((d2 - d1) / (1000 * 60 * 60 * 24));
+
+    btn.addEventListener('click', () => {
+      const user = JSON.parse(localStorage.getItem("currentUser"));
+      const ultimaFicha = user?.ultimaFicha ? new Date(user.ultimaFicha) : null;
+      const hoje = new Date();
+
+      if (!ultimaFicha || diasEntre(ultimaFicha, hoje) >= 0) {
+        modal.show();
+      } else {
+        alert("Você só pode solicitar uma nova ficha após 7 dias da última.");
+      }
+    });
+
+    document.getElementById("confirmarSolicitacao").addEventListener("click", () => {
+      const foco = focoInput.value;
+      if (!foco) {
+        alert("Selecione um foco para o treino.");
+        return;
+      }
+
+      let user = JSON.parse(localStorage.getItem("currentUser")) || {};
+      user.ultimaFicha = new Date().toISOString();
+      localStorage.setItem("currentUser", JSON.stringify(user));
+      alert("Ficha solicitada com foco em: " + foco);
+      modal.hide();
+    });
+  });

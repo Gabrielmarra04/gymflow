@@ -129,6 +129,38 @@
           <div class="row">
             <div class="col-12">
               <h1 class="mb-4">Meus Treinos</h1>
+                                                  <div class="solicitar-ficha mt-4">
+    <button class="btn btn-primary" id="btnSolicitarFicha">Solicitar Nova Ficha</button>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalFicha" tabindex="-1" aria-labelledby="modalFichaLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalFichaLabel">Escolha o foco do treino</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <select class="form-select" id="focoTreino">
+          <option selected disabled>Selecione o foco</option>
+          <option value="peito">Peito</option>
+          <option value="abdomen">Abdômen</option>
+          <option value="perna">Perna</option>
+          <option value="costas">Costas</option>
+          <option value="ombro">Ombro</option>
+          <option value="biceps">Bíceps</option>
+          <option value="triceps">Tríceps</option>
+          <option value="fullbody">Corpo inteiro</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-success" id="confirmarSolicitacao">Confirmar</button>
+      </div>
+    </div>
+  </div>
+</div>
               <div id="treinosContainer" class="mt-4">
                 <!-- Aqui serão carregados os treinos do aluno -->
                 <div class="d-flex justify-content-center">
