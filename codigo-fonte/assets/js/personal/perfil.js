@@ -129,6 +129,12 @@ document.getElementById('btnSalvarAluno').addEventListener('click', function() {
     db.insert('alunos', novoAluno);
   }
 
+  // Exibir os alunos no console
+  console.log('Alunos cadastrados:');
+  db.get('alunos').forEach(aluno => {
+    console.log(`Nome: ${aluno.nome}, Usuário: ${aluno.usuario}`);
+  });
+
   renderizarAlunos();
 
   const modal = bootstrap.Modal.getInstance(document.getElementById('modalAluno'));
