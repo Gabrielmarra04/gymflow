@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GymFlow - Painel do Personal</title>
-     <link rel="icon" type="image/x-icon" href="../../../favicon.ico">
+    <link rel="icon" type="image/x-icon" href="../../../favicon.ico">
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="../../../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="../../../assets/css/gymflow.css">
@@ -38,7 +38,7 @@
 
                         </a>
                     </li> -->
-                    <li class="item-menu active">
+                    <li class="item-menu active" data-bs-toggle="tooltip" data-bs-placement="right" title="Treinos">
                         <a href="./treino.html">
 
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -59,7 +59,7 @@
                         </a>
 
                     </li>
-                    <li class="item-menu">
+                    <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Vídeos">
                         <a href="../videos.html">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -72,7 +72,8 @@
                             </svg>
                         </a>
                     </li>
-                    <li class="item-menu">
+                    <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right"
+                        title="Configuração de usuário">
                         <a href="../perfil.html">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -85,7 +86,7 @@
                             </svg>
                         </a>
                     </li>
-                    <li class="item-menu">
+                    <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Desconectar">
                         <a href="../../../index.html">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -259,7 +260,8 @@
                                                     <div class="modal-footer">
                                                         <button type="button" class="tema-botao-segundario"
                                                             data-bs-dismiss="modal">Cancelar</button>
-                                                        <button type="button" class="tema-botao " id="atualizarExercicioFicha">Salvar</button>
+                                                        <button type="button" class="tema-botao "
+                                                            id="atualizarExercicioFicha">Salvar</button>
                                                     </div>
 
                                                 </fieldset>
@@ -280,7 +282,8 @@
                                             placeholder="Ex: Treino A">
 
                                         <label class="input-group-text dropdown-toggle user_selected"
-                                            data-bs-toggle="dropdown" data-bs-auto-close="outside"  aria-expanded="false">
+                                            data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                                            aria-expanded="false">
                                             <span id="form_input_dias" class="form_input_selected" style="">Dias</span>
                                             <i class="bi bi-calendar-day"></i>
                                         </label>
@@ -361,8 +364,9 @@
 
 
 
-                                        <label class="input-group-text dropdown-toggle user_selected" data-bs-toggle="dropdown"  aria-expanded="false">
-                                            
+                                        <label class="input-group-text dropdown-toggle user_selected"
+                                            data-bs-toggle="dropdown" aria-expanded="false">
+
                                             <span id="nome_user" class="form_input_selected" style="">Usuario</span>
 
                                             <i class="bi bi-person-lines-fill"></i>
@@ -370,7 +374,8 @@
 
                                         <ul class="dropdown-menu dropdown-menu-end">
                                             <div class="input-group input-group-sm input_search_user">
-                                                <input type="text" class="form-control " id="input_search_user"   placeholder="Buscar usuario">
+                                                <input type="text" class="form-control " id="input_search_user"
+                                                    placeholder="Buscar usuario">
                                             </div>
                                             <div id="user_list_seach">
                                                 <li>
@@ -411,7 +416,7 @@
 
                                 </ul>
                                 <div class="list-footer">
-                                    <button type="button" class="tema-botao" id="salvarFicha">       Salvar ficha</button>
+                                    <button type="button" class="tema-botao" id="salvarFicha"> Salvar ficha</button>
                                 </div>
                             </div>
 
@@ -444,7 +449,7 @@
     <script src="../../../assets/js/bootstrap.bundle.min.js"></script>
     <!-- JavaScript do Projeto -->
     <script src="../../../db/localStorage.js"></script>
-        <script src="../../../assets/js/gymflow.js"></script>
+    <script src="../../../assets/js/gymflow.js"></script>
     <script src="../../../assets/js/personal/treino.js"></script>
 
     <script>
@@ -457,6 +462,12 @@
                 userNameElement.textContent = currentUser.nome;
             }
         });*/
+        document.addEventListener('DOMContentLoaded', function () {
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (el) {
+                return new bootstrap.Tooltip(el);
+            });
+        });
     </script>
     <!-- Nova Ficha JS -->
 

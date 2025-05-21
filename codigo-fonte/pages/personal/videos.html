@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GymFlow - Painel do Personal</title>
-     <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/css/gymflow.css">
@@ -35,7 +35,7 @@
                             </svg>
                         </a>
                     </li> -->
-                    <li class="item-menu">
+                    <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Treinos">
                         <a href="./treino/treino.html">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -54,7 +54,7 @@
                             </svg>
                         </a>
                     </li>
-                    <li class="item-menu active">
+                    <li class="item-menu active" data-bs-toggle="tooltip" data-bs-placement="right" title="Vídeos">
                         <a href="./videos.html">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -67,7 +67,8 @@
                             </svg>
                         </a>
                     </li>
-                    <li class="item-menu">
+                    <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right"
+                        title="Configuração de usuário">
                         <a href="./perfil.html">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -80,7 +81,7 @@
                             </svg>
                         </a>
                     </li>
-                    <li class="item-menu">
+                    <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Desconectar">
                         <a href="../../index.html">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -193,6 +194,12 @@
                 userNameElement.textContent = currentUser.nome;
             }
         });*/
+        document.addEventListener('DOMContentLoaded', function () {
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (el) {
+                return new bootstrap.Tooltip(el);
+            });
+        });
     </script>
 </body>
 

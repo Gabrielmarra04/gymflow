@@ -7,7 +7,7 @@
   <title>GymFlow - Detalhes do Treino</title>
   <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="../../../assets/css/bootstrap.min.css">
-   <link rel="icon" type="image/x-icon" href="../../../favicon.ico">
+  <link rel="icon" type="image/x-icon" href="../../../favicon.ico">
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
       <nav class="menu">
         <img class="logo" src="../../../assets/img/GF.png">
         <ul>
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Home">
             <a href="../home.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -37,7 +37,7 @@
               </svg>
             </a>
           </li>
-          <li class="item-menu active">
+          <li class="item-menu active" data-bs-toggle="tooltip" data-bs-placement="right" title="Treinos">
             <a href="../treino.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -53,7 +53,7 @@
               </svg>
             </a>
           </li>
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Vídeos">
             <a href="../videos.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -64,7 +64,7 @@
               </svg>
             </a>
           </li>
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Desconectar">
             <a href="../../../index.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -85,7 +85,8 @@
           <!-- Custom breadcrumb that replaces the default breadcrumb -->
           <div class="custom-breadcrumb" id="custom-breadcrumb">
             <a href="../treino.html" class="breadcrumb-link">TREINO</a> <span
-              class="custom-breadcrumb-separator">&gt;</span> <span id="breadcrumb-treino-nome">Detalhes do Treino</span>
+              class="custom-breadcrumb-separator">&gt;</span> <span id="breadcrumb-treino-nome">Detalhes do
+              Treino</span>
           </div>
           <div class="logo-gym">
             <img class="pucminas" src="../../../assets/img/pucminas.png" alt="PucMinas">
@@ -161,6 +162,12 @@
         userNameElement.textContent = currentUser.nome;
       }
     });*/
+    document.addEventListener('DOMContentLoaded', function () {
+      const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+      tooltipTriggerList.map(function (el) {
+        return new bootstrap.Tooltip(el);
+      });
+    });
   </script>
 </body>
 
