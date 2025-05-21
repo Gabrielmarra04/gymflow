@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GymFlow - Painel do Personal</title>
-     <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+    <link rel="icon" type="image/x-icon" href="../../favicon.ico">
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/css/gymflow.css">
@@ -132,16 +132,22 @@
                 </div>
                 <div class="extended-header-content">
 
-                    <!-- botão para criar Aluno -->
-                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAluno">
-                        Cadastrar Aluno
-                    </button>
-                    <!-- botão para criar Personal -->
-                    <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split"
-                        onclick="abrirModalPersonal()" data-bs-toggle="tooltip" data-bs-placement="top"
-                        title="Clique para cadastrar um Personal">
-                        <span class="visually-hidden">Personal</span>
-                    </button>
+                    <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
+
+                        <div class="btn-group me-2" role="group" aria-label="Second group">
+                            <button type="button" class="btn bgg-primary" data-bs-toggle="modal"
+                                data-bs-target="#modalAluno">Cadastrar Aluno</button>
+                            <button type="button" class="btn bgg-primary" onclick="abrirModalPersonal()">Cadastrar
+                                Personal</button>
+
+                        </div>
+                        <div class="btn-group" role="group" aria-label="Third group">
+                            <button type="button" data-bs-toggle="modal" data-bs-target="#modalCriarAlerta"
+                                class="btn btn-secondary">Criar Alerta</button>
+                        </div>
+                    </div>
+
+
 
                 </div>
             </header>
@@ -157,6 +163,112 @@
                         <span class="visually-hidden">Personal</span>
                     </button>
                 </div> -->
+
+                <!-- Modal para criar Alerta -->
+                <div class="modal fade" id="modalCriarAlerta" data-bs-keyboard="false" data-bs-backdrop="static"
+                    tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content modal_container">
+
+                            <div class="modal-body">
+                                 <button type="button" class="btn btn-outline-secondary close"  data-bs-dismiss="modal">Fechar</button> 
+                                <fieldset class="fieldset">
+                                    <legend>Central de alertas</legend>
+                                    <div class="fieldset_container">
+                                        <div class="left">
+                                            <div class="input-group mb-2">
+                                                <label class="input-group-text dropdown-toggle user_selected"
+                                                    data-bs-toggle="dropdown" aria-expanded="false">
+
+                                                    <span id="nome_user" class="form_input_selected"
+                                                        style="">Usuario</span>
+
+                                                    <i class="bi bi-person-lines-fill"></i>
+                                                </label>
+
+                                                <ul class="dropdown-menu dropdown-menu-end">
+                                                    <div class="input-group input-group-sm input_search_user">
+                                                        <input type="text" class="form-control " id="input_search_user"
+                                                            placeholder="Buscar usuario">
+                                                    </div>
+                                                    <div id="user_list_seach">
+                                                        <li>
+                                                            <h6 class="dropdown-header">Nenhum usuário foi cadastrado.
+                                                            </h6>
+                                                        </li>
+
+
+                                                    </div>
+
+
+                                                </ul>
+                                            </div>
+                                            <input class="form-control mb-2" type="text" id="form-alerta-titulo"
+                                                placeholder="Titulo do Alerta">
+
+                                            <div class="input-group mb-2">
+                                                <label class="input-group-text dropdown-toggle user_selected"
+                                                    data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                                                    aria-expanded="false">
+                                                    <span id="form_input_dias" class="" style="width: 34px;">Dia</span>
+                                                    <i class="bi bi-calendar-day"></i>
+                                                </label>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <div class="form-alert-data">
+                                                        <select class="form-select form_option_day" id="dias"
+                                                            aria-label="Default select example">
+                                                            <option value="" selected>Dia...</option>
+                                                            <option value="seg">Segunda</option>
+                                                            <option value="ter">Terça</option>
+                                                            <option value="qua">Quarta</option>
+                                                            <option value="qui">Quinta</option>
+                                                            <option value="sex">Sexta</option>
+                                                            <option value="sab">Sábado</option>
+                                                            <option value="dom">Domingo</option>
+                                                        </select>
+                                                        <input type="time" class="form-control form_option_time"
+                                                            id="hora" placeholder="Hora">
+                                                    </div>
+                                                </div>
+
+                                                <label class="input-group-text dropdown-toggle user_selected"
+                                                    data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                                                    aria-expanded="false">
+                                                    <span id="form_input_tipo" class="" style="">Tipo de Alerta</span>
+                                                    <i class="bi bi-exclamation-triangle-fill"></i>
+                                                </label>
+
+                                                <ul class="dropdown-menu dropdown-menu-end">
+                                                    <li><a class="dropdown-item" href="#">Alerta de Treino</a></li>
+                                                    <li><a class="dropdown-item" href="#">Alerta de performance</a></li>
+                                                    <li><a class="dropdown-item" href="#">Alerta motivacional</a></li>
+                                                </ul>
+                                            </div>
+                                            <div class="form-floating">
+                                                <textarea class="form-control" placeholder="Leave a comment here"
+                                                    id="floatingTextarea2" style="height: 100px"></textarea>
+                                                <label for="floatingTextarea2">Texto</label>
+                                            </div>
+                                            <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
+                                             <button type="button" class="tema-botao"  id="criarAlerta">Criar alerta</button>
+                                              
+
+                                        </div>
+                                        <div class="right">
+                                            <div class="list-alertas"></div>
+
+                                        </div>
+
+                                    </div>
+ 
+
+                                </fieldset>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
                 <!-- modal para criar Aluno -->
                 <div class="modal fade" id="modalAluno" tabindex="-1" aria-labelledby="modalAlunoLabel"
                     aria-hidden="true">

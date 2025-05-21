@@ -21,7 +21,7 @@ body {
 }
 
 .col-right .root_header .btn-primary {
-  background-color: #E95D2C;
+  background-color: #e95d2c;
   color: #fff;
   border-radius: 5px;
   padding: 6px 18px;
@@ -63,7 +63,7 @@ body {
 }
 
 .btn-save {
-  background-color: #E95D2C;
+  background-color: #e95d2c;
   color: #fff;
   font-weight: 600;
   padding: 6px 16px;
@@ -104,5 +104,84 @@ body {
 
 .table td {
   padding: 16px;
-  background-color: #1A2730;
+  background-color: #1a2730;
+}
+
+/* ==========================================================================
+  Estilos do Modal da Central de Alertas
+  --------------------------------------------------------------------------
+  Este bloco de código CSS define o estilo visual do modal utilizado na
+  Central de Alertas do sistema
+  ========================================================================== */
+/*  */
+#modalCriarAlerta {
+}
+#modalCriarAlerta .fieldset {
+  padding: 5px;
+}
+#modalCriarAlerta .fieldset legend {
+  width: 200px;
+}
+.modal_container {
+  width: 600px;
+}
+#modalCriarAlerta .fieldset .fieldset_container {
+  display: flex;
+  flex-direction: row;
+}
+#modalCriarAlerta .fieldset .fieldset_container .form_input_selected {
+  width: 206px;
+  text-align: start;
+}
+#modalCriarAlerta .input-group-text span {
+  margin-right: 5px;
+  text-align: start;
+  color: #494949;
+}
+#modalCriarAlerta .form-alert-data {
+  padding: 0 5px;
+  height: 80px;
+  width: 136px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#modalCriarAlerta .input_search_user {
+  padding: 3px 9px;
+}
+#modalCriarAlerta .input-group-text i {
+  color: #e95d2c;
+}
+#modalCriarAlerta .input-group-text:after {
+  color: #e95d2c;
+}
+#modalCriarAlerta .form-text-erro {
+  width: 265px;
+  text-align: center;
+  font-size: 13px;
+}
+#modalCriarAlerta #criarAlerta {
+  width: 150px;
+  height: 30px;
+  font-size: 17px;
+  margin: auto;
+  padding: 3px 5px;
+  font-weight: bold;
+}
+#modalCriarAlerta .close {
+  position: absolute;
+  right: 17px;
+  top: 3px;
+  height: 30px;
+  padding: 3px 6px;
+  color: #fff;
+}
+
+#modalCriarAlerta .left,
+#modalCriarAlerta .right {
+  display: flex;
+  flex-direction: column;
+  align-items: normal;
+  padding: 20px;
 }
