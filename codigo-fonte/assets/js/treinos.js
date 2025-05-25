@@ -346,5 +346,95 @@ document.addEventListener('DOMContentLoaded', function () {
       localStorage.setItem("currentUser", JSON.stringify(user));
       alert("Ficha solicitada com foco em: " + foco);
       modal.hide();
+      
     });
+    // Ver solicitações
+document.getElementById('btnVerSolicitacoes').addEventListener('click', function() {
+  const modalSolicitacoes = new bootstrap.Modal(document.getElementById('modalSolicitacoes'));
+  
+  // Carregar solicitações do usuário
+  const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+  if (!currentUser || !currentUser.id) {
+    document.getElementById('listaSolicitacoes').innerHTML = 
+      '<div class="alert alert-warning">Usuário não identificado. Por favor, faça login novamente.</div>';
+    modalSolicitacoes.show();
+    return;
+  }
+  
+  // Buscar solicitações do usuário
+  const db = new GymFlowStorage('gymflow');
+  const todasSolicitacoes = db.get('solicitacoes') || [];
+  const solicitacoesDoAluno = todasSolicitacoes.filter(s => s.alunoId === currentUser.id);
+  
+  // Ordenar por data (mais recente primeiro)
+  solicitacoesDoAluno.sort((a, b) => new Date(b.dataSolicitacao) - new Date(a.dataSolicitacao));
+  
+  // Renderizar lista
+  const listaSolicitacoes = document.getElementById('listaSolicitacoes');
+  
+  if (solicitacoesDoAluno.length === 0) {
+    listaSolicitacoes.innerHTML = '<div class="alert alert-info">Nenhuma solicitação encontrada.</div>';
+  } else {
+    let html = '<div class="list-group">';
+    
+    solicitacoesDoAluno.forEach(solicitacao => {
+      const data = new Date(solicitacao.dataSolicitacao).toLocaleDateString('pt-BR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      
+      html += `
+        <div class="list-group-item">
+          <div class="d-flex w-100 justify-content-between">
+            <h6 class="mb-1">Foco: ${solicitacao.foco}</h6>
+            <small>${data}</small>
+          </div>
+          <p class="mb-1">Status: ${solicitacao.status || 'Pendente'}</p>
+          ${solicitacao.observacao ? `<small>Obs: ${solicitacao.observacao}</small>` : ''}
+        </div>
+      `;
+    });
+    
+    html += '</div>';
+    listaSolicitacoes.innerHTML = html;
+  }
+  
+  modalSolicitacoes.show();
+});
+
+// Modificar a função de confirmação de solicitação para salvar no banco de dados
+document.getElementById("confirmarSolicitacao").addEventListener("click", () => {
+  const foco = focoInput.value;
+  if (!foco) {
+    alert("Selecione um foco para o treino.");
+    return;
+  }
+
+  let user = JSON.parse(localStorage.getItem("currentUser")) || {};
+  user.ultimaFicha = new Date().toISOString();
+  localStorage.setItem("currentUser", JSON.stringify(user));
+  
+  // Salvar a solicitação no banco de dados
+  const db = new GymFlowStorage('gymflow');
+  const solicitacoes = db.get('solicitacoes') || [];
+  
+  const novaSolicitacao = {
+    id: Date.now().toString(),
+    alunoId: user.id,
+    alunoNome: user.nome,
+    foco: foco,
+    dataSolicitacao: new Date().toISOString(),
+    status: "Pendente"
+  };
+  
+  solicitacoes.push(novaSolicitacao);
+  db.set('solicitacoes', solicitacoes);
+  
+  alert("Ficha solicitada com foco em: " + foco);
+  modal.hide();
+});
   });
+ 
