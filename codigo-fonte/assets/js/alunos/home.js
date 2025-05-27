@@ -2,7 +2,7 @@ class PainelAlertasAluno {
     constructor() {
         // Inicializar o storage
         this.db = new GymFlowStorage("gymflow");
-        
+
         this.alertasMotivacionais = [
             "💪 A diferença entre o possível e o impossível está na sua determinação!",
             "🔥 Cada gota de suor hoje é um passo mais perto do seu objetivo!",
@@ -15,29 +15,35 @@ class PainelAlertasAluno {
             "⭐ Seja mais forte que suas desculpas!",
             "🔋 Energia positiva, resultados extraordinários!"
         ];
-        
+
         this.diasSemana = {
-            'dom': 0, 'seg': 1, 'ter': 2, 'qua': 3, 
+            'dom': 0, 'seg': 1, 'ter': 2, 'qua': 3,
             'qui': 4, 'sex': 5, 'sab': 6
         };
-        
+        // Configurações de tempo de vida dos alertas (em dias)
+        this.tempoVidaAlertas = {
+            'treino': 1,        // Alertas de treino expiram em 1 dia
+            'motivacional': 1,
+            'performance': 1
+        };
+
         this.init();
     }
 
     init() {
         this.configurarEventos();
         this.atualizarAlertas();
-        
+
         // Atualizar alertas a cada 5 minutos
         setInterval(() => this.atualizarAlertas(), 5 * 60 * 1000);
     }
 
     obterAlunoLogado() {
         // Assumindo que o ID do aluno logado está armazenado no localStorage
-         const session = JSON.parse(sessionStorage.getItem('session'));
-       
+        const session = JSON.parse(sessionStorage.getItem('session'));
+
         if (!session.id) return null;
-        
+
         return this.db.getById('alunos', session.id);
     }
 
@@ -49,8 +55,8 @@ class PainelAlertasAluno {
 
     obterHoraAtual() {
         const agora = new Date();
-        return agora.getHours().toString().padStart(2, '0') + ':' + 
-               agora.getMinutes().toString().padStart(2, '0');
+        return agora.getHours().toString().padStart(2, '0') + ':' +
+            agora.getMinutes().toString().padStart(2, '0');
     }
 
     formatarTempo(data) {
@@ -77,7 +83,7 @@ class PainelAlertasAluno {
     criarAlertaTreino(aluno, ficha) {
         const diaAtual = this.obterDiaAtual();
         const horaAtual = this.obterHoraAtual();
-        
+
         // Verificar se hoje é dia de treino
         if (!ficha.diasSemana.includes(diaAtual)) {
             return null;
@@ -86,7 +92,7 @@ class PainelAlertasAluno {
         // Verificar se já existe um alerta de treino para hoje
         const hoje = new Date().toDateString();
         const alertasHoje = this.db.find('alertas', 'user_id', aluno.id)
-            .filter(alerta => 
+            .filter(alerta =>
                 alerta.tipo === 'treino' &&
                 new Date(alerta.created).toDateString() === hoje
             );
@@ -104,6 +110,7 @@ class PainelAlertasAluno {
             agenda_dia: diaAtual,
             agenda_hora: horaAtual,
             created: new Date().toISOString(),
+            expiresAt: this.calcularDataExpiracao('treino'), // Data de expiração
             lido: false
         };
 
@@ -115,7 +122,7 @@ class PainelAlertasAluno {
         // Criar alerta motivacional aleatório uma vez por dia
         const hoje = new Date().toDateString();
         const alertasHoje = this.db.find('alertas', 'user_id', aluno.id)
-            .filter(alerta => 
+            .filter(alerta =>
                 alerta.tipo === 'motivacional' &&
                 new Date(alerta.created).toDateString() === hoje
             );
@@ -134,6 +141,7 @@ class PainelAlertasAluno {
             titulo: 'Mensagem Motivacional',
             texto: mensagemAleatoria,
             created: new Date().toISOString(),
+            expiresAt: this.calcularDataExpiracao('motivacional'), // Data de expiração
             lido: false
         };
 
@@ -148,6 +156,7 @@ class PainelAlertasAluno {
             titulo: 'Atualização de Performance',
             texto: mensagem,
             created: new Date().toISOString(),
+            expiresAt: this.calcularDataExpiracao('performance'), // Data de expiração
             lido: false
         };
 
@@ -168,14 +177,14 @@ class PainelAlertasAluno {
         if (ficha.exercicios.length > 2) {
             return nomesExercicios.join(', ') + ' e mais...';
         }
-        
+
         return nomesExercicios.join(' e ');
     }
 
     obterAlertasAluno(alunoId) {
         // Buscar todos os alertas do aluno usando a função find
         const alertasAluno = this.db.find('alertas', 'user_id', alunoId);
-        
+
         // Ordenar por data (mais recentes primeiro) e limitar a 10
         return alertasAluno
             .sort((a, b) => new Date(b.created) - new Date(a.created))
@@ -212,7 +221,7 @@ class PainelAlertasAluno {
 
         const alertasAluno = this.obterAlertasAluno(alunoLogado.id);
         const container = document.querySelector('.painel-alerta-content');
-        
+
         if (!container) {
             console.log('Container de alertas não encontrado');
             return;
@@ -232,7 +241,7 @@ class PainelAlertasAluno {
             <div class="alerta ${alerta.tipo} ${alerta.lido ? 'read' : 'unread'}" data-alerta-id="${alerta.id}">
                 <div class="alerta-icon">${this.obterIconeAlerta(alerta.tipo)}</div>
                 <div class="alerta-content">
-                    <div class="alerta-title">${alerta.titulo}</div>
+                    <div class="alerta-title">${alerta.titulo ? alerta.titulo : 'Alerta do personal trainer'}</div>
                     <div class="alerta-message">${alerta.texto}</div>
                     <div class="alerta-time">${this.formatarTempo(alerta.created)}</div>
                 </div>
@@ -245,18 +254,28 @@ class PainelAlertasAluno {
 
         container.innerHTML = alertasHtml;
     }
+    delay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
 
-    atualizarAlertas() {
+   async atualizarAlertas() {
         const alunoLogado = this.obterAlunoLogado();
         if (!alunoLogado) return;
 
+
+        // Limpar alertas expirados antes de atualizar
+        this.limparAlertasExpirados();
+
         // Buscar fichas do aluno usando a função find
         const fichasAluno = this.db.find('fichas', 'alunoId', alunoLogado.id);
-        
+
         // Criar alertas de treino para cada ficha
         fichasAluno.forEach(ficha => {
             this.criarAlertaTreino(alunoLogado, ficha);
         });
+
+
+        await this.delay(1000); // como o id é gerado por timestamp Date.now().toString(), esperar um tempo para garantir que os IDs dos alertas sejam únicos
 
         // Criar alerta motivacional (uma vez por dia)
         this.criarAlertaMotivacional(alunoLogado);
@@ -265,36 +284,9 @@ class PainelAlertasAluno {
         this.renderizarAlertas();
     }
 
-    configurarEventos() {
-        // Configurar switches de filtro
-        const switches = ['treino', 'performance', 'motivacional'];
-        
-        switches.forEach(tipo => {
-            const switchElement = document.getElementById(`form-action-alerta-${tipo}`);
-            if (switchElement) {
-                switchElement.addEventListener('change', () => this.filtrarAlertas());
-            }
-        });
-    }
 
-    filtrarAlertas() {
-        const switches = {
-            treino: document.getElementById('form-action-alerta-treino')?.checked ?? true,
-            performance: document.getElementById('form-action-alerta-performance')?.checked ?? true,
-            motivacional: document.getElementById('form-action-alerta-motivacional')?.checked ?? true
-        };
 
-        const alertas = document.querySelectorAll('.alerta');
-        
-        alertas.forEach(alerta => {
-            const tipo = alerta.classList.contains('treino') ? 'treino' :
-                        alerta.classList.contains('performance') ? 'performance' : 'motivacional';
-            
-            alerta.style.display = switches[tipo] ? 'flex' : 'none';
-        });
-    }
-
-    // Método público para adicionar alerta de performance personalizado
+    // Método para adicionar alerta de performance personalizado
     adicionarAlertaPerformance(mensagem) {
         const alunoLogado = this.obterAlunoLogado();
         if (alunoLogado) {
@@ -302,9 +294,46 @@ class PainelAlertasAluno {
             this.renderizarAlertas();
         }
     }
+    // Calcular data de expiração baseada no tipo de alerta
+    calcularDataExpiracao(tipoAlerta) {
+        const agora = new Date();
+        const diasVida = this.tempoVidaAlertas[tipoAlerta] || 7; // Padrão: 7 dias
+        const dataExpiracao = new Date(agora.getTime() + (diasVida * 24 * 60 * 60 * 1000));
+        return dataExpiracao.toISOString();
+    }
 
-    // Métodos auxiliares para facilitar o uso
-    
+    // Verificar se um alerta está expirado
+    alertaExpirado(alerta) {
+        if (!alerta.expiresAt) {
+            return false; // Se não tem data de expiração, não expira
+        }
+
+        const agora = new Date();
+        const dataExpiracao = new Date(alerta.expiresAt);
+        return agora > dataExpiracao;
+    }
+
+
+    limparAlertasExpirados() {
+        const todosAlertas = this.storage.get('alertas');
+        let removidos = 0;
+
+        todosAlertas.forEach(alerta => {
+            if (this.alertaExpirado(alerta)) {
+                this.storage.delete('alertas', alerta.id);
+                removidos++;
+            }
+        });
+
+        if (removidos > 0) {
+            console.log(`🗑️ ${removidos} alertas expirados foram removidos automaticamente`);
+            // Atualizar a renderização se houver alertas removidos
+            this.renderizarAlertas();
+        }
+
+        return removidos;
+    }
+
     // Obter todos os alertas não lidos de um aluno
     obterAlertasNaoLidos(alunoId) {
         return this.db.find('alertas', 'user_id', alunoId)
@@ -320,23 +349,9 @@ class PainelAlertasAluno {
         this.renderizarAlertas();
     }
 
-    // Obter estatísticas de alertas
-    obterEstatisticasAlertas(alunoId) {
-        const todosAlertas = this.db.find('alertas', 'user_id', alunoId);
-        
-        return {
-            total: todosAlertas.length,
-            naoLidos: todosAlertas.filter(a => !a.lido).length,
-            porTipo: {
-                treino: todosAlertas.filter(a => a.tipo === 'treino').length,
-                performance: todosAlertas.filter(a => a.tipo === 'performance').length,
-                motivacional: todosAlertas.filter(a => a.tipo === 'motivacional').length
-            }
-        };
-    }
+
 }
 
 // Inicializar o sistema quando a página carregar
 let painelAlertaAluno = new PainelAlertasAluno();
 
- 
