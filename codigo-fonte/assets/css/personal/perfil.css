@@ -247,6 +247,7 @@ cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 12px;
+  overflow-wrap: break-word;
 }
 #modalCriarAlerta .item-footer .tag-grupo {
   display: inline-block;
@@ -327,4 +328,8 @@ cursor: pointer;
   flex-direction: column;
   align-items: normal;
   padding: 7px;
+}
+
+#modalCriarAlerta .form-floating p {
+margin: 0
 }
