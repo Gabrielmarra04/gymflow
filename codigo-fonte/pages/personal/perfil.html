@@ -145,7 +145,18 @@
                         <div class="btn-group" role="group" aria-label="Third group">
                             <button type="button" data-bs-toggle="modal" data-bs-target="#modalCriarAlerta"
                                 class="btn btn-secondary">Criar Alerta</button>
+
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"  aria-expanded="false">
+                                    Banco de dados
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Baixar json</a></li>
+                                    <li><a class="dropdown-item" href="#">Subir json</a></li>
+                                </ul>
+                            </div>
                         </div>
+
                     </div>
 
 
@@ -253,19 +264,24 @@
                                                 </ul>
                                             </div>
                                             <div class="form-floating">
-                                                <textarea maxlength="120" class="form-control"  id="form_alerta_texto" style="height: 100px"></textarea>
+                                                <textarea maxlength="120" class="form-control" id="form_alerta_texto"
+                                                    style="height: 100px"></textarea>
                                                 <label for="form_alerta_texto">Texto do alerta </label>
                                                 <p>Caracteres restantes: <span id="contador">80</span></p>
                                             </div>
                                             <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
-                                            <div class="btn-group"  role="group" id="alerta-btn-group">
-                                                <button type="button" class="btn btn-secondary"  id="excluirAlerta">Excluir</button>
-                                                <button type="button" class="btn bgg-primary" id="atualizarAlerta">Atualizar</button>
-                                                <button type="button" class="btn btn-secondary" id="cancelarAtualizacao">Cancelar</button>
-                                                <button type="button" class="btn bgg-primary" id="criarAlerta">Criar alerta</button>
+                                            <div class="btn-group" role="group" id="alerta-btn-group">
+                                                <button type="button" class="btn btn-secondary"
+                                                    id="excluirAlerta">Excluir</button>
+                                                <button type="button" class="btn bgg-primary"
+                                                    id="atualizarAlerta">Atualizar</button>
+                                                <button type="button" class="btn btn-secondary"
+                                                    id="cancelarAtualizacao">Cancelar</button>
+                                                <button type="button" class="btn bgg-primary" id="criarAlerta">Criar
+                                                    alerta</button>
                                             </div>
 
-                                            
+
 
 
                                         </div>
