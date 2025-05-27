@@ -182,7 +182,7 @@
                                                 <label class="input-group-text dropdown-toggle user_selected"
                                                     data-bs-toggle="dropdown" aria-expanded="false">
 
-                                                    <span id="nome_user" class="form_input_selected"
+                                                    <span id="form_alerta_user" class="form_input_selected"
                                                         style="">Usuario</span>
 
                                                     <i class="bi bi-person-lines-fill"></i>
@@ -211,12 +211,12 @@
                                                 <label class="input-group-text dropdown-toggle user_selected"
                                                     data-bs-toggle="dropdown" data-bs-auto-close="outside"
                                                     aria-expanded="false">
-                                                    <span id="form_input_dias" class="" style="width: 34px;">Dia</span>
+                                                    <span id="form_alerta_agenda_view" class="" style="width: 34px;">Dia</span>
                                                     <i class="bi bi-calendar-day"></i>
                                                 </label>
                                                 <div class="dropdown-menu dropdown-menu-end">
                                                     <div class="form-alert-data">
-                                                        <select class="form-select form_option_day" id="dias"
+                                                        <select class="form-select form_option_day" id="form_alerta_agenda_dia"
                                                             aria-label="Default select example">
                                                             <option value="" selected>Dia...</option>
                                                             <option value="seg">Segunda</option>
@@ -228,14 +228,14 @@
                                                             <option value="dom">Domingo</option>
                                                         </select>
                                                         <input type="time" class="form-control form_option_time"
-                                                            id="hora" placeholder="Hora">
+                                                            id="form_alerta_agenda_hora" placeholder="Hora">
                                                     </div>
                                                 </div>
 
                                                 <label class="input-group-text dropdown-toggle user_selected"
                                                     data-bs-toggle="dropdown" data-bs-auto-close="outside"
                                                     aria-expanded="false">
-                                                    <span id="form_input_tipo" class="" style="">Tipo de Alerta</span>
+                                                    <span id="form_alerta_tipo" class="" style="">Tipo de Alerta</span>
                                                     <i class="bi bi-exclamation-triangle-fill"></i>
                                                 </label>
 
@@ -247,12 +247,11 @@
                                             </div>
                                             <div class="form-floating">
                                                 <textarea class="form-control" placeholder="Leave a comment here"
-                                                    id="floatingTextarea2" style="height: 100px"></textarea>
-                                                <label for="floatingTextarea2">Texto do alerta</label>
+                                                    id="form_alerta_texto" style="height: 100px"></textarea>
+                                                <label for="form_alerta_texto">Texto do alerta</label>
                                             </div>
                                             <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
-                                            <button type="button" class="tema-botao" id="criarAlerta">Criar
-                                                alerta</button>
+                                            <button type="button" class="tema-botao" id="criarAlerta">Criar alerta</button>
 
 
                                         </div>
