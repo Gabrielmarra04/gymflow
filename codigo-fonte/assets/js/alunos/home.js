@@ -31,7 +31,7 @@ class PainelAlertasAluno {
     }
 
     init() {
-        this.configurarEventos();
+
         this.atualizarAlertas();
 
         // Atualizar alertas a cada 5 minutos
@@ -85,17 +85,21 @@ class PainelAlertasAluno {
         const horaAtual = this.obterHoraAtual();
 
         // Verificar se hoje é dia de treino
+        console.log(diaAtual, ficha.diasSemana)
         if (!ficha.diasSemana.includes(diaAtual)) {
+            console.log("deu null")
             return null;
         }
 
+
+
         // Verificar se já existe um alerta de treino para hoje
         const hoje = new Date().toDateString();
-        const alertasHoje = this.db.find('alertas', 'user_id', aluno.id)
-            .filter(alerta =>
-                alerta.tipo === 'treino' &&
-                new Date(alerta.created).toDateString() === hoje
-            );
+        const alertasHoje = this.db.find('alertas', 'user_id', aluno.id).filter(alerta => {            
+           return alerta.tipo === 'treino' && new Date(alerta.created).toDateString() === hoje && alerta.titulo != undefined
+        }
+
+        );
 
         if (alertasHoje.length > 0) {
             return null;
@@ -182,14 +186,75 @@ class PainelAlertasAluno {
     }
 
     obterAlertasAluno(alunoId) {
-        // Buscar todos os alertas do aluno usando a função find
+        // Buscar todos os alertas do aluno
         const alertasAluno = this.db.find('alertas', 'user_id', alunoId);
 
+        // Filtrar alertas agendados que ainda não devem ser exibidos
+        const alertasFiltrados = alertasAluno.filter(alerta => {
+            // Se o alerta está expirado, não exibir
+            if (alerta.agendado && this.alertaAgendadoExpirado(alerta)) {
+                return false;
+            } else if (!alerta.agendado && this.alertaExpirado(alerta)) {
+                return false;
+            }
+
+            // Se tem agendamento, verificar se deve ser exibido
+            if (alerta.agenda_dia && alerta.agenda_hora) {
+                return this.deveExibirAlertaAgendado(alerta);
+            }
+
+            // Alertas sem agendamento sempre são exibidos (se não estão expirados)
+            return true;
+        });
+
         // Ordenar por data (mais recentes primeiro) e limitar a 10
-        return alertasAluno
+        return alertasFiltrados
             .sort((a, b) => new Date(b.created) - new Date(a.created))
             .slice(0, 10);
     }
+
+    // Verificar se um alerta agendado deve ser exibido agora
+    deveExibirAlertaAgendado(alerta) {
+        // Se não tem agendamento, exibe normalmente
+        if (!alerta.agenda_dia || !alerta.agenda_hora) {
+            return true;
+        }
+
+        const diaAtual = this.obterDiaAtual();
+        const horaAtual = this.obterHoraAtual();
+
+        // Verificar se é o dia correto
+        if (alerta.agenda_dia !== diaAtual) {
+            return false;
+        }
+
+        // Verificar se já passou da hora agendada
+        const [horaAgenda, minutoAgenda] = alerta.agenda_hora.split(':').map(Number);
+        const [horaAtualNum, minutoAtualNum] = horaAtual.split(':').map(Number);
+
+        const minutosAgenda = horaAgenda * 60 + minutoAgenda;
+        const minutosAtuais = horaAtualNum * 60 + minutoAtualNum;
+
+        return minutosAtuais >= minutosAgenda;
+    }
+
+    // Verificar se alerta agendado está expirado
+    alertaAgendadoExpirado(alerta) {
+        if (!alerta.agenda_dia || !alerta.agenda_hora) {
+            // Para alertas sem agendamento, usar verificação normal
+            return this.alertaExpirado(alerta);
+        }
+
+        // Para alertas agendados, verificar se já passou do período de vida após o dia agendado
+        if (!alerta.expiresAt) {
+            return false;
+        }
+
+        const agora = new Date();
+        const dataExpiracao = new Date(alerta.expiresAt);
+        return agora > dataExpiracao;
+    }
+
 
     marcarComoLido(alertaId) {
         // Atualizar o alerta para marcado como lido
@@ -258,7 +323,7 @@ class PainelAlertasAluno {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
 
-   async atualizarAlertas() {
+    async atualizarAlertas() {
         const alunoLogado = this.obterAlunoLogado();
         if (!alunoLogado) return;
 
@@ -315,12 +380,12 @@ class PainelAlertasAluno {
 
 
     limparAlertasExpirados() {
-        const todosAlertas = this.storage.get('alertas');
+        const todosAlertas = this.db.get('alertas');
         let removidos = 0;
 
         todosAlertas.forEach(alerta => {
             if (this.alertaExpirado(alerta)) {
-                this.storage.delete('alertas', alerta.id);
+                this.db.delete('alertas', alerta.id);
                 removidos++;
             }
         });

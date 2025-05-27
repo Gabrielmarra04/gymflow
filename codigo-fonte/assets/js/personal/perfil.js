@@ -224,6 +224,11 @@ class CentralAlerta {
     this.alerta_type = ""
     this.agenda_dia = ""
     this.agenda_hora = ""
+
+    this.diasSemana = {
+      'dom': 0, 'seg': 1, 'ter': 2, 'qua': 3,
+      'qui': 4, 'sex': 5, 'sab': 6
+    };
     this.init()
   }
   init() {
@@ -249,7 +254,8 @@ class CentralAlerta {
           agenda_hora: this.agenda_hora,
           tipo: this.alerta_type,
           texto: form_alerta_texto.value,
-          created: new Date().toISOString()
+          created: new Date().toISOString(),
+          expireAt: this.calcularDataExpiracaoAgendado(this.agenda_dia, this.agenda_hora)
         }
         db.insert('alertas', alerta)
         this.clearForm()
@@ -397,6 +403,38 @@ class CentralAlerta {
 
 
   }
+  calcularDataExpiracaoAgendado(agenda_dia, agenda_hora) {
+
+
+    // Encontrar a próxima ocorrência do dia agendado
+    const hoje = new Date();
+    const diaAtualIndex = hoje.getDay();
+    const diaAgendadoIndex = this.diasSemana[agenda_dia];
+
+    let diasAteProximaOcorrencia = diaAgendadoIndex - diaAtualIndex;
+    if (diasAteProximaOcorrencia < 0) {
+      diasAteProximaOcorrencia += 7; // Próxima semana
+    }
+
+    // Se é hoje, verificar se já passou da hora
+    if (diasAteProximaOcorrencia === 0) {
+      const [horaAgenda, minutoAgenda] = agenda_hora.split(':').map(Number);
+      const agora = new Date();
+
+      if (agora.getHours() > horaAgenda || (agora.getHours() === horaAgenda && agora.getMinutes() >= minutoAgenda)) {
+        // Já passou da hora hoje, próxima ocorrência é na próxima semana
+        diasAteProximaOcorrencia = 7;
+      }
+    }
+
+    // Calcular data de expiração: dia agendado + dias de vida do alerta
+    const dataExpiracao = new Date();
+    dataExpiracao.setDate(dataExpiracao.getDate() + diasAteProximaOcorrencia + 1);
+    dataExpiracao.setHours(23, 59, 59, 999); // Final do dia
+
+    return dataExpiracao.toISOString();
+  }
+
 
   showData() {
     let view = document.querySelector("#form_alerta_agenda_view")
@@ -434,6 +472,9 @@ class CentralAlerta {
       listaAlertas.innerHTML = "<li class='list-group-item'>Nenhum alerta encontrado</li>";
     } else {
       alertas.forEach(alerta => {
+
+        if (alerta.titulo && alerta.titulo.length > 0)
+          return; // Ignora alertas com título definido
 
         let user = db.getById("alunos", alerta.user_id);
         let created = new Date(alerta.created).toLocaleDateString('pt-BR', {
