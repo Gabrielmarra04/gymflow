@@ -205,6 +205,7 @@ document.getElementById('modalPersonal').addEventListener('hidden.bs.modal', fun
   document.getElementById('modalPersonalLabel').textContent = 'Cadastrar Personal';
 });
 
+
 /**
  * ================================
  * Central de Alertas - GymFlow
@@ -218,49 +219,277 @@ document.getElementById('modalPersonal').addEventListener('hidden.bs.modal', fun
  */
 class CentralAlerta {
   constructor() {
-
-
+    this.alerta_id = "" // ID do alerta selecionado apenas para edição
+    this.user_id = ""
+    this.alerta_type = ""
+    this.agenda_dia = ""
+    this.agenda_hora = ""
     this.init()
   }
   init() {
+
+    /**********************************/
+    // Configura os listeners de eventos uma única vez / Delegação de Eventos
     document.querySelector("#modalCriarAlerta").addEventListener("click", (e) => {
 
       const criarAlerta = e.target.closest('#criarAlerta');
       if (criarAlerta) {
-        let form_alerta_user = document.querySelector("#form_alerta_user")
-        let form_alerta_agenda_dia = document.querySelector("#form_alerta_agenda_dia")
-        let form_alerta_agenda_hora = document.querySelector("#form_alerta_agenda_hora")
-        let form_alerta_tipo = document.querySelector("#form_alerta_tipo")
+
+
         let form_alerta_texto = document.querySelector("#form_alerta_texto")
-        
-        if (form_alerta_user.value == "" || form_alerta_agenda_dia.value == "" || form_alerta_agenda_hora.value == "" || form_alerta_tipo.value == "" || form_alerta_texto.value == "") {
+
+        if (this.user_id == "" || this.agenda_dia == "" || this.agenda_hora == "" || this.alerta_type == "" || form_alerta_texto.value == "") {
           this.showErroForm("Preencha todos os campos obrigatórios.")
           return
         }
 
         let alerta = {
-          user: form_alerta_user.value,
-          agenda_dia: form_alerta_agenda_dia.value,
-          agenda_hora: form_alerta_agenda_hora.value,
-          tipo: form_alerta_tipo.value,
-          texto: form_alerta_texto.value
+          user_id: this.user_id,
+          agenda_dia: this.agenda_dia,
+          agenda_hora: this.agenda_hora,
+          tipo: this.alerta_type,
+          texto: form_alerta_texto.value,
+          created: new Date().toISOString()
         }
-        db.update('alertas', form_alerta_user.value, alerta)
-      
-       
-
-
-
+        db.insert('alertas', alerta)
+        this.clearForm()
+        this.listAlertas()
 
       }
+
+      // *******************************
+      // SELECIONAR USUÁRIO
+      let selected_user = e.target.closest(".selected-user");
+      if (selected_user) {
+        const userId = selected_user.getAttribute('data-id');
+        this.user_id = userId; // Armazena o ID do usuário selecionado               
+        document.querySelector("#form_alerta_user").innerText = selected_user.innerText;
+
+      }
+
+      // *******************************
+      // SELECIONAR ITEM DE ALERTA
+      let selected_item_alerta = e.target.closest(".item-alerta");
+      if (selected_item_alerta) {
+        const alertaId = selected_item_alerta.getAttribute('data-id');
+        let alerta = db.getById("alertas", alertaId);
+        let user = db.getById("alunos", alerta.user_id);
+
+        this.alerta_id = alertaId;
+        this.user_id = alerta.user_id;
+        this.agenda_dia = alerta.agenda_dia;
+        this.agenda_hora = alerta.agenda_hora;
+        this.alerta_type = alerta.tipo;
+
+        document.querySelector("#form_alerta_user").innerText = user ? user.nome : "Usuário desconhecido";
+        document.querySelector("#form_alerta_agenda_dia").value = alerta.agenda_dia;
+        document.querySelector("#form_alerta_agenda_hora").value = alerta.agenda_hora;
+        document.querySelector("#form_alerta_tipo").innerText = alerta.tipo.charAt(0).toUpperCase() + alerta.tipo.slice(1);
+        document.querySelector("#form_alerta_texto").value = alerta.texto;
+        document.querySelector("#form_alerta_agenda_view").innerText = alerta.agenda_dia.charAt(0).toUpperCase() + alerta.agenda_dia.slice(1) + " " + alerta.agenda_hora;
+
+        document.querySelector("#alerta-btn-group").classList.add("update");
+
+      }
+      // *******************************
+      // SELECIONAR BOTÃO DE CANCELAR UPDATE ALERTA
+      let cancelarAtualizacao = e.target.closest("#cancelarAtualizacao");
+      if (cancelarAtualizacao) {
+        this.clearForm();
+      }
+
+      // *******************************
+      // SELECIONAR BOTÃO DE EXCLUIR ALERTA
+      let excluirAlerta = e.target.closest("#excluirAlerta");
+      if (excluirAlerta) {
+        if (this.alerta_id != "") {
+          db.delete("alertas", this.alerta_id);
+          this.clearForm();
+          this.listAlertas();
+        }
+      }
+
+      // *******************************
+      // SELECIONAR BOTÃO DE ATUALIZAR ALERTA
+      let atualizarAlerta = e.target.closest("#atualizarAlerta");
+      if (atualizarAlerta) {
+        if (this.alerta_id != "") {
+          let form_alerta_texto = document.querySelector("#form_alerta_texto")
+
+          if (this.user_id == "" || this.agenda_dia == "" || this.agenda_hora == "" || this.alerta_type == "" || form_alerta_texto.value == "") {
+            this.showErroForm("Preencha todos os campos obrigatórios.")
+            return
+          }
+
+          let alerta = {
+            user_id: this.user_id,
+            agenda_dia: this.agenda_dia,
+            agenda_hora: this.agenda_hora,
+            tipo: this.alerta_type,
+            texto: form_alerta_texto.value,
+            
+          }
+          db.update("alertas", this.alerta_id, alerta);      
+          this.clearForm()
+          this.listAlertas()
+        }
+      }
+
+
+      // *******************************
+      // SELECIONAR TIPO DE ALERTA
+      let form_alerta_tipo_selected = e.target.closest(".form_alerta_tipo_selected");
+      if (form_alerta_tipo_selected) {
+        const data_type = form_alerta_tipo_selected.getAttribute('data-type');
+        this.alerta_type = data_type;
+        document.querySelector("#form_alerta_tipo").innerText = data_type.charAt(0).toUpperCase() + data_type.slice(1);
+
+      }
+      // *******************************
+      // SELECIONAR DATA
+      let form_alerta_agenda_dia = e.target.closest("#form_alerta_agenda_dia")
+      if (form_alerta_agenda_dia) {
+        this.agenda_dia = form_alerta_agenda_dia.value
+        this.agenda_hora = document.querySelector("#form_alerta_agenda_hora").value
+        this.showData()
+      }
+
+
+
     })
+    // fim delegação de Eventos
+
+
+
+    // *******************************
+    // FILTRAR USUÁRIOS
+    let input_search_user = document.querySelector("#input_search_user");
+    if (input_search_user) {
+      input_search_user.addEventListener("input", (event) => {
+        const busca = event.target.value.trim();
+        this.listusers(busca);
+      });
+    }
+    document.querySelector("#form_alerta_agenda_hora").addEventListener("change", (event) => {
+      this.agenda_hora = event.target.value
+      this.agenda_dia = document.querySelector("#form_alerta_agenda_dia").value
+      this.showData()
+    })
+
+    this.listusers(); // Chama a função para listar os usuários ao carregar a página
+    this.listAlertas()
+
+
+
   }
 
-  showErroForm(text){
-     let form_error = document.querySelector('.form-text-erro');
-     form_error.innerHTML = text;
-     form_error.style.opacity = "1";
-     setTimeout(() => form_error.style.opacity = "0", 2000);
+  showData() {
+    let view = document.querySelector("#form_alerta_agenda_view")
+    if (view) {
+      view.innerText = this.agenda_dia.charAt(0).toUpperCase() + this.agenda_dia.slice(1) + " " + this.agenda_hora
+    }
+  }
+  clearForm() {
+    let form_alerta_user = document.querySelector("#form_alerta_user")
+    let form_alerta_agenda_dia = document.querySelector("#form_alerta_agenda_dia")
+    let form_alerta_agenda_hora = document.querySelector("#form_alerta_agenda_hora")
+    let form_alerta_tipo = document.querySelector("#form_alerta_tipo")
+    let form_alerta_texto = document.querySelector("#form_alerta_texto")
+    document.querySelector("#form_alerta_agenda_view").innerText = "Dia e Hora"
+
+    form_alerta_user.innerText = "Selecione o usuário"
+    form_alerta_agenda_dia.value = ""
+    form_alerta_agenda_hora.value = "07:00"
+    form_alerta_tipo.innerText = "Tipo alerta"
+    form_alerta_texto.value = ""
+    this.alerta_id = "";
+    this.user_id = ""
+    this.alerta_type = ""
+    this.agenda_dia = ""
+    this.agenda_hora = ""
+    document.querySelector("#alerta-btn-group").classList.remove("update");
+  }
+
+  listAlertas() {
+    let alertas = db.get("alertas");
+    let listaAlertas = document.querySelector(".list-alertas");
+    listaAlertas.innerHTML = "";
+
+    if (alertas.length === 0) {
+      listaAlertas.innerHTML = "<li class='list-group-item'>Nenhum alerta encontrado</li>";
+    } else {
+      alertas.forEach(alerta => {
+
+        let user = db.getById("alunos", alerta.user_id);
+        let created = new Date(alerta.created).toLocaleDateString('pt-BR', {
+          day: '2-digit',
+          month: '2-digit'
+        })
+
+        let li = document.createElement("li");
+        li.className = "list-group-item item-alerta d-flex justify-content-between align-items-start";
+        li.setAttribute('data-id', alerta.id);
+        li.innerHTML = `
+                <div class="me-auto">
+                    <div class="item-header">
+                        <span class="fw-bold text-truncate mr-2">${user ? user.nome : 'Usuário desconhecido'}</span> 
+                        <span class="created">${created}</span>
+                    </div>
+                    <div class="item-footer">
+                        <div class="tag-grupo">
+                            <div class="tag tag-blue conectado"><span>${alerta.agenda_dia} ${alerta.agenda_hora}</span></div>
+                            <div class="tag tag-red"><span>${alerta.tipo}</span></div>
+                        </div>
+                    </div>
+                    <div class="text-msg">${alerta.texto}</div>
+                </div>
+            `;
+
+        // Adicionar o item à lista de alertas
+        listaAlertas.appendChild(li);
+      });
+    }
+  }
+
+
+  listusers(busca) {
+    let listaAlunos = [];
+
+    // Seleciona a tabela onde os alunos serão exibidos
+    let tabela = document.querySelector("#user_list_seach");
+    tabela.innerHTML = "";
+
+    // Verifica se há um termo de busca
+    if (busca) {
+      // Usa a função find para buscar alunos pelo nome
+      const alunoEncontrado = db.find("alunos", "nome", busca, 3);
+      listaAlunos = alunoEncontrado.filter(aluno => aluno.tipo === "aluno");
+
+    } else {
+      // Se não há busca, obtém os 3 primeiros alunos
+      listaAlunos = db.find("alunos", "tipo", "aluno", 3);
+
+    }
+
+    // Verifica se há alunos para exibir
+    if (listaAlunos.length === 0) {
+      tabela.innerHTML = "<li class='list-item'><h6 class='dropdown-header'>Nenhum aluno encontrado</h6></li>";
+    } else {
+      listaAlunos.forEach(aluno => {
+        let li = document.createElement("li");
+        li.className = "dropdown-item selected-user";
+        li.setAttribute('data-id', aluno.id);
+        li.innerHTML = aluno.nome;
+        tabela.appendChild(li);
+      });
+    }
+  }
+
+  showErroForm(text) {
+    let form_error = document.querySelector('.form-text-erro');
+    form_error.innerHTML = text;
+    form_error.style.opacity = "1";
+    setTimeout(() => form_error.style.opacity = "0", 2000);
 
   }
 

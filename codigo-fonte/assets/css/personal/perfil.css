@@ -157,6 +157,14 @@ body {
 #modalCriarAlerta .input_search_user {
   padding: 3px 9px;
 }
+#modalCriarAlerta .input-group-text span{
+overflow: hidden;
+    text-overflow: ellipsis;
+}
+#modalCriarAlerta #user_list_seach .dropdown-item {
+cursor: pointer;
+
+}
 #modalCriarAlerta .input-group-text i {
   color: #e95d2c;
 }
@@ -168,14 +176,7 @@ body {
   text-align: center;
   font-size: 13px;
 }
-#modalCriarAlerta #criarAlerta {
-  width: 150px;
-  height: 30px;
-  font-size: 17px;
-  margin: auto;
-  padding: 3px 5px;
-  font-weight: bold;
-}
+ 
 #modalCriarAlerta .close {
   position: absolute;
   right: 17px;
@@ -184,12 +185,30 @@ body {
   padding: 3px 6px;
   color: #fff;
 }
+#alerta-btn-group.update #excluirAlerta,
+#alerta-btn-group.update #atualizarAlerta,
+#alerta-btn-group.update #cancelarAtualizacao{
+  display: block;
+}
+#alerta-btn-group #excluirAlerta,
+#alerta-btn-group #atualizarAlerta,
+#alerta-btn-group #cancelarAtualizacao{
+  display: none;
+}
+#alerta-btn-group.update #criarAlerta{
+ display: none;
+}
+#alerta-btn-group #criarAlerta{
+ display: block;
+}
+
 #modalCriarAlerta .list-alertas {
   border-radius: 5px;
   width: 260px;
   overflow-y: auto;
   height: 269px;
   border: 1px solid #f1f1f15c;
+  padding:2px
 }
 #modalCriarAlerta .list-alertas .list-group-item {
   cursor: pointer;
@@ -202,6 +221,7 @@ body {
   width: 240px;
   font-size: 14px;
   display: flex;
+  justify-content: space-between;
 }
 #modalCriarAlerta .list-alertas .item-header span {
   color: #45586c;
@@ -224,15 +244,16 @@ body {
   display: inline-block;
 }
 #modalCriarAlerta .item-footer .tag {
-  text-align: center;
-  padding: 3px 9px;
-  background: #d5d5d5;
-  float: left;
-  line-height: 12px;
-  margin-right: 3px;
-  font-size: 10px;
-  border-radius: 2px;
-  max-width: 80px;
+    text-align: center;
+    padding: 2px 9px;
+    background: #d5d5d5;
+    padding-top: 5px;
+    float: left;
+    line-height: 12px;
+    margin-right: 3px;
+    font-size: 10px;
+    border-radius: 2px;
+    max-width: 80px;
 }
 #modalCriarAlerta .item-footer .tag span {
   white-space: nowrap;
@@ -297,5 +318,5 @@ body {
   display: flex;
   flex-direction: column;
   align-items: normal;
-  padding: 9px;
+  padding: 7px;
 }

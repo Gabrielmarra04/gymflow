@@ -184,7 +184,6 @@
 
                                                     <span id="form_alerta_user" class="form_input_selected"
                                                         style="">Usuario</span>
-
                                                     <i class="bi bi-person-lines-fill"></i>
                                                 </label>
 
@@ -205,18 +204,20 @@
 
                                                 </ul>
                                             </div>
-                                           
+
 
                                             <div class="input-group mb-2">
                                                 <label class="input-group-text dropdown-toggle user_selected"
                                                     data-bs-toggle="dropdown" data-bs-auto-close="outside"
                                                     aria-expanded="false">
-                                                    <span id="form_alerta_agenda_view" class="" style="width: 34px;">Dia</span>
+                                                    <span id="form_alerta_agenda_view" class=""
+                                                        style="width: 73px;">Dia</span>
                                                     <i class="bi bi-calendar-day"></i>
                                                 </label>
                                                 <div class="dropdown-menu dropdown-menu-end">
                                                     <div class="form-alert-data">
-                                                        <select class="form-select form_option_day" id="form_alerta_agenda_dia"
+                                                        <select class="form-select form_option_day"
+                                                            id="form_alerta_agenda_dia"
                                                             aria-label="Default select example">
                                                             <option value="" selected>Dia...</option>
                                                             <option value="seg">Segunda</option>
@@ -228,21 +229,27 @@
                                                             <option value="dom">Domingo</option>
                                                         </select>
                                                         <input type="time" class="form-control form_option_time"
-                                                            id="form_alerta_agenda_hora" placeholder="Hora">
+                                                            id="form_alerta_agenda_hora" value="07:00"
+                                                            placeholder="Hora">
                                                     </div>
                                                 </div>
 
                                                 <label class="input-group-text dropdown-toggle user_selected"
-                                                    data-bs-toggle="dropdown" data-bs-auto-close="outside"
-                                                    aria-expanded="false">
-                                                    <span id="form_alerta_tipo" class="" style="">Tipo de Alerta</span>
+                                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                                    <span id="form_alerta_tipo" class=""
+                                                        style="width: 74px; ">Alerta</span>
                                                     <i class="bi bi-exclamation-triangle-fill"></i>
                                                 </label>
 
                                                 <ul class="dropdown-menu dropdown-menu-end">
-                                                    <li><a class="dropdown-item" href="#">Alerta de Treino</a></li>
-                                                    <li><a class="dropdown-item" href="#">Alerta de performance</a></li>
-                                                    <li><a class="dropdown-item" href="#">Alerta motivacional</a></li>
+                                                    <li><a class="dropdown-item form_alerta_tipo_selected"
+                                                            data-type="treino" href="#">Alerta de Treino</a></li>
+                                                    <li><a class="dropdown-item form_alerta_tipo_selected"
+                                                            data-type="performance" href="#">Alerta de performance</a>
+                                                    </li>
+                                                    <li><a class="dropdown-item form_alerta_tipo_selected"
+                                                            data-type="motivacional" href="#">Alerta motivacional</a>
+                                                    </li>
                                                 </ul>
                                             </div>
                                             <div class="form-floating">
@@ -251,64 +258,83 @@
                                                 <label for="form_alerta_texto">Texto do alerta</label>
                                             </div>
                                             <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
-                                            <button type="button" class="tema-botao" id="criarAlerta">Criar alerta</button>
+                                            <div class="btn-group" id="alerta-btn-group">
+                                                <button type="button" class="btn btn-secondary"  id="excluirAlerta">Excluir</button>
+                                                <button type="button" class="btn bgg-primary" id="atualizarAlerta">Atualizar</button>
+                                                <button type="button" class="btn btn-secondary" id="cancelarAtualizacao">Cancelar</button>
+                                                <button type="button" class="btn bgg-primary" id="criarAlerta">Criar alerta</button>
+                                            </div>
+
+                                            
 
 
                                         </div>
                                         <div class="right">
                                             <h5 class="list-alerta-title">Alertas criados</h5>
                                             <ol class="list-alertas list-group">
-                                               <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                <li
+                                                    class="list-group-item d-flex justify-content-between align-items-start">
                                                     <div class=" me-auto">
-                                                        
-                                                        <div class="item-header"><span class=" fw-bold text-truncate mr-2">Melquizedeque santos lobo</span> <span class="created">23/05</span> </div>
-                                                         <div class="item-footer">
+
+                                                        <div class="item-header"><span
+                                                                class=" fw-bold text-truncate mr-2">Melquizedeque santos
+                                                                lobo</span> <span class="created">23/05</span> </div>
+                                                        <div class="item-footer">
                                                             <div class="tag-grupo">
-                                                                <div class="tag tag-blue conectado"><span>Qua 07:00</span></div>
+                                                                <div class="tag tag-blue conectado"><span>Qua
+                                                                        07:00</span></div>
                                                                 <div class="tag tag-red "><span>Treino</span></div>
-                                                             
+
                                                             </div>
                                                         </div>
                                                         <div class="text-msg">Is simply dummy text of the printing and
                                                             typesetting industry. Lorem Ipsum has been the industry's
                                                         </div>
-                                                       
+
                                                     </div>
 
                                                 </li>
-                                                 <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                <li
+                                                    class="list-group-item d-flex justify-content-between align-items-start">
                                                     <div class=" me-auto">
-                                                        
-                                                        <div class="item-header"><span class=" fw-bold text-truncate">Melquizedeque santos lobo</span> <span class="created">23/05</span> </div>
-                                                         <div class="item-footer">
+
+                                                        <div class="item-header"><span
+                                                                class=" fw-bold text-truncate">Melquizedeque santos
+                                                                lobo</span> <span class="created">23/05</span> </div>
+                                                        <div class="item-footer">
                                                             <div class="tag-grupo">
-                                                                <div class="tag tag-blue conectado"><span>Qua 07:00</span></div>
+                                                                <div class="tag tag-blue conectado"><span>Qua
+                                                                        07:00</span></div>
                                                                 <div class="tag tag-red "><span>Treino</span></div>
-                                                             
+
                                                             </div>
                                                         </div>
                                                         <div class="text-msg">Is simply dummy text of the printing and
                                                             typesetting industry. Lorem Ipsum has been the industry's
                                                         </div>
-                                                       
+
                                                     </div>
 
                                                 </li>
-                                                <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                <li
+                                                    class="list-group-item d-flex justify-content-between align-items-start">
                                                     <div class=" me-auto">
-                                                        
-                                                        <div class="item-header"><span class=" fw-bold text-truncate">Melquizedeque santos lobo</span> <span class="created">23/05</span> </div>
-                                                         <div class="item-footer">
+
+                                                        <div class="item-header"><span
+                                                                class=" fw-bold text-truncate">Melquizedeque santos
+                                                                lobo</span> <span class="created">23/05</span> </div>
+                                                        <div class="item-footer">
                                                             <div class="tag-grupo">
-                                                                <div class="tag tag-blue conectado"><span>Qua 07:00</span></div>
+                                                                <div class="tag tag-blue conectado"><span>Qua
+                                                                        07:00</span></div>
                                                                 <div class="tag tag-red "><span>Treino</span></div>
-                                                             
+
                                                             </div>
                                                         </div>
                                                         <div class="text-msg">Is simply dummy text of the printing and
                                                             typesetting industry. Lorem Ipsum has been the industry's
                                                         </div>
-                                                       
+
                                                     </div>
 
                                                 </li>
