@@ -363,11 +363,11 @@ class CentralAlerta {
     let contador = document.querySelector("#contador");
     document.querySelector("#form_alerta_texto").addEventListener('input', function (e) {
       const caracteresDigitados = e.target.value.length;
-      const caracteresRestantes = 100 - caracteresDigitados;
+      const caracteresRestantes = 80 - caracteresDigitados;
 
       if (caracteresRestantes < 0) {
         // Trunca o texto se exceder o limite
-        e.target.value = e.target.value.substring(0, 100);
+        e.target.value = e.target.value.substring(0, 80);
         contador.textContent = 0;
       } else {
         contador.textContent = caracteresRestantes;
