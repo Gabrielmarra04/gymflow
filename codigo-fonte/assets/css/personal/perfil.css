@@ -190,6 +190,12 @@ cursor: pointer;
 #alerta-btn-group.update #cancelarAtualizacao{
   display: block;
 }
+
+#alerta-btn-group.update #cancelarAtualizacao{
+  border-top-right-radius: 7px;
+  border-bottom-right-radius: 7px;
+}
+
 #alerta-btn-group #excluirAlerta,
 #alerta-btn-group #atualizarAlerta,
 #alerta-btn-group #cancelarAtualizacao{
@@ -200,6 +206,8 @@ cursor: pointer;
 }
 #alerta-btn-group #criarAlerta{
  display: block;
+ border-top-left-radius: 7px;
+    border-bottom-left-radius: 7px;
 }
 
 #modalCriarAlerta .list-alertas {
