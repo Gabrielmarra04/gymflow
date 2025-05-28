@@ -7,7 +7,7 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir.
 |:---|:---|
 | Requisitos Associados | RF-07 ; RF-10 |
 | Objetivo do Teste | Verificar a Criação, Edição, Listagem de dados e Exclusão dos Alunos cadastrados |
-| Passos | 1- Logar no sistema ; 2- Acessar Tela de Configuração de usuário ; 3- Cadastrar um novo Aluno ; 4- Adicionar Nível de Treino ; 5- Adicionar demais dados de Cadastro do Aluno ; 6- Será exibido na Listagem o Aluno cadastrado   |
+| Passos | 1. Logar no sistema  <br> 2. Acessar Tela de Configuração de usuário  <br> 3. Cadastrar um novo Aluno  <br> 4. Adicionar Nível de Treino  <br> 5. Adicionar demais dados de Cadastro do Aluno  <br> 6. Verificar que o Aluno é exibido na listagem  <br> 7. Clicar em **EDITAR** para visualizar e alterar os dados do Aluno  <br> 8. Clicar em **LIXEIRA** para excluir o Aluno e atualizar a listagem |
 | Critérios de êxito | Com o Aluno cadastrado, deve ser possível Editar e Excluir os dados Cadastrados, atualizando e armazendo esses novos dados  |
 | Responsável pela elaborar do caso de Teste | Gabriel Marra |
 
@@ -16,7 +16,7 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir.
 |:---|:---|
 | Requisitos Associados | RF-03 |
 | Objetivo do Teste | Verificar a Criação, Edição, Listagem de dados e Exclusão dos Personal cadastrados |
-| Passos | 1- Logar no sistema ; 2- Acessar Tela de Configuração de usuário ; 3- Cadastrar um novo Personal ; 5- Adicionar dados de Cadastro do Aluno ; 6- Será exibido na Listagem o Personal cadastrado   |
+| Passos | 1. Logar no sistema  <br> 2. Acessar Tela de Configuração de usuário  <br> 3. Cadastrar um novo Personal  <br> 4. Adicionar dados de Cadastro do Personal  <br> 5. Verificar que o Personal é exibido na listagem  <br> 6. Clicar em **EDITAR** para visualizar e alterar os dados do Personal  <br> 7. Clicar em **LIXEIRA** para excluir o Personal, atualizando a lista e removendo a possibilidade de login com os dados excluídos |
 | Critérios de êxito | Com o Personal cadastrado, ele é exibido com uma TAG, diferenciando ele dos Alunos ja cadastrados, deve ser possível Editar e Excluir os dados Cadastrados, atualizando e armazendo esses novos dados  |
 | Responsável pela elaborar do caso de Teste | Gabriel Marra |
  
