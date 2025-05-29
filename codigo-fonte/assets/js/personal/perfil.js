@@ -554,11 +554,13 @@ class CentralAlerta {
 
 new CentralAlerta();
 
-/* *********** Botões para baixar e subir backup do localstorage *****************  */
 
+/* *********** Botões para baixar e subir backup do localstorage *****************  */
 
 document.querySelector("#dow_db_json").addEventListener("click", function () {
   db.criarBackup()
+  Toast.show("Backup baixado com sucesso!", 2000);
+  
 })
 
 document.querySelector("#input_db_json").addEventListener("change", function (event) {
@@ -566,13 +568,22 @@ document.querySelector("#input_db_json").addEventListener("change", function (ev
   if (arquivo) {
     db.restaurarBackup(arquivo)
       .then(mensagem => {
-        console.log(mensagem); 
-        alert("Backup restaurado com sucesso!");
-        window.location.reload()
+        console.log(mensagem);
+
+        Toast.show("Backup restaurado com sucesso!", 2000);
+        setTimeout(() => {
+          window.location.reload();
+        }, 2000)
+
       })
       .catch(erro => {
-        console.error(erro); 
-        alert(erro); 
+        console.error(erro);
+
+        Toast.show(erro, 2000);
+        setTimeout(() => {
+          window.location.reload();
+        }, 2000)
+
       });
   }
 });
@@ -585,8 +596,11 @@ document.querySelector("#up_db_json").addEventListener("click", function () {
 
 document.querySelector("#clear_localstorage").addEventListener("click", function () {
 
-    db.clearDb()
-    alert("localStorage limpo!"); 
-    window.location.reload()
+  db.clearDb()
+  Toast.show("localStorage limpo!", 2000);
+  setTimeout(() => {
+    window.location.reload();
+  }, 2000)
+  
 
 })
