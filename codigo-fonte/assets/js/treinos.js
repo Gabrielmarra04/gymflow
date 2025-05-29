@@ -16,7 +16,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function loadTreinosEFichas() {
         // Recuperar o usuário atual do localStorage
-        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    
+        const currentUser = JSON.parse(sessionStorage.getItem('session'))
         
         if (!currentUser || !currentUser.id) {
             elements.treinosContainer.innerHTML = '<div class="alert alert-warning">Usuário não identificado. Por favor, faça login novamente.</div>';
