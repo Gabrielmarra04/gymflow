@@ -381,3 +381,78 @@ try {
 
 }
 
+/*  
+*******************************************
+Toast personalizado para funcionar em todas as paginas através
+do arquivo gymflow.js
+
+Exemplo de uso em qualquer pagina: Toast.show('Mensagem de teste!', 2000);
+
+*/
+
+class BootstrapToastPersonalizado {
+  constructor(options = {}) {
+    this.containerId = options.containerId || 'dynamic-toast-container';
+    this.defaultDuration = options.defaultDuration || 1000; // 1 segundo por padrão
+    this.position = options.position || 'top-0 end-0'; // Posição padrão: canto superior direito
+  }
+
+  // Método para garantir que o container do toast exista no DOM
+  _isContainer() {
+    let container = document.getElementById(this.containerId);
+    if (!container) {
+      container = document.createElement('div');
+      container.id = this.containerId;
+      container.className = `toast-container position-fixed ${this.position} p-3`;
+      document.body.appendChild(container);
+    }
+    return container;
+  }
+
+  // Método para criar e exibir o toast
+  show(message, duration = this.defaultDuration) {
+    // Criar o elemento do toast
+    const toastId = `toast-${Date.now()}`; // ID único baseado no timestamp
+    const toastElement = document.createElement('div');
+    toastElement.id = toastId;
+    toastElement.className = 'toast';
+    toastElement.setAttribute('role', 'alert');
+    toastElement.setAttribute('aria-live', 'assertive');
+    toastElement.setAttribute('aria-atomic', 'true');
+
+    // Estrutura interna do toast
+    toastElement.innerHTML = `
+      <div class="toast-header">
+        <strong class="me-auto">Notificação</strong>
+        <small>Agora</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Fechar"></button>
+      </div>
+      <div class="toast-body  text-body-secondary">
+      <strong> ${message} </strong>
+        
+      </div>
+    `;
+
+    // Adicionar o toast ao container
+    const container = this._isContainer();
+    container.appendChild(toastElement);
+
+    // Inicializar o toast com Bootstrap
+    const toast = new bootstrap.Toast(toastElement, {
+      animation: true,
+      autohide: true,
+      delay: duration
+    });
+
+ 
+    toast.show();
+
+    // Remover o elemento do DOM após o tempo de vida
+    toastElement.addEventListener('hidden.bs.toast', () => {
+      toastElement.remove();
+    });
+  }
+}
+
+let Toast = new BootstrapToastPersonalizado ({ position: 'top-0 end-0' })
+
