@@ -342,7 +342,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
-      let user = JSON.parse(localStorage.getItem("currentUser")) || {};
+      let user = JSON.parse(sessionStorage.getItem('session'))
       user.ultimaFicha = new Date().toISOString();
       localStorage.setItem("currentUser", JSON.stringify(user));
       alert("Ficha solicitada com foco em: " + foco);
@@ -354,7 +354,7 @@ document.getElementById('btnVerSolicitacoes').addEventListener('click', function
   const modalSolicitacoes = new bootstrap.Modal(document.getElementById('modalSolicitacoes'));
   
   // Carregar solicitações do usuário
-  const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+  const currentUser = JSON.parse(sessionStorage.getItem('session'));
   if (!currentUser || !currentUser.id) {
     document.getElementById('listaSolicitacoes').innerHTML = 
       '<div class="alert alert-warning">Usuário não identificado. Por favor, faça login novamente.</div>';
