@@ -82,6 +82,12 @@ class GymFlowStorage {
             this._save(); // Salva as alterações no localStorage
         }
     }
+    clearDb(){
+      
+        this.db = {};        
+        localStorage.removeItem(this.dbNome);
+        
+    }
 
     // Função para criar um backup em arquivo JSON
     criarBackup() {

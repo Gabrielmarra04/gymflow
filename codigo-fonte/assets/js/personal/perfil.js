@@ -553,3 +553,40 @@ class CentralAlerta {
 }
 
 new CentralAlerta();
+
+/* *********** Botões para baixar e subir backup do localstorage *****************  */
+
+
+document.querySelector("#dow_db_json").addEventListener("click", function () {
+  db.criarBackup()
+})
+
+document.querySelector("#input_db_json").addEventListener("change", function (event) {
+  const arquivo = event.target.files[0]; // Pega o primeiro arquivo selecionado
+  if (arquivo) {
+    db.restaurarBackup(arquivo)
+      .then(mensagem => {
+        console.log(mensagem); 
+        alert("Backup restaurado com sucesso!");
+        window.location.reload()
+      })
+      .catch(erro => {
+        console.error(erro); 
+        alert(erro); 
+      });
+  }
+});
+
+document.querySelector("#up_db_json").addEventListener("click", function () {
+
+  document.querySelector("#input_db_json").click();
+
+})
+
+document.querySelector("#clear_localstorage").addEventListener("click", function () {
+
+    db.clearDb()
+    alert("localStorage limpo!"); 
+    window.location.reload()
+
+})
