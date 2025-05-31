@@ -134,7 +134,7 @@
                 <div class="list-container">
 
                     <div class="list-left" style="width: 80%;">
-                        <fieldset class="fieldset" id="fieldset-exercicios"> 
+                        <fieldset class="fieldset" id="fieldset-exercicios">
                             <legend>TODOS EXERCÍCIOS</legend>
                             <div class="list">
                                 <div class="list-header">
@@ -165,18 +165,63 @@
                                         <div class="modal-body">
                                             <fieldset class="fieldset">
                                                 <legend>Cadastro de Exercício</legend>
-                                                <div class="mb-3">
-                                                    <label for="exampleFormControlInput1" class="form-label">Nome do
-                                                        exercício</label>
-                                                    <input type="text" class="form-control" id="form_name_exercicio"
-                                                        placeholder="Ex: Supino">
+
+
+                                                <div class="row">
+                                                    <div class="col">
+
+                                                        <div class="mb-3">
+                                                            <label for="exampleFormControlInput1"
+                                                                class="form-label">Nome do
+                                                                exercício</label>
+                                                            <input type="text" class="form-control"
+                                                                id="form_name_exercicio" placeholder="Ex: Supino">
+                                                        </div>
+
+                                                        <div class="mb-3">
+                                                            <label for="exampleFormControlInput1"
+                                                                class="form-label">Grupo muscular</label>
+                                                            <input type="text" class="form-control" id="form_name_grupo"
+                                                                placeholder="Ex: Peito">
+                                                        </div>
+
+
+
+
+                                                    </div>
+                                                    <div class="col">
+
+                                                        <div class="select-img mb-3">
+                                                            <label for="exampleFormControlInput1"
+                                                                class="form-label">Imagem do exercício</label>
+
+                                                            <div class="dropdown">
+                                                                <div class="img-view dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+
+                                                                </div>
+                                                                <ul class="dropdown-menu">
+                                                                    <div class="selected-img">
+                                                                        <div class="input-group input-group-sm">
+                                                                            <input type="text" class="form-control " id="form_img_exercicio"  placeholder="URL da imagem do exercício">
+                                                                        </div>
+                                                                        <button type="button"
+                                                                            class="btn btn-secondary btn-sm mb-1"
+                                                                            id="btn_add_img_exercicio">Definir</button>
+                                                                             <button type="button"
+                                                                            class="btn btn-secondary btn-sm"
+                                                                            id="btn_remove_img_exercicio">Remover</button>
+                                                                    </div>
+                                                                </ul>
+                                                            </div>
+
+
+
+                                                        </div>
+
+
+                                                    </div>
                                                 </div>
-                                                <div class="mb-3">
-                                                    <label for="exampleFormControlInput1" class="form-label">Grupo
-                                                        muscular</label>
-                                                    <input type="text" class="form-control" id="form_name_grupo"
-                                                        placeholder="Ex: Peito">
-                                                </div>
+
                                                 <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
                                                 <div class="modal-footer">
                                                     <button type="button" class="tema-botao-segundario"
