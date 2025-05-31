@@ -17,7 +17,7 @@ try {
             if (this.novoExercicioModalElement) {
                 this.formNameExercicioElement = this.novoExercicioModalElement.querySelector("#form_name_exercicio");
                 this.formNameGrupoElement = this.novoExercicioModalElement.querySelector("#form_name_grupo");
-                this.errorTextNovoExercicio = this.novoExercicioModalElement.querySelector('.form-text-erro');
+                this.formUrlImageElement = this.novoExercicioModalElement.querySelector("#form_img_exercicio");
             } else {
                 console.warn("Modal de Novo Exercício não encontrado. Algumas funcionalidades podem não funcionar.");
             }
@@ -198,7 +198,7 @@ try {
         }
 
         handleSaveExercicio() {
-            if (!this.formNameExercicioElement || !this.formNameGrupoElement || !this.errorTextNovoExercicio) {
+            if (!this.formNameExercicioElement || !this.formNameGrupoElement) {
                 console.error("Elementos do formulário para novo exercício não encontrados.");
                 return;
             }
@@ -216,7 +216,7 @@ try {
             db.insert("exercicios", {
                 nome: nome,
                 grupo: grupo,
-                imagem: "../../../assets/img/treinos/subindo.png" // Caminho padrão da imagem
+                imagem: this.formUrlImageElement ? this.formUrlImageElement.value.trim() : "",
             });
 
             this.formNameExercicioElement.value = "";
