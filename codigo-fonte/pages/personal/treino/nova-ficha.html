@@ -129,56 +129,12 @@
             </header>
             <main class="root_body">
 
-                <!-- TODOS OS MODAIS -->
-
-                <!-- modal novo Exercício -->
-                <div class="modal fade" id="novoExercicioModal" data-bs-keyboard="false" data-bs-backdrop="static"
-                    tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                    <div class="modal-dialog">
-                        <div class="modal-content modal_container">
-
-                            <div class="modal-body">
-                                <fieldset class="fieldset">
-                                    <legend>Cadastro de Exercício</legend>
-                                    <div class="mb-3">
-                                        <label for="exampleFormControlInput1" class="form-label">Nome do
-                                            exercício</label>
-                                        <input type="text" class="form-control" id="form_name_exercicio"
-                                            placeholder="Ex: Supino">
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="exampleFormControlInput1" class="form-label">Grupo
-                                            muscular</label>
-                                        <input type="text" class="form-control" id="form_name_grupo"
-                                            placeholder="Ex: Peito">
-                                    </div>
-                                    <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
-                                    <div class="modal-footer">
-                                        <button type="button" class="tema-botao-segundario"
-                                            data-bs-dismiss="modal">Cancelar</button>
-
-                                        <button type="button" class="tema-botao" id="salvarExercicio">Salvar</button>
-                                    </div>
-
-                                </fieldset>
-
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-
-
-
-
-                <!-- FIM TODOS OS MODAIS -->
 
 
                 <div class="list-container">
 
                     <div class="list-left" style="width: 80%;">
-                        <fieldset class="fieldset ">
+                        <fieldset class="fieldset" id="fieldset-exercicios"> 
                             <legend>TODOS EXERCÍCIOS</legend>
                             <div class="list">
                                 <div class="list-header">
@@ -198,6 +154,46 @@
 
                                 </ul>
                             </div>
+
+                            <!-- modal novo Exercício -->
+                            <div class="modal fade" id="novoExercicioModal" data-bs-keyboard="false"
+                                data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel"
+                                aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content modal_container">
+
+                                        <div class="modal-body">
+                                            <fieldset class="fieldset">
+                                                <legend>Cadastro de Exercício</legend>
+                                                <div class="mb-3">
+                                                    <label for="exampleFormControlInput1" class="form-label">Nome do
+                                                        exercício</label>
+                                                    <input type="text" class="form-control" id="form_name_exercicio"
+                                                        placeholder="Ex: Supino">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="exampleFormControlInput1" class="form-label">Grupo
+                                                        muscular</label>
+                                                    <input type="text" class="form-control" id="form_name_grupo"
+                                                        placeholder="Ex: Peito">
+                                                </div>
+                                                <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="tema-botao-segundario"
+                                                        data-bs-dismiss="modal">Cancelar</button>
+
+                                                    <button type="button" class="tema-botao"
+                                                        id="salvarExercicio">Salvar</button>
+                                                </div>
+
+                                            </fieldset>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
 
 
 

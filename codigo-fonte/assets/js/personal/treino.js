@@ -1,87 +1,181 @@
-
-
-
-
-
-novoExercicioModal = document.getElementById('novoExercicioModal'); // Seleciona o modal de novo exercício
-/* salvar exercicio */
 try {
-    document.querySelector("#salvarExercicio").addEventListener("click", function () {
-
-        let form_name_exercicio = document.querySelector("#form_name_exercicio");
-        let form_name_grupo = document.querySelector("#form_name_grupo");
-
-        if (form_name_exercicio.value == "" || form_name_grupo.value == "") {
-            document.querySelector('.form-text-erro').style.opacity = "1"; // Exibe o erro
-            setTimeout(function () {
-                document.querySelector('.form-text-erro').style.opacity = "0";
-            }, 2000);
-
-
+   class Exercicios {
+    constructor() {
+        // Container principal da seção de exercícios
+        this.exerciciosSectionContainer = document.querySelector('#fieldset-exercicios'); 
+        if (!this.exerciciosSectionContainer) {
+            console.error("Container da seção de exercícios não encontrado.");
+            return;
         }
-        else {
 
-            db.insert("exercicios", {
-                nome: form_name_exercicio.value,
-                grupo: form_name_grupo.value,
-                imagem: "../../../assets/img/treinos/subindo.png" // Default image path
-            });
-            form_name_exercicio.value = ""; // Limpa o campo de entrada
-            form_name_grupo.value = ""; // Limpa o campo de entrada
-            alert("Exercício salvo com sucesso!");
-            // Fecha o modal
-            bootstrap.Modal.getInstance(novoExercicioModal).hide(); // Fecha o modal de adicionar exercício
+        // Elementos para listar exercícios
+        this.listaExerciciosElement = this.exerciciosSectionContainer.querySelector("#lista-exercicios");
+        this.searchInput = this.exerciciosSectionContainer.querySelector('.list-header input[type="text"]');
 
-            showListaExercicios(); // Atualiza a lista de exercícios exibida
-
-        }
-    })
-
-    function deleteExercicio(id) {
-        if (confirm("Você tem certeza que deseja excluir este exercício?")) { // Confirmação antes de excluir
-            db.delete("exercicios", id); // Chama a função de exclusão do banco de dados
-            showListaExercicios(); // Atualiza a lista de exercícios exibida
-
-            alert("Exercício excluído com sucesso!"); // Exibe mensagem de sucesso      
-        }
-    }
-
-    function showListaExercicios() {
-
-        let listaExercicios = db.get("exercicios"); // Obtém a lista de exercícios do banco de dados
-        let tabela = document.querySelector("#lista-exercicios"); // Seleciona a tabela onde os exercícios serão exibidos
-        tabela.innerHTML = ""; // Limpa o conteúdo da tabela
-
-        if (listaExercicios.length == 0) {
-            tabela.innerHTML = "<li class='list-item'><div class='item-title'><span>Nenhum exercício encontrado</span></div></li>"; // Exibe mensagem se não houver exercícios
+        // Elementos do modal "Novo Exercício"
+        this.novoExercicioModalElement = document.getElementById('novoExercicioModal');
+        if (this.novoExercicioModalElement) {
+            this.formNameExercicioElement = this.novoExercicioModalElement.querySelector("#form_name_exercicio");
+            this.formNameGrupoElement = this.novoExercicioModalElement.querySelector("#form_name_grupo");
+            this.errorTextNovoExercicio = this.novoExercicioModalElement.querySelector('.form-text-erro');
         } else {
-            listaExercicios.forEach(exercicio => { // Itera sobre cada exercício na lista
-                let li = document.createElement("li"); // Cria um novo item de lista
-                li.className = "list-item"; // Adiciona a classe ao item de lista
-                // TODO: usar imagem correta
-                li.innerHTML = `
-                <div class="item-icon">
-                    <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
-                </div>
-                <div class="item-title">
-                    <span>${exercicio.nome}</span>
-                    <span>Grupo Muscular: ${exercicio.grupo}</span>
-                </div>
-                <div class="item-actions">
-                    <button class="btn-action-add bgg-primary" style="font-size: 16px;" data-id="${exercicio.id}" onclick="deleteExercicio('${exercicio.id}')">
-                        <i class="bi bi-trash3"></i>
-                    </button>
-                         <button class="btn-action-add btn-add-exercicio-ficha" data-id="${exercicio.id}">
-                        <i class="bi bi-plus"></i>
-                    </button>
-                </div>
-            `; // Adiciona os dados do exercício ao item de lista
-                tabela.appendChild(li); // Adiciona o item de lista à tabela
+            console.warn("Modal de Novo Exercício não encontrado. Algumas funcionalidades podem não funcionar.");
+        }
+
+        this.init();
+        this.showListaExercicios(); // Exibição inicial
+    }
+
+    init() {
+        // Delegação de eventos para toda a seção de exercícios
+        this.exerciciosSectionContainer.addEventListener('click', (event) => {
+            const target = event.target;
+
+            // botão "Salvar" no modal "Novo Exercício"
+            const salvarExercicioButton = target.closest('#salvarExercicio');
+            if (salvarExercicioButton && this.novoExercicioModalElement) {
+                this.handleSaveExercicio();
+            }
+
+            // botão de deletar exercício
+            const deleteButton = target.closest('.btn-delete-exercicio');
+            if (deleteButton) {
+                const exercicioId = deleteButton.getAttribute('data-id');
+                this.handleDeleteExercicio(exercicioId);
+            }
+
+            // botão "adicionar à ficha" para um exercício
+            const addButtonToFicha = target.closest('.btn-add-exercicio-ficha');
+            if (addButtonToFicha) {
+                const exercicioId = addButtonToFicha.getAttribute('data-id');
+                this.handleAddExercicioToFicha(exercicioId);
+            }
+        });
+
+        // Listener para o campo de busca exercícios
+        if (this.searchInput) {
+            this.searchInput.addEventListener('input', (event) => {
+                const searchTerm = event.target.value.trim().toLowerCase();
+                this.showListaExercicios(searchTerm);
             });
         }
     }
 
-    showListaExercicios()
+    showListaExercicios(searchTerm = "") {
+        if (!this.listaExerciciosElement) return;
+
+        let todosExercicios = db.get("exercicios");
+        let exerciciosFiltrados = todosExercicios;
+
+        if (searchTerm) {
+            exerciciosFiltrados = todosExercicios.filter(ex =>
+                ex.nome.toLowerCase().includes(searchTerm) ||
+                ex.grupo.toLowerCase().includes(searchTerm)
+            );
+        }
+
+        this.listaExerciciosElement.innerHTML = ""; // Limpa a lista atual
+
+        if (exerciciosFiltrados.length === 0) {
+            this.listaExerciciosElement.innerHTML = "<li class='list-item'><div class='item-title'><span>Nenhum exercício encontrado</span></div></li>";
+        } else {
+            exerciciosFiltrados.forEach(exercicio => {
+                const li = document.createElement("li");
+                li.className = "list-item";
+                // Garante que 'exercicio.imagem' exista ou forneça um valor padrão
+                const imagemSrc = exercicio.imagem || "../../../assets/img/treinos/subindo.png";
+                li.innerHTML = `
+                    <div class="item-icon">
+                        <img src="${imagemSrc}" alt="Ícone do Exercício">
+                    </div>
+                    <div class="item-title">
+                        <span>${exercicio.nome}</span>
+                        <span>Grupo Muscular: ${exercicio.grupo}</span>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn-action-add bgg-primary btn-delete-exercicio" style="font-size: 16px;" data-id="${exercicio.id}">
+                            <i class="bi bi-trash3"></i>
+                        </button>
+                        <button class="btn-action-add btn-add-exercicio-ficha" data-id="${exercicio.id}">
+                            <i class="bi bi-plus"></i>
+                        </button>
+                    </div>
+                `;
+                this.listaExerciciosElement.appendChild(li);
+            });
+        }
+    }
+
+    handleSaveExercicio() {
+        if (!this.formNameExercicioElement || !this.formNameGrupoElement || !this.errorTextNovoExercicio) {
+            console.error("Elementos do formulário para novo exercício não encontrados.");
+            return;
+        }
+        const nome = this.formNameExercicioElement.value.trim();
+        const grupo = this.formNameGrupoElement.value.trim();
+
+        if (nome === "" || grupo === "") {
+            this.errorTextNovoExercicio.style.opacity = "1";
+            setTimeout(() => {
+                this.errorTextNovoExercicio.style.opacity = "0";
+            }, 2000);
+            return;
+        }
+
+        db.insert("exercicios", {
+            nome: nome,
+            grupo: grupo,
+            imagem: "../../../assets/img/treinos/subindo.png" // Caminho padrão da imagem
+        });
+
+        this.formNameExercicioElement.value = "";
+        this.formNameGrupoElement.value = "";
+        alert("Exercício salvo com sucesso!");
+
+        // Fecha o modal
+        const modalInstance = bootstrap.Modal.getInstance(this.novoExercicioModalElement);
+        if (modalInstance) {
+            modalInstance.hide();
+        } else {
+             // Alternativa caso a instância não seja encontrada, embora o Bootstrap geralmente cuide disso
+            this.novoExercicioModalElement.classList.remove('show');
+            this.novoExercicioModalElement.style.display = 'none';
+            const backdrop = document.querySelector('.modal-backdrop');
+            if (backdrop) backdrop.remove();
+            document.body.classList.remove('modal-open');
+            document.body.style.overflow = '';
+            document.body.style.paddingRight = '';
+        }
+
+        this.showListaExercicios(); // Atualiza a lista de exercícios
+    }
+
+    handleDeleteExercicio(id) {
+        if (confirm("Você tem certeza que deseja excluir este exercício?")) {
+            db.delete("exercicios", id);
+            this.showListaExercicios();
+            alert("Exercício excluído com sucesso!");
+        }
+    }
+
+    handleAddExercicioToFicha(exercicioId) {
+        // Pressupõe que 'ficha' é uma instância globalmente acessível da classe Fichas
+        // Esta interação é definida conforme a implementação da sua classe 'Fichas'.
+        if (typeof ficha !== 'undefined' && ficha && typeof ficha.adicionarExercicio === 'function') {
+            if (!ficha.exercicios.some(ex => ex.exercicio_id === exercicioId)) {
+                ficha.adicionarExercicio(exercicioId); // Adiciona o exercício à ficha
+                // alert("Exercício adicionado à ficha!"); // Opcional: dar feedback ao usuário
+            } else {
+                // alert("Este exercício já está na ficha."); // Opcional
+            }
+        } else {
+            console.error("Instância global 'ficha' ou método 'ficha.adicionarExercicio' não encontrados.");
+            alert("Erro ao adicionar exercício à ficha. A funcionalidade de fichas não está pronta.");
+        }
+    }
+}
+
+    const exercicios = new Exercicios(); 
 
 
 
@@ -381,7 +475,7 @@ try {
     });
 
 } catch (error) {
-
+    console.error("Erro ao inicializar o módulo de treino:", error); // Exibe o erro no console
 }
 
 
