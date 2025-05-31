@@ -286,7 +286,7 @@
   gap: 10px;
   width: 103px;
 }
-.list .list-body .list-item .item-actions button {
+.list .list-body .list-item .item-actions .btn-action-add {
   border: none;
   border-radius: 100%;
   width: 30px;
@@ -298,6 +298,9 @@
   font-weight: bold;
   padding: 0;
   background-color: rgba(176, 206, 226, 0.4);
+}
+.list .list-body .list-item .item-actions .btn-action-add::after{
+  display: none;
 }
 .container-left {
   margin: auto;

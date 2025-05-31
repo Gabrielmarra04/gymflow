@@ -57,7 +57,7 @@ try {
                 }
                 const removeImegemButton = target.closest('#btn_remove_img_exercicio');
                 if (removeImegemButton) {
-                     document.querySelector(".img-view").innerHTML = "" ; // Limpa a visualização da imagem
+                    document.querySelector(".img-view").innerHTML = ""; // Limpa a visualização da imagem
                     document.querySelector("#form_img_exercicio").value = ""; // Limpa o campo de URL
                     document.querySelector("#form_img_exercicio").disabled = false; // Reabilita o campo de URL
                     document.querySelector("#btn_add_img_exercicio").disabled = false; // Reabilita o botão de adicionar imagem
@@ -83,7 +83,7 @@ try {
                 if (!this.isUrlImagemValida(imagemUrl)) {
                     Toast.show("URL de imagem inválida. Por favor, insira uma URL válida.", 2000);
                     document.querySelector("#form_img_exercicio").value = ""; // Limpa o campo de URL
-                    document.querySelector(".img-view").innerHTML =""
+                    document.querySelector(".img-view").innerHTML = ""
                     return;
                 } else {
                     let imagemContainer = document.querySelector(".img-view");
@@ -184,9 +184,20 @@ try {
                         <span>Grupo Muscular: ${exercicio.grupo}</span>
                     </div>
                     <div class="item-actions">
-                        <button class="btn-action-add bgg-primary btn-delete-exercicio" style="font-size: 16px;" data-id="${exercicio.id}">
-                            <i class="bi bi-trash3"></i>
-                        </button>
+                        <div class="dropdown">
+                            <button class="btn-action-add bgg-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="font-size: 16px;" >
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                             <div class="dropdown-menu p-2 ">
+                                <div class="d-flex ">
+                                    <h6 class="pe-1 m-0">Deseja excluir?</h6>
+                                    <div class="btn-group btn-group-sm" role="group" aria-label="">
+                                        <button type="button" class="btn btn-secondary btn-delete-exercicio" data-id="${exercicio.id}" >Sim</button>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
                         <button class="btn-action-add btn-add-exercicio-ficha" data-id="${exercicio.id}">
                             <i class="bi bi-plus"></i>
                         </button>
@@ -221,7 +232,7 @@ try {
 
             this.formNameExercicioElement.value = "";
             this.formNameGrupoElement.value = "";
-            alert("Exercício salvo com sucesso!");
+            Toast.show("Exercício salvo com sucesso!", 3000);
 
             // Fecha o modal
             const modalInstance = bootstrap.Modal.getInstance(this.novoExercicioModalElement);
@@ -242,26 +253,27 @@ try {
         }
 
         handleDeleteExercicio(id) {
-            if (confirm("Você tem certeza que deseja excluir este exercício?")) {
-                db.delete("exercicios", id);
-                this.showListaExercicios();
-                alert("Exercício excluído com sucesso!");
-            }
+            db.delete("exercicios", id);
+            this.showListaExercicios();
+            Toast.show("Exercício excluído com sucesso!", 3000);
         }
 
         handleAddExercicioToFicha(exercicioId) {
-            // Pressupõe que 'ficha' é uma instância globalmente acessível da classe Fichas
+            // A 'ficha' é uma instância globalmente acessível da classe Fichas
             // Esta interação é definida conforme a implementação da sua classe 'Fichas'.
             if (typeof ficha !== 'undefined' && ficha && typeof ficha.adicionarExercicio === 'function') {
                 if (!ficha.exercicios.some(ex => ex.exercicio_id === exercicioId)) {
                     ficha.adicionarExercicio(exercicioId); // Adiciona o exercício à ficha
                     // alert("Exercício adicionado à ficha!"); // Opcional: dar feedback ao usuário
+                    console.log("outo teste");
                 } else {
-                    // alert("Este exercício já está na ficha."); // Opcional
+                    console.log("teste");
+                    Toast.show("Este exercício já está na ficha.", 2000); // Exibe mensagem de erro
+                    
                 }
             } else {
                 console.error("Instância global 'ficha' ou método 'ficha.adicionarExercicio' não encontrados.");
-                alert("Erro ao adicionar exercício à ficha. A funcionalidade de fichas não está pronta.");
+                Toast.show("Erro ao adicionar exercício à ficha. A funcionalidade de fichas não está pronta.",3000);
             }
         }
     }
@@ -360,7 +372,7 @@ try {
                     const nomeFicha = document.querySelector("#form_nome_ficha").value;
 
                     if (!nomeFicha || !this.user_id || this.dias.length === 0 || this.exercicios.length === 0) {
-                        alert('Preencha todos os campos obrigatórios.');
+                        Toast.show('Preencha todos os campos obrigatórios.', 3000);
                         return;
                     }
                     // Cria a ficha
@@ -375,8 +387,11 @@ try {
                     };
 
                     db.insert("fichas", novaFicha);
-                    alert(`Ficha "${nomeFicha}" foi salva com sucesso!`);
-                    window.location.href = './treino.html'
+                    Toast.show(`Ficha "${nomeFicha}" foi salva com sucesso!`, 2000);
+                    setTimeout(() => {
+                        window.location.href = './treino.html'
+                    }, 2000);
+
                 }
             });
 
@@ -487,7 +502,7 @@ try {
                 li.className = "list-item";
                 li.innerHTML = `
                 <div class="item-icon">
-                    <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
+                    <img src="${exercicioInfo.imagem != "" ? exercicioInfo.imagem : "../../../assets/img/empty.jpg"}" alt="Exercício">
                 </div>
                 <div class="item-title">
                     <span>${exercicioInfo.nome}</span>
@@ -551,7 +566,7 @@ try {
         });
     });
 
-    document.querySelectorAll('.btn-add-exercicio-ficha').forEach(button => {
+   /*document.querySelectorAll('.btn-add-exercicio-ficha').forEach(button => {
         button.addEventListener('click', function () {
             const exercicioId = this.getAttribute('data-id'); // Obtém o ID do exercício
 
@@ -563,7 +578,7 @@ try {
             }
 
         });
-    });
+    });*/
 
 } catch (error) {
     console.error("Erro ao inicializar o módulo de treino:", error); // Exibe o erro no console
