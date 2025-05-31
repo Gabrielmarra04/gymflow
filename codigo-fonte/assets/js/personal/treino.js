@@ -173,11 +173,10 @@ try {
                 exerciciosFiltrados.forEach(exercicio => {
                     const li = document.createElement("li");
                     li.className = "list-item";
-                    // Garante que 'exercicio.imagem' exista ou forneça um valor padrão
-                    const imagemSrc = exercicio.imagem || "../../../assets/img/treinos/subindo.png";
+                    // 
                     li.innerHTML = `
                     <div class="item-icon">
-                        <img src="${imagemSrc}" alt="Ícone do Exercício">
+                        <img src="${exercicio.imagem != "" ? exercicio.imagem : "../../../assets/img/empty.jpg"}"  alt="Ícone do Exercício">
                     </div>
                     <div class="item-title">
                         <span>${exercicio.nome}</span>
@@ -269,11 +268,11 @@ try {
                 } else {
                     console.log("teste");
                     Toast.show("Este exercício já está na ficha.", 2000); // Exibe mensagem de erro
-                    
+
                 }
             } else {
                 console.error("Instância global 'ficha' ou método 'ficha.adicionarExercicio' não encontrados.");
-                Toast.show("Erro ao adicionar exercício à ficha. A funcionalidade de fichas não está pronta.",3000);
+                Toast.show("Erro ao adicionar exercício à ficha. A funcionalidade de fichas não está pronta.", 3000);
             }
         }
     }
@@ -566,19 +565,7 @@ try {
         });
     });
 
-   /*document.querySelectorAll('.btn-add-exercicio-ficha').forEach(button => {
-        button.addEventListener('click', function () {
-            const exercicioId = this.getAttribute('data-id'); // Obtém o ID do exercício
 
-            if (!ficha.exercicios.some(ex => ex.exercicio_id === exercicioId)) {
-                ficha.adicionarExercicio(exercicioId); // Adiciona o exercício à ficha
-
-            } else {
-
-            }
-
-        });
-    });*/
 
 } catch (error) {
     console.error("Erro ao inicializar o módulo de treino:", error); // Exibe o erro no console
@@ -626,7 +613,7 @@ try {
                 return `
                                     <div class="accordion-item">
                                         <h2 class="accordion-header">
-                                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                            <button class="accordion-button" type="button" 
                                                 data-bs-target="#collapse-${ficha.id}" aria-expanded="true"
                                                 aria-controls="collapse-${ficha.id}">
                                                 <ul class="list-group list-group-horizontal list-ficha-header">
@@ -640,7 +627,20 @@ try {
                                                     <li class="list-group-item flex-fill">
                                                         <div class="btngroup">
                                                             <span class="badge text-bg-light" data-id="${ficha.id}">Editar</span>
-                                                            <span class="badge text-bg-danger" data-id="${ficha.id}">Excluir</span>
+                                                              <div class="dropdown" style=" display: inline; ">
+                                                                <span class="badge text-bg-danger  dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" >Excluir</span>
+                                                                <div class="dropdown-menu p-2 ">
+                                                                    <div class="d-flex ">
+                                                                        <h6 class="pe-1 m-0">Deseja excluir?</h6>
+                                                                        <div class="btn-group btn-group-sm" role="group" aria-label="">
+                                                                            <span class="badge text-bg-danger btn-delete-ficha" style=" display: flex; align-items: center;" data-id="${ficha.id}">Excluir</span>
+                                                                             
+                                                                        </div>
+                                                                    </div>
+                                                                    
+                                                                </div>
+                                                            </div>
+                                                           
                                                         </div>
                                                     </li>
                                                 </ul>
@@ -649,22 +649,34 @@ try {
                                         <div id="collapse-${ficha.id}" class="accordion-collapse collapse show"
                                             data-bs-parent="#subfichas-${user.id}">
                                             <div class="accordion-body">
-                                                <ul class="list-group list-ficha-exercicio">
+                                                <table class="table table-dark table-striped list-ficha-exercicio">  
+                                                 <thead>
+                                                        <tr>
+                                                        <th scope="col">Exercício</th>
+                                                        <th scope="col">Séries/Reps</th>
+                                                        <th scope="col">Carga</th>
+                                                        <th scope="col">Descanso</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
                                                     ${ficha.exercicios.map(ex => {
-                    let exercise = db.get("exercicios").find(e => e.id === (ex.exercicio_id || ex.id));
-                    let instrucoes = ex.instrucoes || ex;
-                    return `
-                                                            <li class="list-group-item">
-                                                                <ul class="list-group list-group-horizontal list-ficha-item-exercicio">
-                                                                    <li class="list-group-item flex-fill">Exercício: ${exercise.nome} (${exercise.grupo})</li>
-                                                                    <li class="list-group-item flex-fill">Séries/Reps: ${instrucoes.seriesReps}</li>
-                                                                    <li class="list-group-item flex-fill">Carga: ${instrucoes.carga}</li>
-                                                                    <li class="list-group-item flex-fill">Descanso: ${instrucoes.descanso}</li>
-                                                                </ul>
-                                                            </li>
+                                                        let exercise = db.get("exercicios").find(e => e.id === (ex.exercicio_id || ex.id));
+                                                        if (!exercise) {
+                                                            console.warn(`Exercício com ID ${ex.exercicio_id || ex.id} não encontrado.`);
+                                                            return
+                                                        }
+                                                        let instrucoes = ex.instrucoes || ex;
+                                                        return `
+                                                            <tr >                                                                 
+                                                                <td >${exercise.nome} (${exercise.grupo})</td>
+                                                                <td  >${instrucoes.seriesReps}</td>
+                                                                <td  >${instrucoes.carga}</td>
+                                                                <td >${instrucoes.descanso}</td>
+                                                            </tr>
                                                         `;
                 }).join('')}
-                                                </ul>
+                                                 </tbody>
+                                                 </table>
                                             </div>
                                         </div>
                                     </div>
@@ -682,9 +694,25 @@ try {
         if (fichas_length === 0) {
             listFichas.innerHTML = "<h6>Nenhuma ficha encontrada!</h6>";
         }
+
+        let btnDeleteFichas = document.querySelectorAll(".btn-delete-ficha");
+        btnDeleteFichas.forEach(btn => {
+            btn.addEventListener("click", function () {
+                let fichaId = this.getAttribute("data-id");
+                 
+                    db.delete("fichas", fichaId);
+                    Toast.show("Ficha excluída com sucesso!", 2000);
+                    setTimeout(() => {
+                        window.location.reload(); // Recarrega a página para atualizar a lista de fichas
+                    },2000);
+                  
+                 
+            });
+        });
     }
 
 } catch (error) {
+    console.error("Erro ao listar fichas:", error); // Exibe o erro no console
 
 }
 

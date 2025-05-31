@@ -208,6 +208,9 @@
   border-radius: 3px;
   padding: 5px;
 }
+.list-container #listFichas .btngroup span::after {
+  display: none;
+}
 
 .list-container #listFichas .accordion-body {
   background: #1a2730;
