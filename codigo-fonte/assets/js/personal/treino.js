@@ -290,6 +290,7 @@ try {
             this.user_id = "";
             this.dataCriacao = new Date().toLocaleDateString();
             this.exercicios = [];
+            this.fichaIdUpdate = sessionStorage.getItem('fichaUpdate') || null; // Obtém o ID da ficha a ser atualizada, se existir
 
 
             this.init(); // Chama o método init para configurar os listeners de eventos
@@ -298,6 +299,30 @@ try {
 
         // Configura os listeners de eventos uma única vez / Delegação de Eventos
         init() {
+
+            if (this.fichaIdUpdate) {
+                // Se houver um ID de ficha para atualizar, busca os dados da ficha
+                const ficha = db.getById("fichas", this.fichaIdUpdate);
+                if (ficha) {
+                    this.user_id = ficha.alunoId;
+                    document.querySelector("#nome_user").innerText = ficha.alunoNome;
+                    document.querySelector("#form_nome_ficha").value = ficha.nome;
+                    this.dias = ficha.diasSemana || [];
+                    this.exercicios = ficha.exercicios || [];
+                    this.dataCriacao = ficha.dataCriacao
+                    this.updateInputDias(); // Atualiza o input oculto com os dias selecionados 
+                    this.listarExercicios(); // Lista os exercícios já adicionados na ficha
+                    sessionStorage.removeItem('fichaUpdate');
+                } else {
+                    console.error(`Ficha com ID ${this.fichaIdUpdate} não encontrada.`);
+                    Toast.show(`Ficha com ID ${this.fichaIdUpdate} não encontrada.`, 3000);
+                    sessionStorage.removeItem('fichaUpdate');
+
+                }
+            }
+
+
+
             const FichaTreino = document.querySelector("#ficha-treino");
             const self = this;
             FichaTreino.addEventListener('click', (event) => {
@@ -385,11 +410,24 @@ try {
                         createdBy: 'personal'
                     };
 
-                    db.insert("fichas", novaFicha);
-                    Toast.show(`Ficha "${nomeFicha}" foi salva com sucesso!`, 2000);
-                    setTimeout(() => {
-                        window.location.href = './treino.html'
-                    }, 2000);
+                    if (this.fichaIdUpdate) {
+                        // Se for uma atualização, substitui a ficha existente
+                        db.update("fichas", this.fichaIdUpdate, novaFicha);
+                         Toast.show(`Ficha "${nomeFicha}" foi atualizada com sucesso!`, 2000);
+                        setTimeout(() => {
+                            window.location.href = './treino.html'
+                        }, 2000);
+                        
+                    } else {
+                        // Se for uma nova ficha, insere no banco de dados
+                        db.insert("fichas", novaFicha);
+                        Toast.show(`Ficha "${nomeFicha}" foi salva com sucesso!`, 2000);
+                        setTimeout(() => {
+                            window.location.href = './treino.html'
+                        }, 2000);
+
+                    }
+
 
                 }
             });
@@ -626,7 +664,7 @@ try {
                                                     <li class="list-group-item flex-fill">Data de Criação: ${ficha.dataCriacao}</li>
                                                     <li class="list-group-item flex-fill">
                                                         <div class="btngroup">
-                                                            <span class="badge text-bg-light" data-id="${ficha.id}">Editar</span>
+                                                            <span class="badge  btn-update-ficha text-bg-light" data-id="${ficha.id}">Editar</span>
                                                               <div class="dropdown" style=" display: inline; ">
                                                                 <span class="badge text-bg-danger  dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" >Excluir</span>
                                                                 <div class="dropdown-menu p-2 ">
@@ -660,13 +698,13 @@ try {
                                                     </thead>
                                                     <tbody>
                                                     ${ficha.exercicios.map(ex => {
-                                                        let exercise = db.get("exercicios").find(e => e.id === (ex.exercicio_id || ex.id));
-                                                        if (!exercise) {
-                                                            console.warn(`Exercício com ID ${ex.exercicio_id || ex.id} não encontrado.`);
-                                                            return
-                                                        }
-                                                        let instrucoes = ex.instrucoes || ex;
-                                                        return `
+                    let exercise = db.get("exercicios").find(e => e.id === (ex.exercicio_id || ex.id));
+                    if (!exercise) {
+                        console.warn(`Exercício com ID ${ex.exercicio_id || ex.id} não encontrado.`);
+                        return
+                    }
+                    let instrucoes = ex.instrucoes || ex;
+                    return `
                                                             <tr >                                                                 
                                                                 <td >${exercise.nome} (${exercise.grupo})</td>
                                                                 <td  >${instrucoes.seriesReps}</td>
@@ -699,14 +737,30 @@ try {
         btnDeleteFichas.forEach(btn => {
             btn.addEventListener("click", function () {
                 let fichaId = this.getAttribute("data-id");
-                 
-                    db.delete("fichas", fichaId);
-                    Toast.show("Ficha excluída com sucesso!", 2000);
-                    setTimeout(() => {
-                        window.location.reload(); // Recarrega a página para atualizar a lista de fichas
-                    },2000);
-                  
-                 
+
+                db.delete("fichas", fichaId);
+                Toast.show("Ficha excluída com sucesso!", 2000);
+                setTimeout(() => {
+                    window.location.reload(); // Recarrega a página para atualizar a lista de fichas
+                }, 2000);
+
+
+            });
+        });
+
+        let btnUpdateFichas = document.querySelectorAll(".btn-update-ficha");
+        btnUpdateFichas.forEach(btn => {
+            btn.addEventListener("click", function () {
+                let fichaId = this.getAttribute("data-id");
+                if (fichaId) {
+                    // Armazenar temporariamente para edição
+                    sessionStorage.setItem('fichaUpdate', fichaId);
+                    window.location.href = 'nova-ficha.html';
+                }
+
+
+
+
             });
         });
     }
