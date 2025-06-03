@@ -227,3 +227,43 @@ Após cadastrado, os Personal cadastrados são exibidos no List com uma Tag PERS
 Caso queira excluir o Personal cadastrado clique no botão de Lixeira no Coluna de Ações
 
 Esse usuário Personal cadastrado, terá acesso a todos os componentes de Cadastro do Sistema (Fichas de treinos, exercícios, vídeos de apoio, Cadastros de Alunos e Personal, Alertas...)
+
+<hr>
+
+### Central de alertas (RF-09)
+
+Responsável: Melquizedeque Santos Lobo
+
+Crie alertas personalizados para um aluno específico, além de criar alertas automaticamente sobre desempenho, mensagens motivacionais e agenda de treinos.
+
+Exemplo da telas:
+
+Central de alertas do Personal Trainer
+![image](https://github.com/user-attachments/assets/837f27c1-10e1-40f3-9c91-67b0a32f5a53)
+![image](https://github.com/user-attachments/assets/f22264e4-2df3-4001-bfd9-1e3b2495ea08)
+
+Central de alertas do Aluno
+![image](https://github.com/user-attachments/assets/0568109c-4c5b-4370-abfd-f330e60ecd39)
+
+#### Requisito atendido
+
+- RF-09 Envio de alertas configuráveis para lembretes de treino, atualizações de performance e mensagens motivacionais
+  
+#### Artefatos da funcionalidade
+
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/js/personal/perfil.js">perfil.js</a>
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/css/personal/perfil.css">perfil.css</a>
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/pages/personal/perfil.html">perfil.html</a>
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/js/alunos/home.js">home.js</a>
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/css/aluno/home.css">home.css</a>
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/pages/aluno/home.html">home.html</a>
+
+#### Instruções de acesso
+
+- Acesse o sistema com o login administrativo padrão ou com um login de personal trainer. Acesse o perfil de usuário e clique no botão "Criar Alertas".
+- No lado esquerdo, você cria, edita e exclui alertas personalizados; no lado direito, você visualiza os alertas criados.
+- Clique em um alerta criado para ativar as opções de excluir ou editar o alerta.
+
+
+
+
