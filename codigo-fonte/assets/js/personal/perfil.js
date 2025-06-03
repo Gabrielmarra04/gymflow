@@ -243,9 +243,19 @@ class CentralAlerta {
 
         let form_alerta_texto = document.querySelector("#form_alerta_texto")
 
-        if (this.user_id == "" || this.agenda_dia == "" || this.agenda_hora == "" || this.alerta_type == "" || form_alerta_texto.value == "") {
-          this.showErroForm("Preencha todos os campos obrigatórios.")
-          return
+        const camposObrigatorios = [
+          { nome: "Usuário", valor: this.user_id },
+          { nome: "Dia da agenda", valor: this.agenda_dia },
+          { nome: "Hora da agenda", valor: this.agenda_hora },
+          { nome: "Tipo de alerta", valor: this.alerta_type },
+          { nome: "Texto do alerta", valor: form_alerta_texto.value }
+        ];
+
+        for (const campo of camposObrigatorios) {
+          if (!campo.valor || campo.valor.trim() === "") {
+            this.showErroForm(`Preencha o campo obrigatório: ${campo.nome}.`);
+            return;
+          }
         }
 
         let alerta = {
@@ -257,6 +267,8 @@ class CentralAlerta {
           created: new Date().toISOString(),
           expireAt: this.calcularDataExpiracaoAgendado(this.agenda_dia, this.agenda_hora)
         }
+
+
         db.insert('alertas', alerta)
         this.clearForm()
         this.listAlertas()
@@ -560,7 +572,7 @@ new CentralAlerta();
 document.querySelector("#dow_db_json").addEventListener("click", function () {
   db.criarBackup()
   Toast.show("Backup baixado com sucesso!", 2000);
-  
+
 })
 
 document.querySelector("#input_db_json").addEventListener("change", function (event) {
@@ -601,6 +613,6 @@ document.querySelector("#clear_localstorage").addEventListener("click", function
   setTimeout(() => {
     window.location.reload();
   }, 2000)
-  
+
 
 })
