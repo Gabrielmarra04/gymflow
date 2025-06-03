@@ -19,6 +19,14 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir.
 | Passos | 1. Logar no sistema  <br> 2. Acessar Tela de Configuração de usuário  <br> 3. Cadastrar um novo Personal  <br> 4. Adicionar dados de Cadastro do Personal  <br> 5. Verificar que o Personal é exibido na listagem  <br> 6. Clicar em **EDITAR** para visualizar e alterar os dados do Personal  <br> 7. Clicar em **LIXEIRA** para excluir o Personal, atualizando a lista e removendo a possibilidade de login com os dados excluídos |
 | Critérios de êxito | Com o Personal cadastrado, ele é exibido com uma TAG, diferenciando ele dos Alunos ja cadastrados, deve ser possível Editar e Excluir os dados Cadastrados, atualizando e armazendo esses novos dados  |
 | Responsável pela elaborar do caso de Teste | Gabriel Marra |
+
+|Caso de Teste    | CT-03 - Verificar CRUD de exercícios |
+|:---|:---|
+| Requisitos Associados | RF-11 ; RF-12|
+| Objetivo do Teste | Verificar a criação, personalização, exclusão, listagem de dados e inclusão dos exercícios cadastrados na ficha |
+| Passos | 1. Logar no sistema  <br> 2. Acessar tela de treinos <br> 3. Acessar nova ficha de treino <br> 4. Cadastrar um novo exercício <br> 5. Verificar se o exercicio é exibido na listagem   <br> 6. Verificar a inclusão do exercício na nova ficha, clicando no botão com o ícone de "+". <br> 7. Verifique a **personalização** do exercício clicando no botão de edição que está incluso no exercício adicionado a ficha. <br> 8. Verifique a **exclusão** de um exercício que está na lista geral de exercícios, clicando no botão de excluir.  |
+| Critérios de êxito | O teste será considerado aprovado se for possível criar, listar, personalizar, incluir na ficha e excluir exercícios sem erros, e todas as ações forem refletidas corretamente na interface do sistema  |
+| Responsável pela elaborar do caso de Teste | Melquizedeque Santos Lobo |
  
 > **Links Úteis**:
 > - [IBM - Criação e Geração de Planos de Teste](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
