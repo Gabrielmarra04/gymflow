@@ -23,7 +23,7 @@
             <nav class="menu">
                 <img class="logo" src="../../assets/img/GF.png">
                 <ul>
-                    <li class="item-menu active">
+                    <li class="item-menu active" data-bs-toggle="tooltip" data-bs-placement="right" title="Home">
                         <a href="./home.html">
 
 
@@ -38,7 +38,7 @@
 
                         </a>
                     </li>
-                    <li class="item-menu">
+                    <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Treinos">
                         <a href="./treino.html">
 
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -59,7 +59,7 @@
                         </a>
 
                     </li>
-                    <li class="item-menu">
+                    <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Vídeos">
                         <a href="./videos.html">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -85,7 +85,7 @@
                             </svg>
                         </a>
                     </li> -->
-                    <li class="item-menu">
+                    <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Desconectar">
                         <a href="../../index.html">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -177,7 +177,7 @@
                     </nav>
                 </div>
 
-                
+
             </header>
 
             <main class="root_body">
@@ -188,77 +188,11 @@
                     <div class="painel-alertas">
 
                         <div class="painel-alerta-header">
-                            <span class="painel-alerta-titulo">Alertas Recentes</span>
-
-                            <div class="painel-alerta-action">
-                                <span class="tema-botao  dropdown-toggle"   data-bs-toggle="dropdown" data-bs-auto-close="outside"  aria-expanded="false">
-                                    <i class="bi bi-gear-fill"></i>
-                                </span>
-                                <ul class="dropdown-menu">
-                                    <li class="dropdown-item">
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" role="switch"  id="form-action-alerta-treino">
-                                            <label class="form-check-label" for="form-action-alerta-treino">Lembretes de treino</label>
-                                        </div>
-                                    </li>
-                                    <li class="dropdown-item">
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" role="switch"  id="form-action-alerta-performance">
-                                            <label class="form-check-label" for="form-action-alerta-performance">Atualizações de Performance</label>
-                                        </div>
-                                    </li>
-                                    <li class="dropdown-item">
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" role="switch"  id="form-action-alerta-motivacional">
-                                            <label class="form-check-label" for="form-action-alerta-motivacional">Mensagens Motivacionais</label>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
+                            <span class="painel-alerta-titulo">Alertas Recentes</span>                          
                         </div>
                         <div class="painel-alerta-content">
 
-                            <div class="alerta treino unread">
-                                <div class="alerta-icon">🏋️</div>
-                                <div class="alerta-content">
-                                    <div class="alerta-title">Lembrete de Treino</div>
-                                    <div class="alerta-message">Não se esqueça do seu treino de hoje! Treino A -
-                                        Peito e Tríceps às 18h00.</div>
-                                    <div class="alerta-time">Hoje, 16:00</div>
-                                </div>
-                                <div class="alerta-actions">
-                                    <div class="action-btn mark-read" title="Marcar como lida">✓</div>
-                                    <div class="action-btn delete" title="Excluir">×</div>
-                                </div>
-                            </div>
-
-                            <div class="alerta performance unread">
-                                <div class="alerta-icon">📈</div>
-                                <div class="alerta-content">
-                                    <div class="alerta-title">Atualização de Performance</div>
-                                    <div class="alerta-message">Parabéns! Você aumentou sua carga no supino em 5kg
-                                        esta semana. Continue com o bom trabalho!</div>
-                                    <div class="alerta-time">Hoje, 14:30</div>
-                                </div>
-                                <div class="alerta-actions">
-                                    <div class="action-btn mark-read" title="Marcar como lida">✓</div>
-                                    <div class="action-btn delete" title="Excluir">×</div>
-                                </div>
-                            </div>
-
-                            <div class="alerta motivacional unread">
-                                <div class="alerta-icon">🔥</div>
-                                <div class="alerta-content">
-                                    <div class="alerta-title">Mensagem Motivacional</div>
-                                    <div class="alerta-message">"A diferença entre o possível e o impossível está
-                                        na sua determinação" - Tommy Lasorda. Vamos superar seus limites hoje!</div>
-                                    <div class="alerta-time">Hoje, 07:00</div>
-                                </div>
-                                <div class="alerta-actions">
-                                    <div class="action-btn mark-read" title="Marcar como lida">✓</div>
-                                    <div class="action-btn delete" title="Excluir">×</div>
-                                </div>
-                            </div>
+                        
 
                         </div>
                     </div>
@@ -278,6 +212,7 @@
     <script src="../../assets/js/bootstrap.bundle.min.js"></script>
     <!-- JavaScript do Projeto -->
     <script src="../../db/localStorage.js"></script>
+    <script src="../../assets/js/alunos/home.js"></script>
     <script src="../../assets/js/gymflow.js"></script>
     <script src="../../assets/js/theme.js"></script>
     <script>
@@ -290,6 +225,12 @@
                 userNameElement.textContent = currentUser.nome;
             }
         });*/
+        document.addEventListener('DOMContentLoaded', function () {
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (el) {
+                return new bootstrap.Tooltip(el);
+            });
+        });
     </script>
 
 </body>

@@ -133,16 +133,35 @@
                 </div>
                 <div class="extended-header-content">
 
-                    <!-- botão para criar Aluno -->
-                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAluno">
-                        Cadastrar Aluno
-                    </button>
-                    <!-- botão para criar Personal -->
-                    <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split"
-                        onclick="abrirModalPersonal()" data-bs-toggle="tooltip" data-bs-placement="top"
-                        title="Clique para cadastrar um Personal">
-                        <span class="visually-hidden">Personal</span>
-                    </button>
+                    <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
+
+                        <div class="btn-group me-2" role="group" aria-label="Second group">
+                            <button type="button" class="btn bgg-primary" data-bs-toggle="modal"
+                                data-bs-target="#modalAluno">Cadastrar Aluno</button>
+                            <button type="button" class="btn bgg-primary" onclick="abrirModalPersonal()">Cadastrar
+                                Personal</button>
+
+                        </div>
+                        <div class="btn-group" role="group" aria-label="Third group">
+                            <button type="button" data-bs-toggle="modal" data-bs-target="#modalCriarAlerta"
+                                class="btn btn-secondary">Criar Alerta</button>
+
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"  aria-expanded="false">
+                                    Banco de dados
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li id="dow_db_json"><a class="dropdown-item" href="#">Baixar backup em json</a></li>
+                                    <input type="file" style="display: none;" id="input_db_json" accept=".json">
+                                    <li id="up_db_json"><a class="dropdown-item" href="#">Subir backup em json</a></li>
+                                    <li id="clear_localstorage"><a class="dropdown-item" href="#">Limpar localStorage </a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+
+
 
                 </div>
             </header>
@@ -158,6 +177,199 @@
                         <span class="visually-hidden">Personal</span>
                     </button>
                 </div> -->
+
+                <!-- Modal para criar Alerta -->
+                <div class="modal fade" id="modalCriarAlerta" data-bs-keyboard="false" data-bs-backdrop="static"
+                    tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content modal_container">
+
+                            <div class="modal-body">
+                                <button type="button" class="btn btn-outline-secondary close"
+                                    data-bs-dismiss="modal">Fechar</button>
+                                <fieldset class="fieldset">
+                                    <legend>Central de alertas</legend>
+                                    <div class="fieldset_container">
+                                        <div class="left">
+                                            <div class="input-group mb-2">
+                                                <label class="input-group-text dropdown-toggle user_selected"
+                                                    data-bs-toggle="dropdown" aria-expanded="false">
+
+                                                    <span id="form_alerta_user" class="form_input_selected"
+                                                        style="">Usuario</span>
+                                                    <i class="bi bi-person-lines-fill"></i>
+                                                </label>
+
+                                                <ul class="dropdown-menu dropdown-menu-end">
+                                                    <div class="input-group input-group-sm input_search_user">
+                                                        <input type="text" class="form-control " id="input_search_user"
+                                                            placeholder="Buscar usuario">
+                                                    </div>
+                                                    <div id="user_list_seach">
+                                                        <li>
+                                                            <h6 class="dropdown-header">Nenhum usuário foi cadastrado.
+                                                            </h6>
+                                                        </li>
+
+
+                                                    </div>
+
+
+                                                </ul>
+                                            </div>
+
+
+                                            <div class="input-group mb-2">
+                                                <label class="input-group-text dropdown-toggle user_selected"
+                                                    data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                                                    aria-expanded="false">
+                                                    <span id="form_alerta_agenda_view" class=""
+                                                        style="width: 73px;">Dia</span>
+                                                    <i class="bi bi-calendar-day"></i>
+                                                </label>
+                                                <div class="dropdown-menu dropdown-menu-end">
+                                                    <div class="form-alert-data">
+                                                        <select class="form-select form_option_day"
+                                                            id="form_alerta_agenda_dia"
+                                                            aria-label="Default select example">
+                                                            <option value="" selected>Dia...</option>
+                                                            <option value="seg">Segunda</option>
+                                                            <option value="ter">Terça</option>
+                                                            <option value="qua">Quarta</option>
+                                                            <option value="qui">Quinta</option>
+                                                            <option value="sex">Sexta</option>
+                                                            <option value="sab">Sábado</option>
+                                                            <option value="dom">Domingo</option>
+                                                        </select>
+                                                        <input type="time" class="form-control form_option_time"
+                                                            id="form_alerta_agenda_hora" value="07:00"
+                                                            placeholder="Hora">
+                                                    </div>
+                                                </div>
+
+                                                <label class="input-group-text dropdown-toggle user_selected"
+                                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                                    <span id="form_alerta_tipo" class=""
+                                                        style="width: 74px; ">Alerta</span>
+                                                    <i class="bi bi-exclamation-triangle-fill"></i>
+                                                </label>
+
+                                                <ul class="dropdown-menu dropdown-menu-end">
+                                                    <li><a class="dropdown-item form_alerta_tipo_selected"
+                                                            data-type="treino" href="#">Alerta de Treino</a></li>
+                                                    <li><a class="dropdown-item form_alerta_tipo_selected"
+                                                            data-type="performance" href="#">Alerta de performance</a>
+                                                    </li>
+                                                    <li><a class="dropdown-item form_alerta_tipo_selected"
+                                                            data-type="motivacional" href="#">Alerta motivacional</a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="form-floating">
+                                                <textarea maxlength="120" class="form-control" id="form_alerta_texto"
+                                                    style="height: 100px"></textarea>
+                                                <label for="form_alerta_texto">Texto do alerta </label>
+                                                <p>Caracteres restantes: <span id="contador">80</span></p>
+                                            </div>
+                                            <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
+                                            <div class="btn-group" role="group" id="alerta-btn-group">
+                                                <button type="button" class="btn btn-secondary"
+                                                    id="excluirAlerta">Excluir</button>
+                                                <button type="button" class="btn bgg-primary"
+                                                    id="atualizarAlerta">Atualizar</button>
+                                                <button type="button" class="btn btn-secondary"
+                                                    id="cancelarAtualizacao">Cancelar</button>
+                                                <button type="button" class="btn bgg-primary" id="criarAlerta">Criar
+                                                    alerta</button>
+                                            </div>
+
+
+
+
+                                        </div>
+                                        <div class="right">
+                                            <h5 class="list-alerta-title">Alertas criados</h5>
+                                            <ol class="list-alertas list-group">
+                                                <li
+                                                    class="list-group-item d-flex justify-content-between align-items-start">
+                                                    <div class=" me-auto">
+
+                                                        <div class="item-header"><span
+                                                                class=" fw-bold text-truncate mr-2">Melquizedeque santos
+                                                                lobo</span> <span class="created">23/05</span> </div>
+                                                        <div class="item-footer">
+                                                            <div class="tag-grupo">
+                                                                <div class="tag tag-blue conectado"><span>Qua
+                                                                        07:00</span></div>
+                                                                <div class="tag tag-red "><span>Treino</span></div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="text-msg">Is simply dummy text of the printing and
+                                                            typesetting industry. Lorem Ipsum has been the industry's
+                                                        </div>
+
+                                                    </div>
+
+                                                </li>
+                                                <li
+                                                    class="list-group-item d-flex justify-content-between align-items-start">
+                                                    <div class=" me-auto">
+
+                                                        <div class="item-header"><span
+                                                                class=" fw-bold text-truncate">Melquizedeque santos
+                                                                lobo</span> <span class="created">23/05</span> </div>
+                                                        <div class="item-footer">
+                                                            <div class="tag-grupo">
+                                                                <div class="tag tag-blue conectado"><span>Qua
+                                                                        07:00</span></div>
+                                                                <div class="tag tag-red "><span>Treino</span></div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="text-msg">Is simply dummy text of the printing and
+                                                            typesetting industry. Lorem Ipsum has been the industry's
+                                                        </div>
+
+                                                    </div>
+
+                                                </li>
+                                                <li
+                                                    class="list-group-item d-flex justify-content-between align-items-start">
+                                                    <div class=" me-auto">
+
+                                                        <div class="item-header"><span
+                                                                class=" fw-bold text-truncate">Melquizedeque santos
+                                                                lobo</span> <span class="created">23/05</span> </div>
+                                                        <div class="item-footer">
+                                                            <div class="tag-grupo">
+                                                                <div class="tag tag-blue conectado"><span>Qua
+                                                                        07:00</span></div>
+                                                                <div class="tag tag-red "><span>Treino</span></div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="text-msg">Is simply dummy text of the printing and
+                                                            typesetting industry. Lorem Ipsum has been the industry's
+                                                        </div>
+
+                                                    </div>
+
+                                                </li>
+                                            </ol>
+
+                                        </div>
+
+                                    </div>
+
+
+                                </fieldset>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
                 <!-- modal para criar Aluno -->
                 <div class="modal fade" id="modalAluno" tabindex="-1" aria-labelledby="modalAlunoLabel"
                     aria-hidden="true">
