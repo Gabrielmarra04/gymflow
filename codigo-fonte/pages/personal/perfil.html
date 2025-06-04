@@ -147,14 +147,17 @@
                                 class="btn btn-secondary">Criar Alerta</button>
 
                             <div class="btn-group" role="group">
-                                <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"  aria-expanded="false">
+                                <button type="button" class="btn btn-secondary dropdown-toggle"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
                                     Banco de dados
                                 </button>
                                 <ul class="dropdown-menu">
-                                    <li id="dow_db_json"><a class="dropdown-item" href="#">Baixar backup em json</a></li>
+                                    <li id="dow_db_json"><a class="dropdown-item" href="#">Baixar backup em json</a>
+                                    </li>
                                     <input type="file" style="display: none;" id="input_db_json" accept=".json">
                                     <li id="up_db_json"><a class="dropdown-item" href="#">Subir backup em json</a></li>
-                                    <li id="clear_localstorage"><a class="dropdown-item" href="#">Limpar localStorage </a></li>
+                                    <li id="clear_localstorage"><a class="dropdown-item" href="#">Limpar localStorage
+                                        </a></li>
                                 </ul>
                             </div>
                         </div>
@@ -221,31 +224,26 @@
 
                                             <div class="input-group mb-2">
                                                 <label class="input-group-text dropdown-toggle user_selected"
-                                                    data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                                                    data-bs-toggle="dropdown" 
                                                     aria-expanded="false">
                                                     <span id="form_alerta_agenda_view" class=""
                                                         style="width: 73px;">Dia</span>
                                                     <i class="bi bi-calendar-day"></i>
                                                 </label>
-                                                <div class="dropdown-menu dropdown-menu-end">
+                                                <ul class="dropdown-menu dropdown-menu-end">
+
                                                     <div class="form-alert-data">
-                                                        <select class="form-select form_option_day"
-                                                            id="form_alerta_agenda_dia"
-                                                            aria-label="Default select example">
-                                                            <option value="" selected>Dia...</option>
-                                                            <option value="seg">Segunda</option>
-                                                            <option value="ter">Terça</option>
-                                                            <option value="qua">Quarta</option>
-                                                            <option value="qui">Quinta</option>
-                                                            <option value="sex">Sexta</option>
-                                                            <option value="sab">Sábado</option>
-                                                            <option value="dom">Domingo</option>
-                                                        </select>
-                                                        <input type="time" class="form-control form_option_time"
-                                                            id="form_alerta_agenda_hora" value="07:00"
-                                                            placeholder="Hora">
+
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="seg" href="#">Segunda</a></li>
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="ter" href="#">Terça</a></li>
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="qua" href="#">Quarta</a></li>
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="qui" href="#">Quinta</a></li>
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="sex" href="#">Sexta</a></li>
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="sab" href="#">Sábado</a></li>
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="dom" href="#">Domingo</a></li>  
+
                                                     </div>
-                                                </div>
+                                                </ul>
 
                                                 <label class="input-group-text dropdown-toggle user_selected"
                                                     data-bs-toggle="dropdown" aria-expanded="false">

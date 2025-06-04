@@ -145,15 +145,7 @@ body {
   text-align: start;
   color: #494949;
 }
-#modalCriarAlerta .form-alert-data {
-  padding: 0 5px;
-  height: 80px;
-  width: 136px;
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
+
 #modalCriarAlerta .input_search_user {
   padding: 3px 9px;
 }

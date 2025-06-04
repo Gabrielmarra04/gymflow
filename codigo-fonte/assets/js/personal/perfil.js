@@ -223,12 +223,9 @@ class CentralAlerta {
     this.user_id = ""
     this.alerta_type = ""
     this.agenda_dia = ""
-    this.agenda_hora = ""
 
-    this.diasSemana = {
-      'dom': 0, 'seg': 1, 'ter': 2, 'qua': 3,
-      'qui': 4, 'sex': 5, 'sab': 6
-    };
+
+
     this.init()
   }
   init() {
@@ -246,7 +243,6 @@ class CentralAlerta {
         const camposObrigatorios = [
           { nome: "Usuário", valor: this.user_id },
           { nome: "Dia da agenda", valor: this.agenda_dia },
-          { nome: "Hora da agenda", valor: this.agenda_hora },
           { nome: "Tipo de alerta", valor: this.alerta_type },
           { nome: "Texto do alerta", valor: form_alerta_texto.value }
         ];
@@ -261,11 +257,10 @@ class CentralAlerta {
         let alerta = {
           user_id: this.user_id,
           agenda_dia: this.agenda_dia,
-          agenda_hora: this.agenda_hora,
           tipo: this.alerta_type,
           texto: form_alerta_texto.value,
           created: new Date().toISOString(),
-          expireAt: this.calcularDataExpiracaoAgendado(this.agenda_dia, this.agenda_hora)
+          expireAt: this.calcularDataExpiracaoAgendado(this.agenda_dia)
         }
 
 
@@ -296,15 +291,21 @@ class CentralAlerta {
         this.alerta_id = alertaId;
         this.user_id = alerta.user_id;
         this.agenda_dia = alerta.agenda_dia;
-        this.agenda_hora = alerta.agenda_hora;
         this.alerta_type = alerta.tipo;
+        const diasSemana = {
+          dom: "Domingo",
+          seg: "Segunda",
+          ter: "Terça",
+          qua: "Quarta",
+          qui: "Quinta",
+          sex: "Sexta",
+          sab: "Sábado"
+        }
 
         document.querySelector("#form_alerta_user").innerText = user ? user.nome : "Usuário desconhecido";
-        document.querySelector("#form_alerta_agenda_dia").value = alerta.agenda_dia;
-        document.querySelector("#form_alerta_agenda_hora").value = alerta.agenda_hora;
         document.querySelector("#form_alerta_tipo").innerText = alerta.tipo.charAt(0).toUpperCase() + alerta.tipo.slice(1);
         document.querySelector("#form_alerta_texto").value = alerta.texto;
-        document.querySelector("#form_alerta_agenda_view").innerText = alerta.agenda_dia.charAt(0).toUpperCase() + alerta.agenda_dia.slice(1) + " " + alerta.agenda_hora;
+        document.querySelector("#form_alerta_agenda_view").innerText = diasSemana[alerta.agenda_dia].charAt(0).toUpperCase() + diasSemana[alerta.agenda_dia].slice(1)
 
         document.querySelector("#alerta-btn-group").classList.add("update");
 
@@ -334,15 +335,23 @@ class CentralAlerta {
         if (this.alerta_id != "") {
           let form_alerta_texto = document.querySelector("#form_alerta_texto")
 
-          if (this.user_id == "" || this.agenda_dia == "" || this.agenda_hora == "" || this.alerta_type == "" || form_alerta_texto.value == "") {
-            this.showErroForm("Preencha todos os campos obrigatórios.")
-            return
+          const camposObrigatorios = [
+            { nome: "Usuário", valor: this.user_id },
+            { nome: "Dia da agenda", valor: this.agenda_dia },
+            { nome: "Tipo de alerta", valor: this.alerta_type },
+            { nome: "Texto do alerta", valor: form_alerta_texto.value }
+          ];
+
+          for (const campo of camposObrigatorios) {
+            if (!campo.valor || campo.valor.trim() === "") {
+              this.showErroForm(`Preencha o campo obrigatório: ${campo.nome}.`);
+              return;
+            }
           }
 
           let alerta = {
             user_id: this.user_id,
             agenda_dia: this.agenda_dia,
-            agenda_hora: this.agenda_hora,
             tipo: this.alerta_type,
             texto: form_alerta_texto.value,
 
@@ -365,11 +374,13 @@ class CentralAlerta {
       }
       // *******************************
       // SELECIONAR DATA
-      let form_alerta_agenda_dia = e.target.closest("#form_alerta_agenda_dia")
+      let form_alerta_agenda_dia = e.target.closest(".form_alerta_agenda_dia")
       if (form_alerta_agenda_dia) {
-        this.agenda_dia = form_alerta_agenda_dia.value
-        this.agenda_hora = document.querySelector("#form_alerta_agenda_hora").value
-        this.showData()
+        this.agenda_dia = form_alerta_agenda_dia.getAttribute('value');
+        let view = document.querySelector("#form_alerta_agenda_view")
+        if (view) {
+          view.innerText = form_alerta_agenda_dia.textContent.charAt(0).toUpperCase() + form_alerta_agenda_dia.textContent.slice(1)
+        }
       }
 
 
@@ -403,11 +414,7 @@ class CentralAlerta {
         this.listusers(busca);
       });
     }
-    document.querySelector("#form_alerta_agenda_hora").addEventListener("change", (event) => {
-      this.agenda_hora = event.target.value
-      this.agenda_dia = document.querySelector("#form_alerta_agenda_dia").value
-      this.showData()
-    })
+
 
     this.listusers(); // Chama a função para listar os usuários ao carregar a página
     this.listAlertas()
@@ -415,63 +422,55 @@ class CentralAlerta {
 
 
   }
-  calcularDataExpiracaoAgendado(agenda_dia, agenda_hora) {
+  calcularDataExpiracaoAgendado(agenda_dia) {
+    const diasSemana = {
+      dom: 0,
+      seg: 1,
+      ter: 2,
+      qua: 3,
+      qui: 4,
+      sex: 5,
+      sab: 6
+    };
 
+    const agora = new Date();
+    const diaAtual = agora.getDay();
+    const diaAgendado = diasSemana[agenda_dia];
 
-    // Encontrar a próxima ocorrência do dia agendado
-    const hoje = new Date();
-    const diaAtualIndex = hoje.getDay();
-    const diaAgendadoIndex = this.diasSemana[agenda_dia];
+    let diasAteAgendamento = diaAgendado - diaAtual;
 
-    let diasAteProximaOcorrencia = diaAgendadoIndex - diaAtualIndex;
-    if (diasAteProximaOcorrencia < 0) {
-      diasAteProximaOcorrencia += 7; // Próxima semana
+    if (diasAteAgendamento < 0) {
+      diasAteAgendamento += 7; // próxima semana
     }
 
-    // Se é hoje, verificar se já passou da hora
-    if (diasAteProximaOcorrencia === 0) {
-      const [horaAgenda, minutoAgenda] = agenda_hora.split(':').map(Number);
-      const agora = new Date();
+    // Se for o mesmo dia da semana, continua como hoje
+    const dataAgendada = new Date(agora);
+    dataAgendada.setDate(agora.getDate() + diasAteAgendamento);
 
-      if (agora.getHours() > horaAgenda || (agora.getHours() === horaAgenda && agora.getMinutes() >= minutoAgenda)) {
-        // Já passou da hora hoje, próxima ocorrência é na próxima semana
-        diasAteProximaOcorrencia = 7;
-      }
-    }
+    // Expiração = 24h a partir da data e hora atual + deslocamento do dia agendado
+    const expiracao = new Date(dataAgendada.getTime() + 24 * 60 * 60 * 1000);
 
-    // Calcular data de expiração: dia agendado + dias de vida do alerta
-    const dataExpiracao = new Date();
-    dataExpiracao.setDate(dataExpiracao.getDate() + diasAteProximaOcorrencia + 1);
-    dataExpiracao.setHours(23, 59, 59, 999); // Final do dia
-
-    return dataExpiracao.toISOString();
+    return expiracao.toISOString();
   }
 
 
-  showData() {
-    let view = document.querySelector("#form_alerta_agenda_view")
-    if (view) {
-      view.innerText = this.agenda_dia.charAt(0).toUpperCase() + this.agenda_dia.slice(1) + " " + this.agenda_hora
-    }
-  }
+
   clearForm() {
     let form_alerta_user = document.querySelector("#form_alerta_user")
-    let form_alerta_agenda_dia = document.querySelector("#form_alerta_agenda_dia")
-    let form_alerta_agenda_hora = document.querySelector("#form_alerta_agenda_hora")
+
+
     let form_alerta_tipo = document.querySelector("#form_alerta_tipo")
     let form_alerta_texto = document.querySelector("#form_alerta_texto")
-    document.querySelector("#form_alerta_agenda_view").innerText = "Dia e Hora"
+    document.querySelector("#form_alerta_agenda_view").innerText = "Dia"
 
-    form_alerta_user.innerText = "Selecione o usuário"
-    form_alerta_agenda_dia.value = ""
-    form_alerta_agenda_hora.value = "07:00"
+    form_alerta_user.innerText = "Selecione o usuário"  
     form_alerta_tipo.innerText = "Tipo alerta"
     form_alerta_texto.value = ""
     this.alerta_id = "";
     this.user_id = ""
     this.alerta_type = ""
     this.agenda_dia = ""
-    this.agenda_hora = ""
+
     document.querySelector("#alerta-btn-group").classList.remove("update");
   }
 
@@ -505,7 +504,7 @@ class CentralAlerta {
                     </div>
                     <div class="item-footer">
                         <div class="tag-grupo">
-                            <div class="tag tag-blue conectado"><span>${alerta.agenda_dia} ${alerta.agenda_hora}</span></div>
+                            <div class="tag tag-blue conectado"><span>${alerta.agenda_dia}</span></div>
                             <div class="tag tag-red"><span>${alerta.tipo}</span></div>
                         </div>
                     </div>
