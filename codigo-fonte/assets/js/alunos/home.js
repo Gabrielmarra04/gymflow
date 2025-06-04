@@ -114,7 +114,7 @@ class PainelAlertasAluno {
             agenda_dia: diaAtual,
             agenda_hora: horaAtual,
             created: new Date().toISOString(),
-            expiresAt: this.calcularDataExpiracao('treino'), // Data de expiração
+            expireAt: this.calcularDataExpiracao('treino'), // Data de expiração
             lido: false
         };
 
@@ -145,7 +145,7 @@ class PainelAlertasAluno {
             titulo: 'Mensagem Motivacional',
             texto: mensagemAleatoria,
             created: new Date().toISOString(),
-            expiresAt: this.calcularDataExpiracao('motivacional'), // Data de expiração
+            expireAt: this.calcularDataExpiracao('motivacional'), // Data de expiração
             lido: false
         };
 
@@ -160,7 +160,7 @@ class PainelAlertasAluno {
             titulo: 'Atualização de Performance',
             texto: mensagem,
             created: new Date().toISOString(),
-            expiresAt: this.calcularDataExpiracao('performance'), // Data de expiração
+            expireAt: this.calcularDataExpiracao('performance'), // Data de expiração
             lido: false
         };
 
@@ -199,7 +199,7 @@ class PainelAlertasAluno {
             }
 
             // Se tem agendamento, verificar se deve ser exibido
-            if (alerta.agenda_dia && alerta.agenda_hora) {
+            if (alerta.agenda_dia) {
                 return this.deveExibirAlertaAgendado(alerta);
             }
 
@@ -216,42 +216,35 @@ class PainelAlertasAluno {
     // Verificar se um alerta agendado deve ser exibido agora
     deveExibirAlertaAgendado(alerta) {
         // Se não tem agendamento, exibe normalmente
-        if (!alerta.agenda_dia || !alerta.agenda_hora) {
+        if (!alerta.agenda_dia) {
             return true;
         }
 
         const diaAtual = this.obterDiaAtual();
-        const horaAtual = this.obterHoraAtual();
+     
 
         // Verificar se é o dia correto
         if (alerta.agenda_dia !== diaAtual) {
             return false;
         }
+        return true;
 
-        // Verificar se já passou da hora agendada
-        const [horaAgenda, minutoAgenda] = alerta.agenda_hora.split(':').map(Number);
-        const [horaAtualNum, minutoAtualNum] = horaAtual.split(':').map(Number);
-
-        const minutosAgenda = horaAgenda * 60 + minutoAgenda;
-        const minutosAtuais = horaAtualNum * 60 + minutoAtualNum;
-
-        return minutosAtuais >= minutosAgenda;
     }
 
     // Verificar se alerta agendado está expirado
     alertaAgendadoExpirado(alerta) {
-        if (!alerta.agenda_dia || !alerta.agenda_hora) {
+        if (!alerta.agenda_dia) {
             // Para alertas sem agendamento, usar verificação normal
             return this.alertaExpirado(alerta);
         }
 
         // Para alertas agendados, verificar se já passou do período de vida após o dia agendado
-        if (!alerta.expiresAt) {
+        if (!alerta.expireAt) {
             return false;
         }
 
         const agora = new Date();
-        const dataExpiracao = new Date(alerta.expiresAt);
+        const dataExpiracao = new Date(alerta.expireAt);
         return agora > dataExpiracao;
     }
 
@@ -369,12 +362,12 @@ class PainelAlertasAluno {
 
     // Verificar se um alerta está expirado
     alertaExpirado(alerta) {
-        if (!alerta.expiresAt) {
+        if (!alerta.expireAt) {
             return false; // Se não tem data de expiração, não expira
         }
 
         const agora = new Date();
-        const dataExpiracao = new Date(alerta.expiresAt);
+        const dataExpiracao = new Date(alerta.expireAt);
         return agora > dataExpiracao;
     }
 
@@ -395,6 +388,7 @@ class PainelAlertasAluno {
             // Atualizar a renderização se houver alertas removidos
             this.renderizarAlertas();
         }
+        console.log(`Total de alertas expirados removidos: ${removidos}`);
 
         return removidos;
     }
