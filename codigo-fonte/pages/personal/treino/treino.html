@@ -129,10 +129,35 @@
                     </div>
                 </div>
                 <div class="extended-header-content">
-                    <a class="tema-botao" href="./nova-ficha.html">Nova Ficha</a>
-                </div>
+    <a class="tema-botao" href="./nova-ficha.html">Nova Ficha</a>
+    <button class="tema-botao ms-2" id="btnVerSolicitacoesProfessor">Solicitações</button>
+</div>
             </header>
             <main class="root_body">
+                
+                <!-- Modal para Solicitações (Professor) -->
+<div class="modal fade" id="modalSolicitacoesProfessor" tabindex="-1" aria-labelledby="modalSolicitacoesProfessorLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalSolicitacoesProfessorLabel">Solicitações dos Alunos</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <div id="listaSolicitacoesProfessor">
+          <div class="d-flex justify-content-center">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Carregando...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 
 

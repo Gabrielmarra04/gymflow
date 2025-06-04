@@ -769,11 +769,117 @@ try {
     console.error("Erro ao listar fichas:", error); // Exibe o erro no console
 
 }
-
-
-
-
-
+// Botão para visualizar solicitações (professor)
+document.addEventListener('DOMContentLoaded', function() {
+  const btnVerSolicitacoesProfessor = document.getElementById('btnVerSolicitacoesProfessor');
+  
+  if (btnVerSolicitacoesProfessor) {
+    btnVerSolicitacoesProfessor.addEventListener('click', function() {
+      const modalElement = document.getElementById('modalSolicitacoesProfessor');
+      if (!modalElement) {
+        console.error('Modal não encontrado no DOM');
+        return;
+      }
+      
+      const modal = new bootstrap.Modal(modalElement);
+      const listaSolicitacoes = document.getElementById('listaSolicitacoesProfessor');
+      
+      // Mostrar spinner de carregamento
+      listaSolicitacoes.innerHTML = `
+        <div class="d-flex justify-content-center">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Carregando...</span>
+          </div>
+        </div>
+      `;
+      
+      // Abrir o modal
+      modal.show();
+      
+      // Obter todas as solicitações do localStorage
+      const todasSolicitacoes = JSON.parse(localStorage.getItem('solicitacoes')) || [];
+      
+      // Ordenar por data (mais recente primeiro)
+      todasSolicitacoes.sort((a, b) => new Date(b.dataSolicitacao) - new Date(a.dataSolicitacao));
+      
+      // Renderizar lista
+      if (todasSolicitacoes.length === 0) {
+        listaSolicitacoes.innerHTML = '<div class="alert alert-info">Nenhuma solicitação encontrada</div>';
+      } else {
+        let html = '<div class="list-group">';
+        
+        todasSolicitacoes.forEach(solicitacao => {
+          const data = new Date(solicitacao.dataSolicitacao).toLocaleDateString('pt-BR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+          
+          html += `
+            <div class="list-group-item">
+              <div class="d-flex w-100 justify-content-between">
+                <h6 class="mb-1">Aluno: ${solicitacao.alunoNome}</h6>
+                <small>${data}</small>
+              </div>
+              <p class="mb-1">Foco: ${solicitacao.foco}</p>
+              <p class="mb-1">Status: <span class="badge ${solicitacao.status === 'Aprovada' ? 'bg-success' : 'bg-warning'}">${solicitacao.status || 'Pendente'}</span></p>
+              <div class="d-flex justify-content-end mt-2">
+                ${solicitacao.status === 'Pendente' ? 
+                  `<button class="btn btn-sm btn-success me-2 aprovar-solicitacao" data-id="${solicitacao.id}">Aprovar</button>` : 
+                  ''}
+                <button class="btn btn-sm btn-danger excluir-solicitacao" data-id="${solicitacao.id}">Excluir</button>
+              </div>
+            </div>
+          `;
+        });
+        
+        html += '</div>';
+        listaSolicitacoes.innerHTML = html;
+        
+        // Adicionar eventos aos botões
+        document.querySelectorAll('.aprovar-solicitacao').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            const solicitacoes = JSON.parse(localStorage.getItem('solicitacoes')) || [];
+            const index = solicitacoes.findIndex(s => s.id === id);
+            
+            if (index !== -1) {
+              solicitacoes[index].status = 'Aprovada';
+              localStorage.setItem('solicitacoes', JSON.stringify(solicitacoes));
+              Toast.show("Solicitação aprovada com sucesso!", 2000);
+              setTimeout(() => {
+                this.closest('.list-group-item').querySelector('.badge').className = 'badge bg-success';
+                this.closest('.list-group-item').querySelector('.badge').textContent = 'Aprovada';
+                this.remove();
+              }, 2000);
+            }
+          });
+        });
+        
+        document.querySelectorAll('.excluir-solicitacao').forEach(btn => {
+          btn.addEventListener('click', function() {
+            if (confirm("Tem certeza que deseja excluir esta solicitação?")) {
+              const id = this.getAttribute('data-id');
+              const solicitacoes = JSON.parse(localStorage.getItem('solicitacoes')) || [];
+              const novasSolicitacoes = solicitacoes.filter(s => s.id !== id);
+              
+              localStorage.setItem('solicitacoes', JSON.stringify(novasSolicitacoes));
+              Toast.show("Solicitação excluída com sucesso!", 2000);
+              setTimeout(() => {
+                this.closest('.list-group-item').remove();
+                if (novasSolicitacoes.length === 0) {
+                  listaSolicitacoes.innerHTML = '<div class="alert alert-info">Nenhuma solicitação encontrada</div>';
+                }
+              }, 2000);
+            }
+          });
+        });
+      }
+    });
+  }
+});
 
 /*
 function showListaExerciciosFicha() {
