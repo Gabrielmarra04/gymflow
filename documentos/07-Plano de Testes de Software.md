@@ -36,7 +36,7 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir.
 | Critérios de êxito | O teste será considerado aprovado se for possível criar, atualizar, excluir e listar alertas personalizados corretamente no painel do personal trainer, e se os alertas forem exibidos corretamente no painel do aluno, sem erros ou falhas durante o processo.  |
 | Responsável pela elaborar do caso de Teste | Melquizedeque Santos Lobo |
 
-|Caso de Teste    | CT-04 Verificar alteração de temas |
+|Caso de Teste    | CT-05 Verificar alteração de temas |
 |:---|:---|
 | Requisitos Associados | RNF-07 |
 | Objetivo do Teste | Verificar a mudança de temas entre claro e escuro |
