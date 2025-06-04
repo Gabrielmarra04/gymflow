@@ -170,7 +170,7 @@
                                                 <div class="row">
                                                     <div class="col">
 
-                                                        <div class="mb-3">
+                                                        <div class="mb-2">
                                                             <label for="exampleFormControlInput1"
                                                                 class="form-label">Nome do
                                                                 exercício</label>
@@ -178,7 +178,7 @@
                                                                 id="form_name_exercicio" placeholder="Ex: Supino">
                                                         </div>
 
-                                                        <div class="mb-3">
+                                                        <div class="">
                                                             <label for="exampleFormControlInput1"
                                                                 class="form-label">Grupo muscular</label>
                                                             <input type="text" class="form-control" id="form_name_grupo"
@@ -191,28 +191,15 @@
                                                     </div>
                                                     <div class="col">
 
-                                                        <div class="select-img mb-3">
+                                                        <div class="select-img">
                                                             <label for="exampleFormControlInput1"
                                                                 class="form-label">Imagem do exercício</label>
-
-                                                            <div class="dropdown">
-                                                                <div class="img-view dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-
-                                                                </div>
-                                                                <ul class="dropdown-menu">
-                                                                    <div class="selected-img">
-                                                                        <div class="input-group input-group-sm">
-                                                                            <input type="text" class="form-control " id="form_img_exercicio"  placeholder="URL da imagem do exercício">
-                                                                        </div>
-                                                                        <button type="button"
-                                                                            class="btn btn-secondary btn-sm mb-1"
-                                                                            id="btn_add_img_exercicio">Definir</button>
-                                                                             <button type="button"
-                                                                            class="btn btn-secondary btn-sm"
-                                                                            id="btn_remove_img_exercicio">Remover</button>
-                                                                    </div>
-                                                                </ul>
+                                                            <div class="d-flex flex-row align-items-center">
+                                                                <div class="img-view flex-shrink-0"> </div>
+                                                                <p class=" flex-grow-1 m-2 text-img-view">Uma imagem será exibida após
+                                                                    inserir uma URL válida no campo "URL da imagem"</p>
                                                             </div>
+
 
 
 
@@ -221,8 +208,17 @@
 
                                                     </div>
                                                 </div>
+                                                <div class="row">
+                                                    <div class="mb-2">
+                                                        <label for="form_img_exercicio" class="form-label">URL da
+                                                            imagem</label>
+                                                        <input type="text" class="form-control " id="form_img_exercicio"
+                                                            placeholder="URL da imagem do exercício">
+                                                    </div>
+                                                </div>
 
-                                                <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
+                                                <span class="form-text-erro" id="emptyInput">Campos obrigatórios não
+                                                    preenchidos.</span>
                                                 <div class="modal-footer">
                                                     <button type="button" class="tema-botao-segundario"
                                                         data-bs-dismiss="modal">Cancelar</button>

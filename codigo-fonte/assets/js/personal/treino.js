@@ -18,6 +18,7 @@ try {
                 this.formNameExercicioElement = this.novoExercicioModalElement.querySelector("#form_name_exercicio");
                 this.formNameGrupoElement = this.novoExercicioModalElement.querySelector("#form_name_grupo");
                 this.formUrlImageElement = this.novoExercicioModalElement.querySelector("#form_img_exercicio");
+                this.errorTextNovoExercicio = this.novoExercicioModalElement.querySelector('#emptyInput');
             } else {
                 console.warn("Modal de Novo Exercício não encontrado. Algumas funcionalidades podem não funcionar.");
             }
@@ -50,19 +51,7 @@ try {
                     const exercicioId = addButtonToFicha.getAttribute('data-id');
                     this.handleAddExercicioToFicha(exercicioId);
                 }
-                // botão para definir imgemagem do exercício
-                const setImageButton = target.closest('#btn_add_img_exercicio');
-                if (setImageButton) {
-                    this.handleSetImagemExercicio();
-                }
-                const removeImegemButton = target.closest('#btn_remove_img_exercicio');
-                if (removeImegemButton) {
-                    document.querySelector(".img-view").innerHTML = ""; // Limpa a visualização da imagem
-                    document.querySelector("#form_img_exercicio").value = ""; // Limpa o campo de URL
-                    document.querySelector("#form_img_exercicio").disabled = false; // Reabilita o campo de URL
-                    document.querySelector("#btn_add_img_exercicio").disabled = false; // Reabilita o botão de adicionar imagem
-                    Toast.show("Imagem removida com sucesso!", 2000);
-                }
+             
             });
 
             // Listener para o campo de busca exercícios
@@ -72,23 +61,36 @@ try {
                     this.showListaExercicios(searchTerm);
                 });
             }
+
+            // Novo: Listener para o input de imagem
+            if (this.formUrlImageElement) {
+                this.formUrlImageElement.addEventListener('input', () => {
+                    const url = this.formUrlImageElement.value.trim();
+                    if (url !== "") {
+                        this.formUrlImageElement.disabled = true; // Bloqueia o input
+                        this.handleSetImagemExercicio(() => {
+                            this.formUrlImageElement.disabled = false; // Libera após carregar
+                        });
+                    }
+                });
+            }
         }
 
-        handleSetImagemExercicio() {
+        handleSetImagemExercicio(callback) {
             const imagemUrl = document.querySelector("#form_img_exercicio").value.trim();
             if (imagemUrl === "") {
                 Toast.show("Por favor, insira uma URL de imagem.", 2000);
+                if (callback) callback();
                 return;
             } else {
                 if (!this.isUrlImagemValida(imagemUrl)) {
                     Toast.show("URL de imagem inválida. Por favor, insira uma URL válida.", 2000);
                     document.querySelector("#form_img_exercicio").value = ""; // Limpa o campo de URL
-                    document.querySelector(".img-view").innerHTML = ""
+                    document.querySelector(".img-view").innerHTML = "";
+                    if (callback) callback();
                     return;
                 } else {
                     let imagemContainer = document.querySelector(".img-view");
-
-                    // Mostrar loading enquanto a imagem carrega
                     imagemContainer.innerHTML = `
                         <div class="loading-img">
                            <div class="spinner-border text-info" role="status">
@@ -96,25 +98,17 @@ try {
                             </div> 
                         </div>
                     `;
-
-                    // Criar elemento de imagem
                     const img = new Image();
-
-                    // Evento quando a imagem carrega com sucesso
-                    img.onload = function () {
+                    img.onload = () => {
                         imagemContainer.innerHTML = `<img src="${imagemUrl}" alt="Imagem do Exercício" class="img-fluid">`;
-                        document.querySelector("#form_img_exercicio").disabled = true; // Desabilita o campo de URL após o carregamento
-                        document.querySelector("#btn_add_img_exercicio").disabled = true; // Desabilita o botão de adicionar imagem
                         Toast.show("Imagem carregada com sucesso!", 2000);
+                        if (callback) callback();
                     };
-
-                    // Evento quando há erro no carregamento
-                    img.onerror = function () {
+                    img.onerror = () => {
                         imagemContainer.innerHTML = "";
                         Toast.show("Erro ao carregar a imagem. Verifique a URL.", 3000);
+                        if (callback) callback();
                     };
-
-                    // Iniciar o carregamento da imagem
                     img.src = imagemUrl;
                 }
             }
@@ -913,11 +907,9 @@ function showListaExerciciosFicha() {
 
 }
 showListaExerciciosFicha(); // Chama a função para exibir a lista de exercícios ao carregar a página
-*/
 
 
 
-/*
 
 
 
