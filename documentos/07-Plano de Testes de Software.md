@@ -40,7 +40,7 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir.
 |:---|:---|
 | Requisitos Associados | RNF-07 |
 | Objetivo do Teste | Verificar a mudança de temas entre claro e escuro |
-| Passos | 1. Logar no sistema  <br> 2.Clicar no botão "Tema" <br> 3.Fazer logout no sistema <br> 4.Logar no sistema <br> 5.Verificar se a preferência de tema foi salva|
+| Passos | 1. Logar no sistema  <br> 2. Clicar no botão "Tema" <br> 3. Fazer logout no sistema <br> 4. Logar no sistema <br> 5. Verificar se a preferência de tema foi salva|
 | Critérios de êxito | O teste será considerado aprovado se for possível alterar o tema do sistema e a preferência do usuário fique salva no LocalStorage após logout|
 | Responsável pela elaborar do caso de Teste | Anna Clara Miguel Leocádio |
 
