@@ -43,11 +43,17 @@ https://github.com/user-attachments/assets/738286ae-2bf2-4cb1-8adf-94822bca82de
 
 |Caso de Teste    | CT-6 - Verificar CRUD de Vídeos|
 |:---|:---|
-| Resultados obtidos | Todos os passos foram executados com sucesso, layout é instuitivo permitindo com que o usuario consiga utiliza-lo sem problemas. |
+| Resultados obtidos | Todos os passos foram executados com sucesso, layout é instuitivo permitindo com que o usuário consiga utiliza-lo sem problemas. |
 | Responsável pela execução do caso de Teste | Arthur Pádua de Carvalho |
 
 https://github.com/user-attachments/assets/7e9c7f22-5ce8-4c12-963c-fb9e9348ffa3
 
+|Caso de Teste    | CT-7 - Verificar CRUD de Solicitaçoes|
+|:---|:---|
+| Resultados obtidos | Todos os passos foram executados sem apresentar erros relacionados a usabilidade ou armazenamento de informações|
+| Responsável pela execução do caso de Teste | Anna Clara Miguel Leocádio|
+
+https://github.com/user-attachments/assets/a757e34a-9ea2-4213-8556-1397cc99d98f
 
 
 Os resultados dos testes funcionais realizados na aplicação são descritos a seguir. [Utilize a estrutura abaixo para cada caso de teste executado]
