@@ -60,6 +60,15 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir.
 | Critérios de êxito | O teste será considerado aprovado se for possível ao Aluno solicitar uma nova ficha e ao Professor Aprova e Excluir fichas solicitadas|
 | Responsável pela elaborar do caso de Teste | Arthur Pádua de Carvalho |
 
+|Caso de Teste    | CT-08 Verificar CRUD de Fichas |
+|:---|:---|
+| Requisitos Associados |RF-06|
+| Objetivo do Teste | Verificar a criaçao da ficha |
+| Passos | 1. Logar no sistema como professor <br> 2. Clicar na no icone de treino na barra lateral <br> 3. Clicar no botão "Nova Ficha" <br> 4.Crie um exercicio e o adicione aperando "+" <br> 5. Clicar no botao para colocar um nome na ficha e nomea-la <br> 6. Clicar no botao ao lado "Dias" e selecionar os dias <br> 7. Clique no botao ao lado "Usuario" e selecione um usuario para anexar a ficha <br> 8. Clique em salvar ficha <br> 9. Clique no botao de Logout <br> 10. Logue no sistema como professor <br> 11. Veja se a ficha criada se encotra presente no menu de treinos |
+| Critérios de êxito | O teste será considerado aprovado se for possível ao Professor criar a ficha ao aluno.|
+| Responsável pela elaborar do caso de Teste | Arthur Pádua de Carvalho |
+
+
  
 > **Links Úteis**:
 > - [IBM - Criação e Geração de Planos de Teste](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
