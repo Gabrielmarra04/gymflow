@@ -106,6 +106,7 @@ try {
                     };
                     img.onerror = () => {
                         imagemContainer.innerHTML = "";
+                        document.querySelector("#form_img_exercicio").value = ""; // Limpa o campo de URL
                         Toast.show("Erro ao carregar a imagem. Verifique a URL.", 3000);
                         if (callback) callback();
                     };
@@ -225,6 +226,8 @@ try {
 
             this.formNameExercicioElement.value = "";
             this.formNameGrupoElement.value = "";
+            this.formUrlImageElement.value = "";
+            document.querySelector(".img-view").innerHTML = "";
             Toast.show("Exercício salvo com sucesso!", 3000);
 
             // Fecha o modal
