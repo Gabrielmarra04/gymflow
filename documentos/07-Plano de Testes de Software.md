@@ -52,6 +52,14 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir.
 | Critérios de êxito | O teste será considerado aprovado se for possível adicionar um vídeo via URL, fazer com que ele fique salvo no LocalStorage mesmo após logout do usuário e permitir que ele seja apagado|
 | Responsável pela elaborar do caso de Teste | Anna Clara Miguel Leocádio |
 
+|Caso de Teste    | CT-07 Verificar CRUD de Solicitaçoes |
+|:---|:---|
+| Requisitos Associados |RF-13|
+| Objetivo do Teste | Verificar a criaçao de uma solicitaçao de nova ficha por parte do aluno e visualizaçao desta solicitaçao como Professor|
+| Passos | 1. Logar no sistema como aluno <br> 2. Clicar na no icone de treino na barra lateral <br> 3. Clicar no botão "Solicitar Nova Ficha" <br> 4.Selecionar a categoria a ser solicitada <br> 5. Clicar no botão "Confirmar" 6. Clicar no botao ao lado "Ver minhas solicitaçoes" e verificar se a solicitaçao se encontra presente <br> 7. Realizar logout no sistema  <br> 8. Logar no sistema como Professor <br> 9.Clicar na no icone de treino na barra lateral <br> 10. Clicar no botao de "Solicitaçoes" <br> 11. Veja se a solciitaçoes feitas como aluno se encontram presentes. <br> 12. Aprove a solicitaçao, e a exclua <br> 13. Verifique se foi a solicitaçao foi Aprovada e Excluida |
+| Critérios de êxito | O teste será considerado aprovado se for possível ao Aluno solicitar uma nova ficha e ao Professor Aprova e Excluir fichas solicitadas|
+| Responsável pela elaborar do caso de Teste | Arthur Pádua de Carvalho |
+
  
 > **Links Úteis**:
 > - [IBM - Criação e Geração de Planos de Teste](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
