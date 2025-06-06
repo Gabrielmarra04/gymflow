@@ -29,6 +29,15 @@ https://github.com/user-attachments/assets/5136ce13-f102-4e07-b007-07e37fd91bbf
 
 https://github.com/user-attachments/assets/3b73612e-a14e-4617-8cc4-604b27c20b3a
 
+|Caso de Teste    | CT-04 - Verificar CRUD do Central de Alertas |
+|:---|:---|
+| Resultados obtidos | Teste realizado com Sucesso! Foi possivel realizar cadastros dos 3 tipos de Alertas, sendo exibido corretamente para o Aluno vinculado de acordo com a data cadastrada. Sendo possível editar e excluir corretamente o cadastro dos Alertas. |
+| Responsável pela execução do caso de Teste | Gabriel Marra| 
+
+
+https://github.com/user-attachments/assets/738286ae-2bf2-4cb1-8adf-94822bca82de
+
+
 
 Os resultados dos testes funcionais realizados na aplicação são descritos a seguir. [Utilize a estrutura abaixo para cada caso de teste executado]
 |Caso de Teste    | CT-X - Título Caso de Teste |
