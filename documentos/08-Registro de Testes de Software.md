@@ -19,6 +19,16 @@ Relatório com as evidências dos testes de software realizados na aplicação p
 ![teste-cadastro-personal](https://github.com/user-attachments/assets/cdb8e71e-7129-4ff5-a782-52786eeed3de)
 
 
+|Caso de Teste    | CT-03 - Verificar CRUD de exercícios |
+|:---|:---|
+| Resultados obtidos | Encontrado apenas 1 Bug, quando vou adicionar um novo exercício, está sendo exibido a URL e imagem do item cadastrado anteriormente, o esperado é que ao adicionar um novo exercício, seja exibido todos os campos sem dados iniciais. <br> De resto teste realizado com sucesso, sendo possível cadastrar corretamente o exercício, adiciona-ló a ficha, editar os dados como Séries, Carga e Descanso e excluir da ficha caso necessário.  |
+| Responsável pela execução do caso de Teste | Gabriel Marra| 
+
+
+https://github.com/user-attachments/assets/5136ce13-f102-4e07-b007-07e37fd91bbf
+
+https://github.com/user-attachments/assets/3b73612e-a14e-4617-8cc4-604b27c20b3a
+
 
 Os resultados dos testes funcionais realizados na aplicação são descritos a seguir. [Utilize a estrutura abaixo para cada caso de teste executado]
 |Caso de Teste    | CT-X - Título Caso de Teste |
