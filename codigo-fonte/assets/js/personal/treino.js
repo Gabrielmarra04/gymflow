@@ -226,8 +226,10 @@ try {
 
             this.formNameExercicioElement.value = "";
             this.formNameGrupoElement.value = "";
-            this.formUrlImageElement.value = "";
+            // *** Correção de bug identificado por Gabriel no Caso de Teste | CT-03 #30 commit de00be7  ****
+            this.formUrlImageElement.value = ""; 
             document.querySelector(".img-view").innerHTML = "";
+            /*  **********************   */
             Toast.show("Exercício salvo com sucesso!", 3000);
 
             // Fecha o modal
