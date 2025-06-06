@@ -136,9 +136,10 @@
                     <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
 
                         <div class="btn-group me-2" role="group" aria-label="Second group">
-                            <button type="button" class="btn bgg-primary" data-bs-toggle="modal"
+                            <button type="button" class="btn bgg-primary" id="btnAddAluno" data-bs-toggle="modal"
                                 data-bs-target="#modalAluno">Cadastrar Aluno</button>
-                            <button type="button" class="btn bgg-primary" onclick="abrirModalPersonal()">Cadastrar
+                            <button type="button" class="btn bgg-primary" id="btnAddPersonal"
+                                onclick="abrirModalPersonal()">Cadastrar
                                 Personal</button>
 
                         </div>
@@ -224,8 +225,7 @@
 
                                             <div class="input-group mb-2">
                                                 <label class="input-group-text dropdown-toggle user_selected"
-                                                    data-bs-toggle="dropdown" 
-                                                    aria-expanded="false">
+                                                    data-bs-toggle="dropdown" aria-expanded="false">
                                                     <span id="form_alerta_agenda_view" class=""
                                                         style="width: 73px;">Dia</span>
                                                     <i class="bi bi-calendar-day"></i>
@@ -234,13 +234,20 @@
 
                                                     <div class="form-alert-data">
 
-                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="seg" href="#">Segunda</a></li>
-                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="ter" href="#">Terça</a></li>
-                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="qua" href="#">Quarta</a></li>
-                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="qui" href="#">Quinta</a></li>
-                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="sex" href="#">Sexta</a></li>
-                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="sab" href="#">Sábado</a></li>
-                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="dom" href="#">Domingo</a></li>  
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="seg"
+                                                                href="#">Segunda</a></li>
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="ter"
+                                                                href="#">Terça</a></li>
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="qua"
+                                                                href="#">Quarta</a></li>
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="qui"
+                                                                href="#">Quinta</a></li>
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="sex"
+                                                                href="#">Sexta</a></li>
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="sab"
+                                                                href="#">Sábado</a></li>
+                                                        <li><a class="dropdown-item form_alerta_agenda_dia" value="dom"
+                                                                href="#">Domingo</a></li>
 
                                                     </div>
                                                 </ul>
