@@ -24,10 +24,30 @@ Relatório com as evidências dos testes de software realizados na aplicação p
 | Resultados obtidos | Encontrado apenas 1 Bug, quando vou adicionar um novo exercício, está sendo exibido a URL e imagem do item cadastrado anteriormente, o esperado é que ao adicionar um novo exercício, seja exibido todos os campos sem dados iniciais. <br> De resto teste realizado com sucesso, sendo possível cadastrar corretamente o exercício, adiciona-ló a ficha, editar os dados como Séries, Carga e Descanso e excluir da ficha caso necessário.  |
 | Responsável pela execução do caso de Teste | Gabriel Marra| 
 
+Observação: Bug já corrigido no seguinte Commit - <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/commit/de00be74469432b8ae7e0297c8dd86caecde6bb3">de00be7</a>
+
 
 https://github.com/user-attachments/assets/5136ce13-f102-4e07-b007-07e37fd91bbf
 
 https://github.com/user-attachments/assets/3b73612e-a14e-4617-8cc4-604b27c20b3a
+
+|Caso de Teste    | CT-04 - Verificar CRUD do Central de Alertas |
+|:---|:---|
+| Resultados obtidos | Teste realizado com Sucesso! Foi possivel realizar cadastros dos 3 tipos de Alertas, sendo exibido corretamente para o Aluno vinculado de acordo com a data cadastrada. Sendo possível editar e excluir corretamente o cadastro dos Alertas. |
+| Responsável pela execução do caso de Teste | Gabriel Marra| 
+
+
+https://github.com/user-attachments/assets/738286ae-2bf2-4cb1-8adf-94822bca82de
+
+
+
+|Caso de Teste    | CT-6 - Verificar CRUD de Vídeos|
+|:---|:---|
+| Resultados obtidos | Todos os passos foram executados com sucesso, layout é instuitivo permitindo com que o usuario consiga utiliza-lo sem problemas. |
+| Responsável pela execução do caso de Teste | Arthur Pádua de Carvalho |
+
+https://github.com/user-attachments/assets/7e9c7f22-5ce8-4c12-963c-fb9e9348ffa3
+
 
 
 Os resultados dos testes funcionais realizados na aplicação são descritos a seguir. [Utilize a estrutura abaixo para cada caso de teste executado]

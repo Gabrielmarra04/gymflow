@@ -32,7 +32,7 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir.
 |:---|:---|
 | Requisitos Associados | RF-09 |
 | Objetivo do Teste | Verificar a criação, atualização, exclusão e listagem de alertas personalizados pelo painel do personal trainer. Também verificar os alertas notificados no painel do aluno. |
-| Passos | 1. Logar no sistema com login administrativo  <br> 2. Acessar tela de perfil de usuários <br> 3. Clicar no botão "Criar Alerta" no canto superior direito <br> 4. Cadastrar um novo alerta <br> 5. Verificar se o alerta é exibido na listagem   <br> 6. Verificar a modificação do alerta clicando em um dos alertas da lista. <br> 7. Verificar a **atualização** do alerta clicando no botão de "atualizar que está destacado na cor laranja. <br> 8. Verifique a **exclusão** de um alerta clicando em um dos alertas da lista e, em seguida, clique no botão de excluir, que fica ao lado do botão de atualizar. <br> 9. Verifique se os alertas personalizados e os alertas automáticos do sistema estão aparecendo no painel do aluno. |
+| Passos | 1. Logar no sistema com login administrativo  <br> 2. Acessar tela de perfil de usuários <br> 3. Clicar no botão "Criar Alerta" no canto superior direito <br> 4. Cadastrar um novo alerta <br> 5. Verificar se o alerta é exibido na listagem <br> 6. Verificar a modificação do alerta clicando em um dos alertas da lista. <br> 7. Verificar a **atualização** do alerta clicando no botão de "atualizar que está destacado na cor laranja. <br> 8. Verifique a **exclusão** de um alerta clicando em um dos alertas da lista e, em seguida, clique no botão de excluir, que fica ao lado do botão de atualizar. <br> 9. Verifique se os alertas personalizados e os alertas automáticos do sistema estão aparecendo no painel do aluno. |
 | Critérios de êxito | O teste será considerado aprovado se for possível criar, atualizar, excluir e listar alertas personalizados corretamente no painel do personal trainer, e se os alertas forem exibidos corretamente no painel do aluno, sem erros ou falhas durante o processo.  |
 | Responsável pela elaborar do caso de Teste | Melquizedeque Santos Lobo |
 
@@ -51,6 +51,14 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir.
 | Passos | 1. Logar no sistema  <br> 2. Clicar na no icone de vídeo na barra lateral <br> 3. Clicar no botão "Adicionar vídeo" <br> 4.Adicionar nome e a URL do vídeo <br> 5. Clicar no botão "salvar vídeo" 6. Realizar logout no Sistema <br> 7. Logar no sistema novamente <br> 8. Verificar se o vídeo adicionado permaneceu salvo <br> 9.Clicar no botão "Remover" <br> 10. Verificar se o vídeo foi removido|
 | Critérios de êxito | O teste será considerado aprovado se for possível adicionar um vídeo via URL, fazer com que ele fique salvo no LocalStorage mesmo após logout do usuário e permitir que ele seja apagado|
 | Responsável pela elaborar do caso de Teste | Anna Clara Miguel Leocádio |
+
+|Caso de Teste    | CT-07 Verificar CRUD de Solicitaçoes |
+|:---|:---|
+| Requisitos Associados |RF-13|
+| Objetivo do Teste | Verificar a criaçao de uma solicitaçao de nova ficha por parte do aluno e visualizaçao desta solicitaçao como Professor|
+| Passos | 1. Logar no sistema como aluno <br> 2. Clicar na no icone de treino na barra lateral <br> 3. Clicar no botão "Solicitar Nova Ficha" <br> 4.Selecionar a categoria a ser solicitada <br> 5. Clicar no botão "Confirmar" <br> 6. Clicar no botao ao lado "Ver minhas solicitaçoes" e verificar se a solicitaçao se encontra presente <br> 7. Realizar logout no sistema  <br> 8. Logar no sistema como Professor <br> 9.Clicar na no icone de treino na barra lateral <br> 10. Clicar no botao de "Solicitaçoes" <br> 11. Veja se a solciitaçoes feitas como aluno se encontram presentes. <br> 12. Aprove a solicitaçao, e a exclua <br> 13. Verifique se foi a solicitaçao foi Aprovada e Excluida |
+| Critérios de êxito | O teste será considerado aprovado se for possível ao Aluno solicitar uma nova ficha e ao Professor Aprova e Excluir fichas solicitadas|
+| Responsável pela elaborar do caso de Teste | Arthur Pádua de Carvalho |
 
  
 > **Links Úteis**:

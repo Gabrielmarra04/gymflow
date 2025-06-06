@@ -106,6 +106,7 @@ try {
                     };
                     img.onerror = () => {
                         imagemContainer.innerHTML = "";
+                        document.querySelector("#form_img_exercicio").value = ""; // Limpa o campo de URL
                         Toast.show("Erro ao carregar a imagem. Verifique a URL.", 3000);
                         if (callback) callback();
                     };
@@ -225,6 +226,10 @@ try {
 
             this.formNameExercicioElement.value = "";
             this.formNameGrupoElement.value = "";
+            // *** Correção de bug identificado por Gabriel no Caso de Teste | CT-03 #30 commit de00be7  ****
+            this.formUrlImageElement.value = ""; 
+            document.querySelector(".img-view").innerHTML = "";
+            /*  **********************   */
             Toast.show("Exercício salvo com sucesso!", 3000);
 
             // Fecha o modal
@@ -293,6 +298,8 @@ try {
 
         // Configura os listeners de eventos uma única vez / Delegação de Eventos
         init() {
+             const session = JSON.parse(sessionStorage.getItem('session'));
+             
 
             if (this.fichaIdUpdate) {
                 // Se houver um ID de ficha para atualizar, busca os dados da ficha
@@ -393,6 +400,7 @@ try {
                         Toast.show('Preencha todos os campos obrigatórios.', 3000);
                         return;
                     }
+
                     // Cria a ficha
                     const novaFicha = {
                         nome: nomeFicha,
@@ -401,6 +409,7 @@ try {
                         diasSemana: this.dias,
                         exercicios: this.exercicios,
                         dataCriacao: this.dataCriacao,
+                        personalNome: session.nome ? session.nome : "Não identificado",
                         createdBy: 'personal'
                     };
 
