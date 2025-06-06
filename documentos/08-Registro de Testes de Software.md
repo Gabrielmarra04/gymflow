@@ -24,6 +24,8 @@ Relatório com as evidências dos testes de software realizados na aplicação p
 | Resultados obtidos | Encontrado apenas 1 Bug, quando vou adicionar um novo exercício, está sendo exibido a URL e imagem do item cadastrado anteriormente, o esperado é que ao adicionar um novo exercício, seja exibido todos os campos sem dados iniciais. <br> De resto teste realizado com sucesso, sendo possível cadastrar corretamente o exercício, adiciona-ló a ficha, editar os dados como Séries, Carga e Descanso e excluir da ficha caso necessário.  |
 | Responsável pela execução do caso de Teste | Gabriel Marra| 
 
+Observação: Bug já corrigido no seguinte Commit - <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/commit/de00be74469432b8ae7e0297c8dd86caecde6bb3">de00be7</a>
+
 
 https://github.com/user-attachments/assets/5136ce13-f102-4e07-b007-07e37fd91bbf
 
