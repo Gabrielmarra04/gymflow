@@ -2,8 +2,35 @@
 
 Relatório com as evidências dos testes de software realizados na aplicação pela equipe, baseado no plano de testes pré-definido.
 
-Os resultados dos testes funcionais realizados na aplicação são descritos a seguir. [Utilize a estrutura abaixo para cada caso de teste executado]
 
+
+| Caso de Teste | CT-01 - Verificar CRUD de Alunos |
+|:---|:---|
+| Resultados obtidos |Todos os passos foram executados, o designer é autointuitivo, sem dificuldade para seguir as instruções. Nenhum erro ocorreu, todos os dados foram armazenados, alterados e excluídos como sugere o caso de teste. Resultado satisfatório.  |
+| Responsável pela execução do caso de Teste | Melquizedeque Santos Lobo |
+
+![teste cadastro aluno](https://github.com/user-attachments/assets/c36c99e6-6a17-4b3b-9434-16aed0900e27)
+
+| Caso de Teste | CT-02 - Verificar CRUD de Personal |
+|:---|:---|
+| Resultados obtidos | Todos os passos foram executados, o designer é autointuitivo, sem dificuldade para seguir as instruções. Nenhum erro ocorreu, todos os dados foram armazenados, alterados e excluídos como sugere o caso de teste. Resultado satisfatório.  |
+| Responsável pela execução do caso de Teste | Melquizedeque Santos Lobo |
+
+![teste-cadastro-personal](https://github.com/user-attachments/assets/cdb8e71e-7129-4ff5-a782-52786eeed3de)
+
+
+|Caso de Teste    | CT-03 - Verificar CRUD de exercícios |
+|:---|:---|
+| Resultados obtidos | Encontrado apenas 1 Bug, quando vou adicionar um novo exercício, está sendo exibido a URL e imagem do item cadastrado anteriormente, o esperado é que ao adicionar um novo exercício, seja exibido todos os campos sem dados iniciais. <br> De resto teste realizado com sucesso, sendo possível cadastrar corretamente o exercício, adiciona-ló a ficha, editar os dados como Séries, Carga e Descanso e excluir da ficha caso necessário.  |
+| Responsável pela execução do caso de Teste | Gabriel Marra| 
+
+
+https://github.com/user-attachments/assets/5136ce13-f102-4e07-b007-07e37fd91bbf
+
+https://github.com/user-attachments/assets/3b73612e-a14e-4617-8cc4-604b27c20b3a
+
+
+Os resultados dos testes funcionais realizados na aplicação são descritos a seguir. [Utilize a estrutura abaixo para cada caso de teste executado]
 |Caso de Teste    | CT-X - Título Caso de Teste |
 |:---|:---|
 | Resultados obtidos | Descrever resultados do teste  |
