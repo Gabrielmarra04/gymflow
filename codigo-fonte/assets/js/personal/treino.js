@@ -296,6 +296,8 @@ try {
 
         // Configura os listeners de eventos uma única vez / Delegação de Eventos
         init() {
+             const session = JSON.parse(sessionStorage.getItem('session'));
+             
 
             if (this.fichaIdUpdate) {
                 // Se houver um ID de ficha para atualizar, busca os dados da ficha
@@ -396,6 +398,7 @@ try {
                         Toast.show('Preencha todos os campos obrigatórios.', 3000);
                         return;
                     }
+
                     // Cria a ficha
                     const novaFicha = {
                         nome: nomeFicha,
@@ -404,6 +407,7 @@ try {
                         diasSemana: this.dias,
                         exercicios: this.exercicios,
                         dataCriacao: this.dataCriacao,
+                        personalNome: session.nome ? session.nome : "Não identificado",
                         createdBy: 'personal'
                     };
 
