@@ -44,6 +44,14 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir.
 | Critérios de êxito | O teste será considerado aprovado se for possível alterar o tema do sistema e a preferência do usuário fique salva no LocalStorage após logout|
 | Responsável pela elaborar do caso de Teste | Anna Clara Miguel Leocádio |
 
+|Caso de Teste    | CT-06 Verificar CRUD de Vídeos |
+|:---|:---|
+| Requisitos Associados |RF-08|
+| Objetivo do Teste | Verificar a possibilidade de adicionar e apagar um vídeo utilizando a sua URL|
+| Passos | 1. Logar no sistema  <br> 2. Clicar na no icone de vídeo na barra lateral <br> 3. Clicar no botão "Adicionar vídeo" <br> 4.Adicionar nome e a URL do vídeo <br> 5. Clicar no botão "salvar vídeo" 6. Realizar logout no Sistema <br> 7. Logar no sistema novamente <br> 8. Verificar se o vídeo adicionado permaneceu salvo <br> 9.Clicar no botão "Remover" <br> 10. Verificar se o vídeo foi removido|
+| Critérios de êxito | O teste será considerado aprovado se for possível adicionar um vídeo via URL, fazer com que ele fique salvo no LocalStorage mesmo após logout do usuário e permitir que ele seja apagado|
+| Responsável pela elaborar do caso de Teste | Anna Clara Miguel Leocádio |
+
  
 > **Links Úteis**:
 > - [IBM - Criação e Geração de Planos de Teste](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
