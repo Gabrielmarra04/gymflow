@@ -55,6 +55,13 @@ https://github.com/user-attachments/assets/7e9c7f22-5ce8-4c12-963c-fb9e9348ffa3
 
 https://github.com/user-attachments/assets/a757e34a-9ea2-4213-8556-1397cc99d98f
 
+|Caso de Teste    | CT-08 Verificar CRUD de Fichas|
+|:---|:---|
+| Resultados obtidos | Todos os passos foram executados com sucesso. Foi possivel criar, editar, excluir e direcionar as fichas para os seus respectivos alunos, assim como o esperado.|
+| Responsável pela execução do caso de Teste | Anna Clara Miguel Leocádio|
+
+https://github.com/user-attachments/assets/4954571e-9d9d-4109-bba9-a8328c5015e0
+
 
 Os resultados dos testes funcionais realizados na aplicação são descritos a seguir. [Utilize a estrutura abaixo para cada caso de teste executado]
 |Caso de Teste    | CT-X - Título Caso de Teste |
