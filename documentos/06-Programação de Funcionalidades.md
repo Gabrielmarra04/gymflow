@@ -264,6 +264,28 @@ Central de alertas do Aluno
 - No lado esquerdo, você cria, edita e exclui alertas personalizados; no lado direito, você visualiza os alertas criados.
 - Clique em um alerta criado para ativar as opções de excluir ou editar o alerta.
 
+### Ateração de tema (RNF-07 )
+
+Responsável: Anna Clara Miguel Leocádio
+
+Exemplo de telas:
+- Tela treinos
+![Image](https://github.com/user-attachments/assets/97e72bfa-7bd9-4e4b-8a61-5aa6987554e3)
+- Onde clicar
+![Image](https://github.com/user-attachments/assets/91347f6e-6f51-447a-9ecb-f5832cf1fc3a)
+-Resultado
+![Image](https://github.com/user-attachments/assets/a086048b-fae0-43b9-b1e2-440c767afc9d)
+
+#### Artefatos da funcionalidade
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/css/theme.css">
+- <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/codigo-fonte/assets/js/theme.js">
+
+#### Instruções de acesso
+
+- Faça login no sistema
+- Clique no botão de "Tema"
+
+
 
 
 
