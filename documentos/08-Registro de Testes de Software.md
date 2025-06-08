@@ -62,11 +62,10 @@ https://github.com/user-attachments/assets/a757e34a-9ea2-4213-8556-1397cc99d98f
 
 https://github.com/user-attachments/assets/4954571e-9d9d-4109-bba9-a8328c5015e0
 
-
-Os resultados dos testes funcionais realizados na aplicação são descritos a seguir. [Utilize a estrutura abaixo para cada caso de teste executado]
-|Caso de Teste    | CT-X - Título Caso de Teste |
+|Caso de Teste    | CT-5 - Verificar alteração de temas |
 |:---|:---|
-| Resultados obtidos | Descrever resultados do teste  |
-| Responsável pela execução do caso de Teste | Nome do integrante da equipe |
+| Resultados obtidos | Todos os passos foram executados com sucesso, o botao de temas se aplica perfeitamente em ambos os acessos.  |
+| Responsável pela execução do caso de Teste | Arthur Padua de Carvalho |
 
-[Inserir aqui as evidências de teste que podem ser apresentadas por print de telas ou por .gif de execução de teste]
+https://github.com/user-attachments/assets/19264772-4716-4053-b150-107d114219df
+
