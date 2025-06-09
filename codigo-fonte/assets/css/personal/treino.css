@@ -33,11 +33,10 @@
   background: #2b2e34;
   padding: 20px;
   border-radius: 8px;
-  min-width: 400px;
+  min-width: 600px;
 }
 .modal input {
   width: 100%;
-  margin: 5px 0 15px;
   padding: 8px;
 }
 .btn-edit {
@@ -77,13 +76,6 @@
   margin: 5px 0;
   border-radius: 5px;
 }
-button {
-  margin: 5px;
-  padding: 8px 12px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
 
 .cima_text {
   text-align: center;
@@ -110,26 +102,38 @@ button {
 .list-container .list-footer {
   flex-shrink: 0; /* Impede que o header e footer encolham */
 }
-.list-container .list-header .user_selected{
+.list-container .list-header .user_selected {
+}
+.list-container .list-header .user_selected {
+  cursor: pointer;
+}
 
+.list-container .list-header .user_selected .form_input_selected {
+  width: 100px;
+  text-align: start;
+  margin-right: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.list-container .list-header .user_selected{
-cursor:pointer;
+.list-container .list-header .input_search_user {
+  margin: auto;
+  margin-bottom: 10px;
+  width: 176px;
 }
-
-.list-container .list-header .user_selected #nome_user{
-    width: 100px;
-    text-align: start;
-    margin-right: 5px;
+#user_list_seach .dropdown-item {
+  cursor: pointer;
+  width: 200px;
+  text-align: start;
+  margin-right: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.list-container .list-header  .input_search_user{
-    margin: auto;
-    width: 176px;
-}
-.list-container .list-header .dropdown-header{
-    width: 200px;
-    white-space: break-spaces;
-    text-align: center;
+.list-container .list-header .dropdown-header {
+  width: 200px;
+  white-space: break-spaces;
+  text-align: center;
 }
 .list-container .list-body {
   flex-grow: 1;
@@ -145,7 +149,7 @@ cursor:pointer;
 }
 .list-container .list .list-footer button {
   width: 300px;
- 
+  margin-bottom: 5px;
 }
 .list-container .list-left,
 .list-container .list-right {
@@ -156,6 +160,68 @@ cursor:pointer;
   width: 100%;
   height: 100%;
   padding: 10px;
+}
+
+.list-container #listFichas {
+  width: 100%;
+  height: 100%;
+  margin-right: 5px;
+}
+.list-container #listFichas h6 {
+  text-align: center;
+}
+.list-container #listFichas .list-ficha-header {
+  width: 96%;
+}
+.list-container #listFichas .list-ficha-header .list-group-item {
+  background-color: #5a6f82;
+  color: #fff;
+  border: none;
+  padding: 5px;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+}
+.list-container #listFichas .list-ficha-exercicio > .list-group-item {
+  background-color: #5a6f82;
+  color: #fff;
+  border: none;
+  padding: 5px;
+}
+.list-container
+  #listFichas
+  .list-ficha-exercicio
+  .list-ficha-item-exercicio
+  .list-group-item {
+  background-color: #5a6f82;
+  color: #fff;
+  border: none;
+  padding: 5px;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+}
+.list-container #listFichas .btngroup {
+}
+.list-container #listFichas .btngroup span {
+  border-radius: 3px;
+  padding: 5px;
+}
+.list-container #listFichas .btngroup span::after {
+  display: none;
+}
+
+.list-container #listFichas .accordion-body {
+  background: #1a2730;
+  color: #fff;
+}
+.list-container #listFichas .accordion-button {
+  background: #45586c;
+  color: #fff;
+  padding: 11px 9px;
+}
+.list-container #listFichas .accordion-item {
+  border-color: #45586c;
 }
 
 .list .list-header {
@@ -222,7 +288,8 @@ cursor:pointer;
   gap: 10px;
   width: 103px;
 }
-.list .list-body .list-item .item-actions button {
+.list .list-body .list-item .item-actions .btn-action-add {
+  border: none;
   border-radius: 100%;
   width: 30px;
   height: 30px;
@@ -234,6 +301,9 @@ cursor:pointer;
   padding: 0;
   background-color: rgba(176, 206, 226, 0.4);
 }
+.list .list-body .list-item .item-actions .btn-action-add::after {
+  display: none;
+}
 .container-left {
   margin: auto;
 }
@@ -244,6 +314,39 @@ cursor:pointer;
 .modal_container input:valid {
   border-color: #28a745;
 }
+
+.select-img .img-view {
+  height: 135px;
+  width: 135px;
+  border: 4px dashed #ffffff73;
+ 
+  border-radius: 9px;
+  overflow: hidden;
+}
+.select-img  .text-img-view{
+      font-size: 12px;
+    text-align: center;
+}
+.select-img .selected-img {
+  width: 156px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+}
+.loading-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #45586c;
+  border-radius: 9px;
+}
+
+.select-img .img-view::after {
+  display: none;
+}
+
 .list-group .list-item {
   padding: 10px;
   margin-bottom: 5px;

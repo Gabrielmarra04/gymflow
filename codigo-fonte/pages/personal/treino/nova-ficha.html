@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GymFlow - Painel do Personal</title>
+    <link rel="icon" type="image/x-icon" href="../../../favicon.ico">
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="../../../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="../../../assets/css/gymflow.css">
@@ -22,7 +23,7 @@
             <nav class="menu">
                 <img class="logo" src="../../../assets/img/GF.png">
                 <ul>
-                    <li class="item-menu ">
+                    <!-- <li class="item-menu ">
                         <a href="../home.html">
 
 
@@ -36,8 +37,8 @@
                             </svg>
 
                         </a>
-                    </li>
-                    <li class="item-menu active">
+                    </li> -->
+                    <li class="item-menu active" data-bs-toggle="tooltip" data-bs-placement="right" title="Treinos">
                         <a href="./treino.html">
 
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -58,7 +59,7 @@
                         </a>
 
                     </li>
-                    <li class="item-menu">
+                    <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Vídeos">
                         <a href="../videos.html">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -71,7 +72,8 @@
                             </svg>
                         </a>
                     </li>
-                    <li class="item-menu">
+                    <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right"
+                        title="Configuração de usuário">
                         <a href="../perfil.html">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -84,7 +86,7 @@
                             </svg>
                         </a>
                     </li>
-                    <li class="item-menu">
+                    <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Desconectar">
                         <a href="../../../index.html">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"
@@ -119,7 +121,7 @@
                         <img class="pucminas" src="../../../assets/img/pucminas.png" alt="PucMinas">
                         <div class="acadPuc">
                             <span class="academia">Academia Puc Minas</span>
-                            <span class="personal">Personal Trainer</span>
+                            <span class="personal" id="userName">Personal Trainer</span>
                         </div>
                     </div>
                 </div>
@@ -127,142 +129,12 @@
             </header>
             <main class="root_body">
 
-                <!-- TODOS OS MODAIS -->
-
-                <!-- modal novo Exercício -->
-                <div class="modal fade" id="novoExercicioModal" data-bs-keyboard="false" data-bs-backdrop="static"
-                    tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                    <div class="modal-dialog">
-                        <div class="modal-content modal_container">
-
-                            <div class="modal-body">
-                                <fieldset class="fieldset">
-                                    <legend>Cadastro de Exercício</legend>
-                                    <div class="mb-3">
-                                        <label for="exampleFormControlInput1" class="form-label">Nome do
-                                            exercício</label>
-                                        <input type="text" class="form-control" id="form_name_exercicio"
-                                            placeholder="Ex: Supino">
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="exampleFormControlInput1" class="form-label">Grupo
-                                            muscular</label>
-                                        <input type="text" class="form-control" id="form_name_grupo"
-                                            placeholder="Ex: Peito">
-                                    </div>
-                                    <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
-                                    <div class="modal-footer">
-                                        <button type="button" class="tema-botao-segundario"
-                                            data-bs-dismiss="modal">Cancelar</button>
-
-                                        <button type="button" class="tema-botao" id="salvarExercicio">Salvar</button>
-                                    </div>
-
-                                </fieldset>
-
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-
-                <!-- modal update Exercício -->
-                <div class="modal fade" id="updateExercicioModal" data-bs-keyboard="false" data-bs-backdrop="static"
-                    tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                    <div class="modal-dialog">
-                        <div class="modal-content modal_container">
-
-                            <div class="modal-body">
-                                <fieldset class="fieldset">
-                                    <legend>Modificar de Exercício</legend>
-                                    <input type="hidden" id="form_id_exercicio" value="">
-                                    <div class="row mb-3">
-                                        <div class="col">
-                                            <label for="exampleFormControlInput1" class="form-label">Séries
-                                                x Repetição</label>
-                                            <input type="text" class="form-control" id="form_series_repeticao"
-                                                placeholder="Ex: 3x10">
-                                        </div>
-                                        <div class="col">
-                                            <label for="exampleFormControlInput1" class="form-label">Carga
-                                                (kg)</label>
-                                            <input type="text" class="form-control" id="form_carga"
-                                                placeholder="Ex: 10kg">
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3">
-                                        <div class="col">
-                                            <label for="exampleFormControlInput1" class="form-label">Descanso entre as
-                                                séries</label>
-                                            <input type="text" class="form-control" id="form_descanso"
-                                                placeholder="Ex: 1:00">
-                                        </div>
-                                        <div class="col">
-
-                                        </div>
-
-                                    </div>
-                                    <span class="form-text-erro">Campos obrigatórios não preenchidos.</span>
-
-                                    <div class="modal-footer">
-                                        <button type="button" class="tema-botao-segundario"
-                                            data-bs-dismiss="modal">Cancelar</button>
-                                        <button type="button" class="tema-botao "
-                                            id="atualizarExercicio">Salvar</button>
-                                    </div>
-
-                                </fieldset>
-
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Modal de Configuração da Ficha -->
-                <div class="modal fade" id="configFichaModal" tabindex="-1" aria-hidden="true">
-                    <div class="modal-dialog">
-                        <div class="modal-content modal_container">
-                            <div class="modal-body">
-                                <fieldset class="fieldset">
-                                    <legend>Configurar Ficha</legend>
-                                    <div class="mb-3">
-                                        <label class="form-label">Nome da Ficha</label>
-                                        <input type="text" class="form-control" id="modalNomeFicha"
-                                            placeholder="Ex: Treino A">
-
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label">Dias da Semana</label>
-                                        <input type="text" class="form-control" id="diasFicha"
-                                            placeholder="Ex: Segunda, Quarta">
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="tema-botao-segundario"
-                                            data-bs-dismiss="modal">Cancelar</button>
-                                        <button type="button" class="tema-botao" onclick="salvarConfigFicha()">
-                                            <i class="bi bi-save"></i> Salvar
-                                        </button>
-                                    </div>
-                                </fieldset>
-                            </div>
-                        </div>
-                    </div>
-
-
-
-                </div>
-
-
-
-                <!-- FIM TODOS OS MODAIS -->
 
 
                 <div class="list-container">
 
                     <div class="list-left" style="width: 80%;">
-                        <fieldset class="fieldset ">
+                        <fieldset class="fieldset" id="fieldset-exercicios">
                             <legend>TODOS EXERCÍCIOS</legend>
                             <div class="list">
                                 <div class="list-header">
@@ -279,24 +151,91 @@
                                 </div>
 
                                 <ul class="list-body" id="lista-exercicios">
-                                    <li class="list-item">
-                                        <div class="item-icon">
-                                            <img src="../../../assets/img/treinos/subindo.png" alt="Exercício">
-                                        </div>
-                                        <div class="item-title">
-                                            <span>Supino</span>
-                                            <span>Grupo Muscular: Peito</span>
-                                        </div>
-                                        <div class="item-actions">
-                                            <button class="btn-action-add bgg-primary " style=" font-size: 16px; "><i
-                                                    class="bi bi-trash3"></i></button>
-
-
-                                        </div>
-                                    </li>
 
                                 </ul>
                             </div>
+
+                            <!-- modal novo Exercício -->
+                            <div class="modal fade" id="novoExercicioModal" data-bs-keyboard="false"
+                                data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel"
+                                aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content modal_container">
+
+                                        <div class="modal-body">
+                                            <fieldset class="fieldset">
+                                                <legend>Cadastro de Exercício</legend>
+
+
+                                                <div class="row">
+                                                    <div class="col">
+
+                                                        <div class="mb-2">
+                                                            <label for="exampleFormControlInput1"
+                                                                class="form-label">Nome do
+                                                                exercício</label>
+                                                            <input type="text" class="form-control"
+                                                                id="form_name_exercicio" placeholder="Ex: Supino">
+                                                        </div>
+
+                                                        <div class="">
+                                                            <label for="exampleFormControlInput1"
+                                                                class="form-label">Grupo muscular</label>
+                                                            <input type="text" class="form-control" id="form_name_grupo"
+                                                                placeholder="Ex: Peito">
+                                                        </div>
+
+
+
+
+                                                    </div>
+                                                    <div class="col">
+
+                                                        <div class="select-img">
+                                                            <label for="exampleFormControlInput1"
+                                                                class="form-label">Imagem do exercício</label>
+                                                            <div class="d-flex flex-row align-items-center">
+                                                                <div class="img-view flex-shrink-0"> </div>
+                                                                <p class=" flex-grow-1 m-2 text-img-view">Uma imagem
+                                                                    será exibida após
+                                                                    inserir uma URL válida no campo "URL da imagem"</p>
+                                                            </div>
+
+
+
+
+                                                        </div>
+
+
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="mb-2">
+                                                        <label for="form_img_exercicio" class="form-label">URL da
+                                                            imagem</label>
+                                                        <input type="text" class="form-control " id="form_img_exercicio"
+                                                            placeholder="URL da imagem do exercício">
+                                                    </div>
+                                                </div>
+
+                                                <span class="form-text-erro" id="emptyInput">Campos obrigatórios não
+                                                    preenchidos.</span>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="tema-botao-segundario"
+                                                        data-bs-dismiss="modal">Cancelar</button>
+
+                                                    <button type="button" class="tema-botao"
+                                                        id="salvarExercicio">Salvar</button>
+                                                </div>
+
+                                            </fieldset>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
 
 
 
@@ -310,17 +249,80 @@
                     <div class="list-right">
                         <fieldset class="fieldset">
                             <legend>NOVA FICHA DE TREINAMENTO</legend>
-                            <div class="list">
+                            <div class="list" id="ficha-treino">
+
+
+                                <!-- modal update Exercício -->
+                                <div class="modal fade" id="updateExercicioModal" data-bs-keyboard="false"
+                                    data-bs-backdrop="static" tabindex="-1" aria-labelledby="exampleModalLabel"
+                                    aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content modal_container">
+
+                                            <div class="modal-body">
+                                                <fieldset class="fieldset">
+                                                    <legend>Modificar de Exercício</legend>
+                                                    <input type="hidden" id="form_id_exercicio" value="">
+                                                    <div class="row mb-3">
+                                                        <div class="col">
+                                                            <label for="exampleFormControlInput1"
+                                                                class="form-label">Séries
+                                                                x Repetição</label>
+                                                            <input type="text" class="form-control"
+                                                                id="form_series_repeticao" placeholder="Ex: 3x10">
+                                                        </div>
+                                                        <div class="col">
+                                                            <label for="exampleFormControlInput1"
+                                                                class="form-label">Carga
+                                                                (kg)</label>
+                                                            <input type="text" class="form-control" id="form_carga"
+                                                                placeholder="Ex: 10kg">
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col">
+                                                            <label for="exampleFormControlInput1"
+                                                                class="form-label">Descanso entre as
+                                                                séries</label>
+                                                            <input type="text" class="form-control" id="form_descanso"
+                                                                placeholder="Ex: 1:00">
+                                                        </div>
+                                                        <div class="col">
+
+                                                        </div>
+
+                                                    </div>
+                                                    <span class="form-text-erro">Campos obrigatórios não
+                                                        preenchidos.</span>
+
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="tema-botao-segundario"
+                                                            data-bs-dismiss="modal">Cancelar</button>
+                                                        <button type="button" class="tema-botao "
+                                                            id="atualizarExercicioFicha">Salvar</button>
+                                                    </div>
+
+                                                </fieldset>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- FIM MODAL UPDATE EXERCÍCIO -->
+
+
+
                                 <div class="list-header">
                                     <div class="input-group ">
 
-                                        <input type="text" class="form-control " id="nomeFicha"
+                                        <input type="text" class="form-control " id="form_nome_ficha"
                                             placeholder="Ex: Treino A">
-                                        <label class="input-group-text dropdown-toggle user_selected"
-                                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
-                                            <input type="hidden" id="id_dias" value="">
-                                            <span id="nome_dias" style="">Dias</span>
 
+                                        <label class="input-group-text dropdown-toggle user_selected"
+                                            data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                                            aria-expanded="false">
+                                            <span id="form_input_dias" class="form_input_selected" style="">Dias</span>
                                             <i class="bi bi-calendar-day"></i>
                                         </label>
 
@@ -329,7 +331,8 @@
                                             <div id="">
                                                 <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input" id="seg">
+                                                        <input type="checkbox" class="form-check-input form_option_day"
+                                                            data-value="seg" id="seg">
                                                         <label class="form-check-label" for="seg">
                                                             Segunda
                                                         </label>
@@ -337,7 +340,8 @@
                                                 </li>
                                                 <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input" id="ter">
+                                                        <input type="checkbox" class="form-check-input form_option_day"
+                                                            data-value="ter" id="ter">
                                                         <label class="form-check-label" for="ter">
                                                             Terça
                                                         </label>
@@ -345,7 +349,8 @@
                                                 </li>
                                                 <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input" id="qua">
+                                                        <input type="checkbox" class="form-check-input form_option_day"
+                                                            data-value="qua" id="qua">
                                                         <label class="form-check-label" for="qua">
                                                             Quarta
                                                         </label>
@@ -353,7 +358,8 @@
                                                 </li>
                                                 <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input" id="qui">
+                                                        <input type="checkbox" class="form-check-input form_option_day"
+                                                            data-value="qui" id="qui">
                                                         <label class="form-check-label" for="qui">
                                                             Quinta
                                                         </label>
@@ -361,7 +367,8 @@
                                                 </li>
                                                 <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input" id="sex">
+                                                        <input type="checkbox" class="form-check-input form_option_day"
+                                                            data-value="sex" id="sex">
                                                         <label class="form-check-label" for="sex">
                                                             Sexta
                                                         </label>
@@ -369,23 +376,22 @@
                                                 </li>
                                                 <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input" id="sab">
+                                                        <input type="checkbox" class="form-check-input form_option_day"
+                                                            data-value="sab" id="sab">
                                                         <label class="form-check-label" for="sab">
                                                             Sabado
                                                         </label>
                                                     </div>
                                                 </li>
-                                                 <li class="dropdown-item-text">
+                                                <li class="dropdown-item-text">
                                                     <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input"   id="dom">
+                                                        <input type="checkbox" class="form-check-input form_option_day"
+                                                            data-value="dom" id="dom">
                                                         <label class="form-check-label" for="dom">
                                                             Domingo
                                                         </label>
                                                     </div>
                                                 </li>
-                                                
-                                                
-                                                
 
 
                                             </div>
@@ -397,23 +403,27 @@
 
 
                                         <label class="input-group-text dropdown-toggle user_selected"
-                                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
-                                            <input type="hidden" id="id_user" value="">
-                                            <span id="nome_user" style="">Usuario</span>
+                                            data-bs-toggle="dropdown" aria-expanded="false">
+
+                                            <span id="nome_user" class="form_input_selected" style="">Usuario</span>
 
                                             <i class="bi bi-person-lines-fill"></i>
                                         </label>
 
                                         <ul class="dropdown-menu dropdown-menu-end">
                                             <div class="input-group input-group-sm input_search_user">
-                                                <input type="text" class="form-control" id="buscarUsuarioInput"
+                                                <input type="text" class="form-control " id="input_search_user"
                                                     placeholder="Buscar usuario">
                                             </div>
                                             <div id="user_list_seach">
                                                 <li>
                                                     <h6 class="dropdown-header">Nenhum usuário foi cadastrado.</h6>
                                                 </li>
+
+
                                             </div>
+
+
                                         </ul>
 
                                     </div>
@@ -444,8 +454,7 @@
 
                                 </ul>
                                 <div class="list-footer">
-                                    <button type="button" class="tema-botao" onclick="console.log('Botão salvar clicado', document.getElementById('nomeFicha').value); salvarConfigFicha();">
-                                        Salvar ficha</button>
+                                    <button type="button" class="tema-botao" id="salvarFicha"> Salvar ficha</button>
                                 </div>
                             </div>
 
@@ -459,63 +468,15 @@
 
             </main>
 
-            <script>
-                // Função para abrir o modal de configuração
-                function abrirModalConfigFicha() {
-                    const modal = new bootstrap.Modal(document.getElementById('configFichaModal'));
-                    modal.show();
-                }
 
-                // Configurar seleção de dias da semana
-                document.addEventListener('DOMContentLoaded', function() {
-                    const diasCheckboxes = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
-                    const diasCompletos = {
-                        'seg': 'Segunda',
-                        'ter': 'Terça',
-                        'qua': 'Quarta',
-                        'qui': 'Quinta',
-                        'sex': 'Sexta',
-                        'sab': 'Sábado',
-                        'dom': 'Domingo'
-                    };
-
-                    diasCheckboxes.forEach(dia => {
-                        const checkbox = document.getElementById(dia);
-                        if (checkbox) {
-                            checkbox.addEventListener('change', atualizarDiasSelecionados);
-                        }
-                    });
-
-                    function atualizarDiasSelecionados() {
-                        const selecionados = diasCheckboxes.filter(dia => document.getElementById(dia).checked);
-                        const nomesDias = selecionados.map(dia => diasCompletos[dia]);
-                        
-                        // Atualizar o texto exibido
-                        const nomeDiasElement = document.getElementById('nome_dias');
-                        if (nomeDiasElement) {
-                            if (nomesDias.length === 0) {
-                                nomeDiasElement.textContent = 'Dias';
-                            } else if (nomesDias.length <= 3) {
-                                nomeDiasElement.textContent = nomesDias.join(', ');
-                            } else {
-                                nomeDiasElement.textContent = `${nomesDias.length} dias selecionados`;
-                            }
-                        }
-
-                        // Armazenar IDs dos dias selecionados
-                        const idDiasElement = document.getElementById('id_dias');
-                        if (idDiasElement) {
-                            idDiasElement.value = selecionados.join(',');
-                        }
-                    }
-                });
-            </script>
-            
             <div>
 
                 <!--Pé da Pagina-->
                 <footer class="root_foot">
-                    <span> GYMFLOW - Seu parceiro de treino | <a href="#">📞 Suporte</a> | <a href="#">📜 Termos de
+                    <span> GYMFLOW - Seu parceiro de treino | <a
+                            href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/documentos/06-Programa%C3%A7%C3%A3o%20de%20Funcionalidades.md"
+                            target="_blank">📖
+                            Manual de Usuário</a> | <a href="../../termos_de_uso_GYMFLOW.pdf" target="_blank">📜 Termos de
                             Uso</a></span>
                 </footer>
 
@@ -529,10 +490,28 @@
     <script src="../../../assets/js/bootstrap.bundle.min.js"></script>
     <!-- JavaScript do Projeto -->
     <script src="../../../db/localStorage.js"></script>
-    <script src="../../../assets/js/personal/treino.js"></script>
     <script src="../../../assets/js/gymflow.js"></script>
+    <script src="../../../assets/js/personal/treino.js"></script>
+
+    <script>
+        /*/ Carregar e exibir o nome do usuário atual
+        document.addEventListener('DOMContentLoaded', function () {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userNameElement = document.getElementById('userName');
+
+            if (currentUser && currentUser.nome) {
+                userNameElement.textContent = currentUser.nome;
+            }
+        });*/
+        document.addEventListener('DOMContentLoaded', function () {
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (el) {
+                return new bootstrap.Tooltip(el);
+            });
+        });
+    </script>
     <!-- Nova Ficha JS -->
-    <script src="../../../assets/js/personal/nova-ficha.js"></script>
+
 
 </body>
 

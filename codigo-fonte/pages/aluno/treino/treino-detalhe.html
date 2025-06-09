@@ -7,6 +7,7 @@
   <title>GymFlow - Detalhes do Treino</title>
   <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="../../../assets/css/bootstrap.min.css">
+  <link rel="icon" type="image/x-icon" href="../../../favicon.ico">
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,7 +25,7 @@
       <nav class="menu">
         <img class="logo" src="../../../assets/img/GF.png">
         <ul>
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Home">
             <a href="../home.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -36,7 +37,7 @@
               </svg>
             </a>
           </li>
-          <li class="item-menu active">
+          <li class="item-menu active" data-bs-toggle="tooltip" data-bs-placement="right" title="Treinos">
             <a href="../treino.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -52,7 +53,7 @@
               </svg>
             </a>
           </li>
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Vídeos">
             <a href="../videos.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -63,7 +64,7 @@
               </svg>
             </a>
           </li>
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Desconectar">
             <a href="../../../index.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -83,13 +84,15 @@
         <div class="header-main" style="display: flex; align-items: center; justify-content: space-between;">
           <!-- Custom breadcrumb that replaces the default breadcrumb -->
           <div class="custom-breadcrumb" id="custom-breadcrumb">
-            <a href="../treino.html" class="breadcrumb-link">TREINO</a> <span class="custom-breadcrumb-separator">&gt;</span> <span id="breadcrumb-treino-nome">Detalhes do Treino</span>
+            <a href="../treino.html" class="breadcrumb-link">TREINO</a> <span
+              class="custom-breadcrumb-separator">&gt;</span> <span id="breadcrumb-treino-nome">Detalhes do
+              Treino</span>
           </div>
           <div class="logo-gym">
             <img class="pucminas" src="../../../assets/img/pucminas.png" alt="PucMinas">
             <div class="acadPuc">
               <span class="academia">Academia Puc Minas</span>
-              <span class="personal">Personal Trainer</span>
+              <span class="personal" id="userName">Personal Trainer</span>
             </div>
           </div>
         </div>
@@ -101,17 +104,17 @@
             <div class="col-12">
               <!-- We don't need this heading anymore as we have the custom breadcrumb -->
               <!-- <h1 id="treino-nome" class="mb-4">Detalhes do Treino</h1> -->
-              
+
               <div class="text-center">
                 <button class="start-training-btn">Iniciar treino</button>
               </div>
-              
+
               <!-- Controles de modo treinamento (ocultos por padrão) -->
               <div class="training-mode-controls">
                 <div class="timer-box">
                   <span class="timer-display">00:00</span>
                 </div>
-                
+
                 <div class="progress-container">
                   <div class="progress-label">Concluído até agora</div>
                   <div class="progress-bar-container">
@@ -119,10 +122,10 @@
                     <div class="progress-text">0%</div>
                   </div>
                 </div>
-                
+
                 <button class="end-training-btn">Finalizar treino</button>
               </div>
-              
+
               <div id="exerciciosContainer" class="exercise-list mt-4">
                 <!-- Aqui serão carregados os exercícios do treino -->
                 <div class="d-flex justify-content-center">
@@ -137,7 +140,10 @@
       </main>
 
       <footer class="root_foot">
-        <span> GYMFLOW - Seu parceiro de treino | <a href="#">📞 Suporte</a> | <a href="#">📜 Termos de
+        <span> GYMFLOW - Seu parceiro de treino | <a
+            href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/documentos/06-Programa%C3%A7%C3%A3o%20de%20Funcionalidades.md"
+            target="_blank">📖
+            Manual de Usuário</a> | <a href="../../termos_de_uso_GYMFLOW.pdf" target="_blank">📜 Termos de
             Uso</a></span>
       </footer>
     </div>
@@ -188,9 +194,26 @@
   <!-- Bootstrap JS -->
   <script src="../../../assets/js/bootstrap.bundle.min.js"></script>
   <!-- JavaScript do Projeto -->
-  <script src="../../../assets/js/gymflow.js"></script>
   <script src="../../../db/localStorage.js"></script>
+  <script src="../../../assets/js/gymflow.js"></script>
   <script src="../../../assets/js/treino-detalhe.js"></script>
+  <script>
+    /*/ Carregar e exibir o nome do usuário atual
+    document.addEventListener('DOMContentLoaded', function () {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      const userNameElement = document.getElementById('userName');
+
+      if (currentUser && currentUser.nome) {
+        userNameElement.textContent = currentUser.nome;
+      }
+    });*/
+    document.addEventListener('DOMContentLoaded', function () {
+      const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+      tooltipTriggerList.map(function (el) {
+        return new bootstrap.Tooltip(el);
+      });
+    });
+  </script>
 </body>
 
-</html> 
+</html>

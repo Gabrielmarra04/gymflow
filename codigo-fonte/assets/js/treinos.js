@@ -1,8 +1,51 @@
 document.addEventListener('DOMContentLoaded', function() {
     // Elementos do DOM
-    const elements = {
-        treinosContainer: document.getElementById('treinosContainer')
+  
+const elements = {
+    treinosContainer: document.getElementById('treinosContainer'),
+    focoTreino: document.getElementById('focoTreino') // Adicione esta linha
+};
+
+// Corrigir a função de confirmação
+document.getElementById("confirmarSolicitacao").addEventListener("click", () => {
+    const foco = elements.focoTreino.value; // Usar elements.focoTreino em vez de focoInput
+    if (!foco) {
+        alert("Selecione um foco para o treino.");
+        return;
+    }
+
+    const user = JSON.parse(sessionStorage.getItem('session'));
+    if (!user || !user.id) {
+        alert("Usuário não identificado. Faça login novamente.");
+        return;
+    }
+
+    // Obter solicitações existentes ou array vazio
+    const solicitacoes = JSON.parse(localStorage.getItem('solicitacoes')) || [];
+    
+    const novaSolicitacao = {
+        id: Date.now().toString(),
+        alunoId: user.id,
+        alunoNome: user.nome,
+        foco: foco,
+        dataSolicitacao: new Date().toISOString(),
+        status: "Pendente"
     };
+
+    solicitacoes.push(novaSolicitacao);
+    localStorage.setItem('solicitacoes', JSON.stringify(solicitacoes));
+
+    // Atualizar última solicitação
+    user.ultimaFicha = new Date().toISOString();
+    sessionStorage.setItem('session', JSON.stringify(user));
+    
+    alert(`Ficha solicitada com foco em: ${foco}`);
+    bootstrap.Modal.getInstance(document.getElementById('modalFicha')).hide();
+    
+    // Debug
+    console.log("Solicitação salva:", novaSolicitacao);
+    console.log("Todas solicitações:", JSON.parse(localStorage.getItem('solicitacoes')));
+});
 
     // Inicialização
     init();
@@ -16,7 +59,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function loadTreinosEFichas() {
         // Recuperar o usuário atual do localStorage
-        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    
+        const currentUser = JSON.parse(sessionStorage.getItem('session'))
         
         if (!currentUser || !currentUser.id) {
             elements.treinosContainer.innerHTML = '<div class="alert alert-warning">Usuário não identificado. Por favor, faça login novamente.</div>';
@@ -314,4 +358,152 @@ document.addEventListener('DOMContentLoaded', function() {
         
         return card;
     }
-}); 
+});
+document.addEventListener('DOMContentLoaded', function () {
+    const btn = document.getElementById("btnSolicitarFicha");
+    const modal = new bootstrap.Modal(document.getElementById('modalFicha'));
+    const focoInput = document.getElementById('focoTreino');
+
+    const diasEntre = (d1, d2) => Math.floor((d2 - d1) / (1000 * 60 * 60 * 24));
+
+    btn.addEventListener('click', () => {
+      const user = JSON.parse(localStorage.getItem("currentUser"));
+      const ultimaFicha = user?.ultimaFicha ? new Date(user.ultimaFicha) : null;
+      const hoje = new Date();
+
+      if (!ultimaFicha || diasEntre(ultimaFicha, hoje) >= 0) {
+        modal.show();
+      } else {
+        alert("Você só pode solicitar uma nova ficha após 7 dias da última.");
+      }
+    });
+
+    document.getElementById("confirmarSolicitacao").addEventListener("click", () => {
+      const foco = focoInput.value;
+      if (!foco) {
+        alert("Selecione um foco para o treino.");
+        return;
+      }
+
+      let user = JSON.parse(sessionStorage.getItem('session'))
+      user.ultimaFicha = new Date().toISOString();
+      localStorage.setItem("currentUser", JSON.stringify(user));
+      alert("Ficha solicitada com foco em: " + foco);
+      modal.hide();
+      
+    });    
+    html += '</div>';
+    listaSolicitacoes.innerHTML = html;
+  }); 
+  // Botao para solicitar nova ficha // 
+document.getElementById("confirmarSolicitacao").addEventListener("click", () => {
+  const foco = focoInput.value;
+  if (!foco) {
+    alert("Selecione um foco para o treino.");
+    return;
+  }
+
+  // Obter usuário atual do sessionStorage
+  const user = JSON.parse(sessionStorage.getItem('session'));
+  if (!user || !user.id) {
+    alert("Usuário não identificado. Faça login novamente.");
+    return;
+  }
+
+  // Obter solicitações existentes do localStorage ou criar array vazio
+  const solicitacoes = JSON.parse(localStorage.getItem('solicitacoes')) || [];
+  
+  // Criar nova solicitação
+  const novaSolicitacao = {
+    id: Date.now().toString(),
+    alunoId: user.id,
+    alunoNome: user.nome,
+    foco: foco,
+    dataSolicitacao: new Date().toISOString(),
+    status: "Pendente"
+  };
+
+  // Adicionar nova solicitação ao array
+  solicitacoes.push(novaSolicitacao);
+  
+  // Salvar no localStorage
+  localStorage.setItem('solicitacoes', JSON.stringify(solicitacoes));
+
+  // Atualizar data da última solicitação no sessionStorage
+  user.ultimaFicha = new Date().toISOString();
+  sessionStorage.setItem('session', JSON.stringify(user));
+  
+  alert(`Ficha solicitada com foco em: ${foco}`);
+  modal.hide();
+  
+  // Debug: Verificar no console
+  console.log("Solicitação salva:", novaSolicitacao);
+  console.log("Todas solicitações:", JSON.parse(localStorage.getItem('solicitacoes')));
+});
+
+document.getElementById('btnVerSolicitacoes').addEventListener('click', function() {
+  const modalSolicitacoes = new bootstrap.Modal(document.getElementById('modalSolicitacoes'));
+  const listaSolicitacoes = document.getElementById('listaSolicitacoes');
+  
+  // Mostrar spinner de carregamento
+  listaSolicitacoes.innerHTML = `
+    <div class="d-flex justify-content-center">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Carregando...</span>
+      </div>
+    </div>
+  `;
+  
+  // Abrir o modal primeiro
+  modalSolicitacoes.show();
+  
+  // Obter usuário atual
+  const currentUser = JSON.parse(sessionStorage.getItem('session'));
+  console.log("Usuário atual:", currentUser); // Debug
+  
+  if (!currentUser || !currentUser.id) {
+    listaSolicitacoes.innerHTML = '<div class="alert alert-warning">Usuário não identificado</div>';
+    return;
+  }
+  
+  // Obter solicitações do localStorage
+  const todasSolicitacoes = JSON.parse(localStorage.getItem('solicitacoes')) || [];
+  console.log("Todas solicitações:", todasSolicitacoes); // Debug
+  
+  // Filtrar solicitações do usuário atual
+  const solicitacoesDoAluno = todasSolicitacoes.filter(s => s.alunoId === currentUser.id);
+  console.log("Solicitações do aluno:", solicitacoesDoAluno); // Debug
+  
+  // Ordenar por data (mais recente primeiro)
+  solicitacoesDoAluno.sort((a, b) => new Date(b.dataSolicitacao) - new Date(a.dataSolicitacao));
+  
+  // Renderizar lista
+  if (solicitacoesDoAluno.length === 0) {
+    listaSolicitacoes.innerHTML = '<div class="alert alert-info">Nenhuma solicitação encontrada</div>';
+  } else {
+    let html = '<div class="list-group">';
+    
+    solicitacoesDoAluno.forEach(solicitacao => {
+      const data = new Date(solicitacao.dataSolicitacao).toLocaleDateString('pt-BR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      
+      html += `
+        <div class="list-group-item">
+          <div class="d-flex w-100 justify-content-between">
+            <h6 class="mb-1">Foco: ${solicitacao.foco}</h6>
+            <small>${data}</small>
+          </div>
+          <p class="mb-1">Status: <span class="badge ${solicitacao.status === 'Aprovada' ? 'bg-success' : 'bg-warning'}">${solicitacao.status || 'Pendente'}</span></p>
+        </div>
+      `;
+    });
+    
+    html += '</div>';
+    listaSolicitacoes.innerHTML = html;
+  }
+});
