@@ -270,6 +270,12 @@ window.validarLogin = function () {
     const senha = document.getElementById('floatingPassword');
     const errorDiv = document.getElementById('loginError');
 
+    // Default admin login check
+    if (login.value === 'admin' && senha.value === 'admin') {
+        errorDiv.classList.add('d-none');
+        return 'personal'; // Admin is treated as personal
+    }
+    
 
     if (!login || !senha || !errorDiv) {
         console.error('Elementos do formulário não encontrados');
@@ -326,12 +332,12 @@ window.validarLogin = function () {
         return true;
     }
 
-
-
-
     // Armazenar usuário logado
-    // localStorage.setItem('currentUser', JSON.stringify(user));
-
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    
+    errorDiv.classList.add('d-none');
+    // Return user type - if tipo is not set or is not 'personal', it's an 'aluno'
+    return user.tipo === 'personal' ? 'personal' : 'aluno';
 }
 
 

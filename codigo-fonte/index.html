@@ -73,6 +73,16 @@
     <!-- JavaScript do Projeto -->
     <script src="./db/localStorage.js"></script>
     <script src="assets/js/gymflow.js"></script>
+    <script>
+        function handleLogin() {
+            const userType = validarLogin();
+            if (userType === 'aluno') {
+                window.location.href = 'pages/aluno/home.html';
+            } else if (userType === 'personal') {
+                window.location.href = 'pages/personal/home.html';
+            }
+        }
+    </script>
 </body>
 
 </html>

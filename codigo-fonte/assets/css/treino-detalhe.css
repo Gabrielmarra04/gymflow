@@ -5,19 +5,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 80px; /* Ensure consistent height */
 }
 
 .custom-breadcrumb {
-  font-family: 'Inter', sans-serif;
-  font-style: normal;
-  font-weight: 700;
-  font-size: 40px;
-  line-height: 48px;
-  color: #FFFFFF;
-  margin-bottom: 0; /* Remove bottom margin */
-  display: flex;
-  align-items: center; /* Center vertically */
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 28px;
+    line-height: 1.2;
+    padding: 8px 0;
 }
 
 .breadcrumb-link {
@@ -334,4 +333,46 @@
   .end-training-btn {
     width: 100%;
   }
-} 
+}
+
+/* Feedback Modal Styles */
+.emoji-option {
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  color: #FFFFFF;
+}
+
+.emoji-option:hover {
+  background: rgba(176, 206, 226, 0.2);
+  transform: scale(1.1);
+}
+
+.emoji-option.selected {
+  background: rgba(233, 93, 44, 0.2);
+  color: #E95D2C;
+}
+
+.emoji-option i {
+  margin-bottom: 8px;
+}
+
+#feedbackText {
+  background: rgba(176, 206, 226, 0.1);
+  border: 1px solid rgba(176, 206, 226, 0.2);
+  color: #FFFFFF;
+  border-radius: 10px;
+}
+
+#feedbackText:focus {
+  background: rgba(176, 206, 226, 0.15);
+  border-color: #E95D2C;
+  box-shadow: 0 0 0 0.2rem rgba(233, 93, 44, 0.25);
+}
+
+#feedbackText::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* End Feedback Modal Styles */ 

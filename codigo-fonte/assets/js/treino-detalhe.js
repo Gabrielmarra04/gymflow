@@ -102,30 +102,15 @@ document.addEventListener('DOMContentLoaded', function() {
     function endTraining() {
         if (!trainingState.active) return;
         
-        // Parar o timer
-        if (trainingState.timerInterval) {
-            clearInterval(trainingState.timerInterval);
-            trainingState.timerInterval = null;
-        }
-        
-        trainingState.active = false;
-        
-        // Remover classe do modo de treino
-        elements.treinoContainer.classList.remove('training-mode-active');
-        
-        // Calcular estatísticas do treino
+        // Calcular estatísticas do treino para uso posterior
         const endTime = new Date();
         const totalTime = Math.floor((endTime - trainingState.startTime) / 1000); // em segundos
         const minutes = Math.floor(totalTime / 60);
         const seconds = totalTime % 60;
-        
-        // Exibir resumo do treino
         const percentCompleted = Math.round((trainingState.completedExercises / trainingState.totalExercises) * 100);
         
-        alert(`Treino finalizado!\n\nTempo total: ${minutes}m ${seconds}s\nExercícios concluídos: ${trainingState.completedExercises} de ${trainingState.totalExercises} (${percentCompleted}%)`);
-        
-        // Resetar o estado do treino
-        resetTrainingState();
+        // Mostrar o modal de feedback
+        feedbackModal.show();
     }
     
     // Função para resetar o estado do treino
@@ -138,6 +123,15 @@ document.addEventListener('DOMContentLoaded', function() {
             completedExercises: 0,
             exerciseCards: trainingState.exerciseCards
         };
+
+        // Remover classe do modo de treino
+        elements.treinoContainer.classList.remove('training-mode-active');
+
+        // Remover o timer
+        if (trainingState.timerInterval) {
+            clearInterval(trainingState.timerInterval);
+            trainingState.timerInterval = null;
+        }
         
         // Resetar UI
         elements.progressBar.style.width = '0%';
@@ -150,7 +144,18 @@ document.addEventListener('DOMContentLoaded', function() {
             const checkElement = card.querySelector('.exercise-check');
             if (checkElement) {
                 checkElement.classList.remove('completed');
+                const checkIcon = card.querySelector('.bi-check-lg');
+                if (checkIcon) {
+                    checkIcon.remove();
+                }
+                const exerciseNumber = card.querySelector('.exercise-number');
+                if (exerciseNumber) {
+                    exerciseNumber.remove();
+                }
+
             }
+
+            checkElement.remove();
         });
     }
     
@@ -258,6 +263,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (treinoId) {
             ficha = fichasDoAluno.find(f => f.id === treinoId);
         }
+
+        console.log(fichasDoAluno);
         
         // Se não encontrou pelo ID, tenta pelo nome na URL (normalizado para comparação)
         if (!ficha && treinoNome) {
@@ -331,13 +338,26 @@ document.addEventListener('DOMContentLoaded', function() {
         const card = document.createElement('div');
         card.className = 'exercise-card';
         
+        // Adicionar cursor pointer e evento de clique
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', (event) => {
+            // Check if the click was on the exercise-check element or its children
+            if (event.target.closest('.exercise-check')) {
+                // If clicking the checkbox, don't navigate
+                return;
+            }
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const treinoId = urlParams.get('id');
+            window.location.href = `exercicio-detalhe.html?treino=${treinoId}&exercicio=${exercicio.id}`;
+        });
+        
         // Criar a área da imagem
         const imageContainer = document.createElement('div');
         imageContainer.className = 'exercise-image';
        
         exercicio.nome = (db.getById('exercicios', exercicio.exercicio_id)).nome
         // Tentar carregar uma imagem para o exercício ou usar um ícone de placeholder
-        console.log(exercicio);
         const imageSrc = exercicio.imagem;
         if (imageSrc) {
             const img = document.createElement('img');
@@ -424,4 +444,101 @@ document.addEventListener('DOMContentLoaded', function() {
     //     // Se não encontrou uma imagem específica
     //     return null;
     // }
+
+    // Feedback Modal Functionality
+    const endTrainingBtn = document.querySelector('.end-training-btn');
+    const feedbackModal = new bootstrap.Modal(document.getElementById('feedbackModal'));
+    const emojiOptions = document.querySelectorAll('.emoji-option');
+    const submitFeedbackBtn = document.getElementById('submitFeedback');
+    let selectedEmoji = null;
+
+    // Show feedback modal when end training button is clicked
+    if (endTrainingBtn) {
+        endTrainingBtn.addEventListener('click', function() {
+            feedbackModal.show();
+        });
+    }
+
+    // Handle emoji selection
+    emojiOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            // Remove selected class from all options
+            emojiOptions.forEach(opt => opt.classList.remove('selected'));
+            // Add selected class to clicked option
+            this.classList.add('selected');
+            selectedEmoji = this.getAttribute('data-value');
+        });
+    });
+
+    // Handle feedback submission
+    if (submitFeedbackBtn) {
+        submitFeedbackBtn.addEventListener('click', function() {
+            const feedbackText = document.getElementById('feedbackText').value;
+            
+            // Get the current user and ficha information
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser || !currentUser.id) {
+                console.error('Usuário não identificado. Por favor, faça login novamente.');
+                return;
+            }
+            
+            // Get URL parameters to find the current treino
+            const urlParams = new URLSearchParams(window.location.search);
+            const treinoId = urlParams.get('id');
+            
+            // Create a database instance
+            const db = new GymFlowStorage('gymflow');
+            
+            // Find the current ficha to get the personal trainer ID
+            const todasFichas = db.get('fichas') || [];
+            const ficha = todasFichas.find(f => f.id === treinoId && f.alunoId === currentUser.id);
+            
+            if (!ficha) {
+                console.error('Treino não encontrado ou você não tem permissão para acessá-lo.');
+                return;
+            }
+            
+            // Calcular estatísticas do treino
+            const endTime = new Date();
+            const totalTime = Math.floor((endTime - trainingState.startTime) / 1000); // em segundos
+            const percentCompleted = Math.round((trainingState.completedExercises / trainingState.totalExercises) * 100);
+            
+            // Create the feedback object
+            const feedback = {
+                treinoId: treinoId,
+                treinoNome: ficha.nome,
+                alunoId: currentUser.id,
+                alunoNome: currentUser.nome,
+                personalId: ficha.createdBy, // Link to the personal trainer
+                texto: feedbackText,
+                avaliacao: selectedEmoji,
+                dataCriacao: new Date().toISOString(),
+                estatisticas: {
+                    tempoTotal: totalTime,
+                    exerciciosConcluidos: trainingState.completedExercises,
+                    totalExercicios: trainingState.totalExercises,
+                    percentualConcluido: percentCompleted
+                }
+            };
+            
+            // Get existing feedbacks or create a new array
+            const feedbacks = db.get('feedbacks') || [];
+            
+            // Add the new feedback
+            feedbacks.push(feedback);
+            
+            // Save back to storage
+            db.db['feedbacks'] = feedbacks;
+            db._save();
+            
+            // Log the feedback for debugging
+            console.log('Feedback saved:', feedback);
+            
+            // Close the modal
+            feedbackModal.hide();
+            
+            // Reset the training state
+            resetTrainingState();
+        });
+    }
 }); 
