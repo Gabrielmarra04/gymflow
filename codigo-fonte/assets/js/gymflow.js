@@ -299,6 +299,8 @@ window.validarLogin = function () {
     // Verificar credenciais no localStorage
     const users = db.get('alunos');
     console.log(users);
+    console.log(login.value);
+    console.log(senha.value);
     const user = users.find(u => u.usuario === login.value && u.senha === senha.value);
 
     if (!user) {
@@ -313,8 +315,12 @@ window.validarLogin = function () {
         tipo: user.tipo
 
     }));
-    if (user.tipo == 'personal') {
+    console.log(user);
 
+    // Armazenar usuário logado
+    localStorage.setItem('currentUser', JSON.stringify(user));
+
+    if (user.tipo == 'personal') {
         window.location.href = './pages/personal/treino/treino.html'
         errorDiv.classList.add('d-none');
         return true;
@@ -325,12 +331,6 @@ window.validarLogin = function () {
         errorDiv.classList.add('d-none');
         return true;
     }
-
-
-
-
-    // Armazenar usuário logado
-    // localStorage.setItem('currentUser', JSON.stringify(user));
 
 }
 
