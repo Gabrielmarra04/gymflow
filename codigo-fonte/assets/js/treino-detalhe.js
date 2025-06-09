@@ -239,15 +239,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function loadExerciciosPorTreino(treinoNome, treinoId) {
         // Recuperar o usuário atual do localStorage
-        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const currentUser = JSON.parse(sessionStorage.getItem('session'))
         
         if (!currentUser || !currentUser.id) {
             elements.exerciciosContainer.innerHTML = '<div class="alert alert-warning">Usuário não identificado. Por favor, faça login novamente.</div>';
             return;
         }
         
-        // Criar uma instância do GymFlowStorage
-        const db = new GymFlowStorage('gymflow');
+       
         
         // Buscar fichas relacionadas ao aluno atual
         const todasFichas = db.get('fichas') || [];
@@ -321,6 +320,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Adicionar cada exercício ao container
         exercicios.forEach((exercicio, index) => {
+            console.log(exercicio)
             const exercicioCard = createExercicioCard(exercicio, index);
             elements.exerciciosContainer.appendChild(exercicioCard);
         });
@@ -334,7 +334,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // Criar a área da imagem
         const imageContainer = document.createElement('div');
         imageContainer.className = 'exercise-image';
-        
+       
+        exercicio.nome = (db.getById('exercicios', exercicio.exercicio_id)).nome
         // Tentar carregar uma imagem para o exercício ou usar um ícone de placeholder
         console.log(exercicio);
         const imageSrc = exercicio.imagem;
@@ -357,7 +358,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Nome do exercício
         const exercicioNome = document.createElement('div');
         exercicioNome.className = 'exercise-name';
-        exercicioNome.textContent = exercicio.nome || 'Exercício ' + (index + 1);
+        exercicioNome.textContent = `#${(index + 1)} ${exercicio.nome}` || 'Exercício ' + (index + 1);
         
         // Metadados do exercício
         const metaContainer = document.createElement('div');
@@ -368,7 +369,7 @@ document.addEventListener('DOMContentLoaded', function() {
         seriesElement.className = 'exercise-series';
         seriesElement.innerHTML = `
             <i class="bi bi-bar-chart meta-icon"></i>
-            Series: ${exercicio.seriesReps || '-'}
+            Series: ${exercicio.instrucoes.seriesReps || '-'}
         `;
         
         // Carga
@@ -376,7 +377,7 @@ document.addEventListener('DOMContentLoaded', function() {
         weightElement.className = 'exercise-weight';
         weightElement.innerHTML = `
             <i class="bi bi-fire meta-icon"></i>
-            Carga: ${exercicio.carga || '-'}
+            Carga: ${exercicio.instrucoes.carga || '-'}
         `;
         
         // Descanso
@@ -384,7 +385,7 @@ document.addEventListener('DOMContentLoaded', function() {
         restElement.className = 'exercise-rest';
         restElement.innerHTML = `
             <i class="bi bi-stopwatch meta-icon"></i>
-            Descanso: 1:00
+            Descanso: ${exercicio.instrucoes.descanso || '-'}
         `;
         
         // Adicionar os elementos ao card

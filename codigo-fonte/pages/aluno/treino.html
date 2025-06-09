@@ -7,7 +7,7 @@
   <title>GymFlow - Painel do Aluno</title>
   <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
-   <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico">
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
       <nav class="menu">
         <img class="logo" src="../../assets/img/GF.png">
         <ul>
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Home">
             <a href="./home.html">
 
 
@@ -40,7 +40,7 @@
 
             </a>
           </li>
-          <li class="item-menu active">
+          <li class="item-menu active" data-bs-toggle="tooltip" data-bs-placement="right" title="Treinos">
             <a href="./treino.html">
 
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -58,7 +58,7 @@
             </a>
 
           </li>
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Vídeos">
             <a href="./videos.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -81,7 +81,7 @@
               </svg>
             </a>
           </li> -->
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Desconectar">
             <a href="../../index.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -128,39 +128,46 @@
         <div class="container-fluid py-4">
           <div class="row">
             <div class="col-12">
-              <h1 class="mb-4">Meus Treinos</h1>
-                                                  <div class="solicitar-ficha mt-4">
-    <button class="btn btn-primary" id="btnSolicitarFicha">Solicitar Nova Ficha</button>
-</div>
+              <!-- <h1 class="mb-4">Meus Treinos</h1> -->
+              <div class="solicitar-ficha mt-4">
+                <button class="btn btn-primary" id="btnSolicitarFicha">Solicitar Nova Ficha</button>
+                <!-- Botão para ver solicitações -->
+                <button class="btn btn-outline-secondary" id="btnVerSolicitacoes" data-bs-toggle="tooltip"
+                  title="Ver minhas solicitações">
+                  <i class="bi bi-list-check"></i>
+                  <span class="visually-hidden">Ver solicitações</span>
+                </button>
+              </div>
 
-<!-- Modal -->
-<div class="modal fade" id="modalFicha" tabindex="-1" aria-labelledby="modalFichaLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="modalFichaLabel">Escolha o foco do treino</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-      </div>
-      <div class="modal-body">
-        <select class="form-select" id="focoTreino">
-          <option selected disabled>Selecione o foco</option>
-          <option value="peito">Peito</option>
-          <option value="abdomen">Abdômen</option>
-          <option value="perna">Perna</option>
-          <option value="costas">Costas</option>
-          <option value="ombro">Ombro</option>
-          <option value="biceps">Bíceps</option>
-          <option value="triceps">Tríceps</option>
-          <option value="fullbody">Corpo inteiro</option>
-        </select>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-        <button type="button" class="btn btn-success" id="confirmarSolicitacao">Confirmar</button>
-      </div>
-    </div>
-  </div>
-</div>
+              <!-- Modal Botao Pedir Treino -->
+              <div class="modal fade" id="modalFicha" tabindex="-1" aria-labelledby="modalFichaLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="modalFichaLabel">Escolha o foco do treino</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+                    <div class="modal-body">
+                      <select class="form-select" id="focoTreino">
+                        <option selected disabled>Selecione o foco</option>
+                        <option value="peito">Peito</option>
+                        <option value="abdomen">Abdômen</option>
+                        <option value="perna">Perna</option>
+                        <option value="costas">Costas</option>
+                        <option value="ombro">Ombro</option>
+                        <option value="biceps">Bíceps</option>
+                        <option value="triceps">Tríceps</option>
+                        <option value="fullbody">Corpo inteiro</option>
+                      </select>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                      <button type="button" class="btn btn-success" id="confirmarSolicitacao">Confirmar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
               <div id="treinosContainer" class="mt-4">
                 <!-- Aqui serão carregados os treinos do aluno -->
                 <div class="d-flex justify-content-center">
@@ -172,10 +179,37 @@
             </div>
           </div>
         </div>
+        <div class="modal fade" id="modalSolicitacoes" tabindex="-1" aria-labelledby="modalSolicitacoesLabel"
+          aria-hidden="true">
+          <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="modalSolicitacoesLabel">Minhas Solicitações</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+              </div>
+              <div class="modal-body">
+                <div id="listaSolicitacoes">
+                  <div class="d-flex justify-content-center">
+                    <div class="spinner-border text-primary" role="status">
+                      <span class="visually-hidden">Carregando...</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </main>
 
       <footer class="root_foot">
-        <span> GYMFLOW - Seu parceiro de treino | <a href="#">📞 Suporte</a> | <a href="#">📜 Termos de
+        <span> GYMFLOW - Seu parceiro de treino | <a
+            href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/documentos/06-Programa%C3%A7%C3%A3o%20de%20Funcionalidades.md"
+            target="_blank">📖
+            Manual de Usuário</a> | <a href="../termos_de_uso_GYMFLOW.pdf" target="_blank">📜 Termos de
             Uso</a></span>
       </footer>
 
@@ -211,7 +245,13 @@
         userNameElement.textContent = currentUser.nome;
       }
     });*/
-
+    //validação de tooltip
+    document.addEventListener('DOMContentLoaded', function () {
+      const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+      tooltipTriggerList.map(function (el) {
+        return new bootstrap.Tooltip(el);
+      });
+    });
   </script>
 </body>
 

@@ -80,7 +80,7 @@
 | RF-10  | O site deve permitir que novos usuários se cadastrem, fornecendo informações como: Nome, idade, gênero, altura, peso...  | Alta |
 | RF-11  | O sistema deve permitir que o personal trainer cadastre e exclua exercícios  | Média |
 | RF-12  | O sistema deve permitir que o usuário modifique os detalhes de um exercício existente para cada ficha de treinamento.  | Média |
-
+| RF-13 | O sistema deve possuir um botao que permita o aluno solicitar uma nova ficha ou uma reavaliaçao da ficha existente | Média |
 
 \*\*Prioridade: Alta / Média / Baixa.
 
