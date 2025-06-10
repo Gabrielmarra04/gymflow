@@ -426,12 +426,13 @@ class CalendarioSemana {
 
 
     init() {
-        
-        
+
+
         this.showFichasHeader();
+        this.gerarHTMLFichasTreinoHoje();
 
 
-        
+
     }
 
     showFichasHeader() {
@@ -441,7 +442,7 @@ class CalendarioSemana {
             header.innerHTML = `
                   <span>  ${fichasHoje.map(ficha => `${ficha.nome} - ${painelAlertaAluno.obterExerciciosFicha(ficha)}`).join(' | ')} </span>
                    `;
-        } else {    
+        } else {
             header.innerHTML = `
                 <span>Hoje não há treinos agendados</span>
             `;
@@ -608,6 +609,54 @@ class CalendarioSemana {
         }
 
         return proximosTreinos;
+    }
+
+    // Gera HTML das fichas de treino de hoje
+    gerarHTMLFichasTreinoHoje() {
+
+
+        let content = document.querySelector('.painel-ficha-content');
+        if (content) {
+
+          
+            content.innerHTML = ''; // Limpa o conteúdo atual   
+            const fichasHoje = this.getFichasTreinoHoje();
+            if (fichasHoje.length === 0) {
+                content.innerHTML = '<p>Nenhum treino programado para hoje.</p>';
+                return;
+            }
+
+
+
+            fichasHoje.forEach(ficha => {
+                const quantidadeExercicios = ficha.exercicios ? ficha.exercicios.length : 0;
+                const nomePersonal = ficha.personalNome || 'Personal';
+                content.insertAdjacentHTML('beforeend', `
+                <div class="ficha-item">
+                    <div class="ficha-imagem">
+                        <img src="../../assets/img/empty.jpg" alt="Treino de Força">
+                    </div>
+                    <div class="ficha-info">
+                        <span class="ficha-titulo">${ficha.nome}</span>
+                        <div class="ficha-detalhes">
+                            <span class="ficha-personal">Prof. ${nomePersonal}</span>
+                            <span class="ficha-quantidade-exercicio">${quantidadeExercicios} Exercício${quantidadeExercicios !== 1 ? 's' : ''}</span>
+                        </div>
+                    </div>
+                </div>
+            `);
+
+            });
+
+         
+
+        }
+
+
+
+
+
+
     }
 }
 

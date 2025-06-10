@@ -51,9 +51,11 @@
   display: block;
   padding: 6px 8px;
 }
-.painel-alertas .painel-alerta-header .painel-alerta-action .dropdown-toggle:after {
+.painel-alertas
+  .painel-alerta-header
+  .painel-alerta-action
+  .dropdown-toggle:after {
   display: none;
-
 }
 .painel-alertas .painel-alerta-content {
   flex: 1 1 0;
@@ -185,7 +187,7 @@
   color: white;
 }
 .calendario-semana .day-semana.treino {
-  border:none;
+  border: none;
   background-color: #e95d2c;
   color: white;
 }
@@ -197,7 +199,59 @@
 }
 
 #titulo-fichas-hoje span {
- font-size: 18px; 
+  font-size: 18px;
   text-transform: uppercase;
   color: #e95d2c;
+}
+
+.painel-fichas {
+  overflow-y: auto;
+  width: 400px;
+}
+
+.painel-ficha-content .ficha-item {
+  height: 120px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  background: #455865;
+  border-radius: 10px;
+}
+
+.painel-ficha-content .ficha-item .ficha-imagem {
+  width: 110px;
+  height: 110px;
+  border-radius: 10px;
+  background-color: #ccc;
+}
+.painel-ficha-content .ficha-item .ficha-imagem img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+.painel-ficha-content .ficha-item .ficha-info {
+  flex: 1;
+  height: 100%;
+  padding: 6px;
+  margin-left: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.painel-ficha-content .ficha-item .ficha-info .ficha-detalhes {
+  display: flex;
+  flex-direction: column;
+}
+.painel-ficha-content .ficha-item .ficha-info .ficha-titulo {
+  font-size: 19px;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.painel-ficha-titulo{
+    margin: 13px 0px;
+    display: block;
+    text-transform: uppercase;
 }
