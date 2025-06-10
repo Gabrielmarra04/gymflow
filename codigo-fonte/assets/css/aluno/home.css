@@ -167,7 +167,7 @@
 }
 .calendario-semana .day-semana {
   height: 60px;
-  width: 47px;
+  width: 60px;
   padding: 2px;
   cursor: pointer;
   display: flex;
