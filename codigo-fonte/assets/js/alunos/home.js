@@ -39,7 +39,7 @@ class PainelAlertasAluno {
     }
 
     obterAlunoLogado() {
-        // Assumindo que o ID do aluno logado está armazenado no localStorage
+
         const session = JSON.parse(sessionStorage.getItem('session'));
 
         if (!session.id) return null;
@@ -95,8 +95,8 @@ class PainelAlertasAluno {
 
         // Verificar se já existe um alerta de treino para hoje
         const hoje = new Date().toDateString();
-        const alertasHoje = this.db.find('alertas', 'user_id', aluno.id).filter(alerta => {            
-           return alerta.tipo === 'treino' && new Date(alerta.created).toDateString() === hoje && alerta.titulo != undefined
+        const alertasHoje = this.db.find('alertas', 'user_id', aluno.id).filter(alerta => {
+            return alerta.tipo === 'treino' && new Date(alerta.created).toDateString() === hoje && alerta.titulo != undefined
         }
 
         );
@@ -170,12 +170,12 @@ class PainelAlertasAluno {
 
     obterExerciciosFicha(ficha) {
         if (!ficha.exercicios || ficha.exercicios.length === 0) {
-            return "Exercícios programados";
+            return "";
         }
 
         const nomesExercicios = ficha.exercicios.slice(0, 2).map(ex => {
             const exercicio = this.db.getById('exercicios', ex.exercicio_id);
-            return exercicio ? exercicio.nome : "Exercício";
+            return exercicio ? exercicio.nome : "Exercicio excluído";
         });
 
         if (ficha.exercicios.length > 2) {
@@ -221,7 +221,7 @@ class PainelAlertasAluno {
         }
 
         const diaAtual = this.obterDiaAtual();
-     
+
 
         // Verificar se é o dia correto
         if (alerta.agenda_dia !== diaAtual) {
@@ -410,7 +410,281 @@ class PainelAlertasAluno {
 
 
 }
-
 // Inicializar o sistema quando a página carregar
 let painelAlertaAluno = new PainelAlertasAluno();
+
+class CalendarioSemana {
+    constructor(alunoId) {
+        this.alunoId = alunoId;
+        this.storage = new GymFlowStorage("gymflow");
+        this.diasSemana = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
+        this.nomesDias = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
+        this.hoje = new Date();
+        this.fichasAluno = this.getFichasAluno();
+        this.init();
+    }
+
+
+    init() {
+
+
+        this.showFichasHeader();
+        this.gerarHTMLFichasTreinoHoje();
+
+
+
+    }
+
+    showFichasHeader() {
+        const fichasHoje = this.getFichasDoTreinoHoje();
+        const header = document.querySelector('#titulo-fichas-hoje');
+        if (fichasHoje.length > 0) {
+            header.innerHTML = `
+                  <span>  ${fichasHoje.map(ficha => `${ficha.nome} - ${painelAlertaAluno.obterExerciciosFicha(ficha)}`).join(' | ')} </span>
+                   `;
+        } else {
+            header.innerHTML = `
+                <span>Hoje não há treinos agendados</span>
+            `;
+        }
+    }
+
+    // Busca todas as fichas do aluno
+    getFichasAluno() {
+        const fichas = this.storage.get('fichas');
+        return fichas.filter(ficha => ficha.alunoId === this.alunoId);
+    }
+
+    // Retorna o dia da semana atual no formato usado nas fichas
+    getDiaAtual() {
+        return this.diasSemana[this.hoje.getDay()];
+    }
+
+    // Verifica se um dia tem treino em alguma ficha
+    temTreino(dia) {
+        return this.fichasAluno.some(ficha =>
+            ficha.diasSemana && ficha.diasSemana.includes(dia)
+        );
+    }
+
+    // Retorna as fichas que tem treino no dia atual
+    getFichasDoTreinoHoje() {
+        const diaAtual = this.getDiaAtual();
+        return this.fichasAluno.filter(ficha =>
+            ficha.diasSemana && ficha.diasSemana.includes(diaAtual)
+        );
+    }
+
+
+    getStatusTreino(dia) {
+
+        // verificar posibilidade de um status de treino
+
+        const fichaComTreino = this.fichasAluno.find(ficha =>
+            ficha.diasSemana && ficha.diasSemana.includes(dia)
+        );
+        if (!fichaComTreino) return '';
+
+        return "treino"
+    }
+
+    // Retorna os dados da semana atual
+    getDadosSemana() {
+        const inicioSemana = new Date(this.hoje);
+        const diaAtual = this.hoje.getDay();
+
+        // Calcula o início da semana (domingo)
+        inicioSemana.setDate(this.hoje.getDate() - diaAtual);
+
+        const dadosSemana = [];
+
+        for (let i = 0; i < 7; i++) {
+            const data = new Date(inicioSemana);
+            data.setDate(inicioSemana.getDate() + i);
+
+            const diaSemana = this.diasSemana[i];
+            const isHoje = data.toDateString() === this.hoje.toDateString();
+            const temTreino = this.temTreino(diaSemana);
+            const statusTreino = this.getStatusTreino(diaSemana);
+
+            // Define as classes CSS
+            let classes = ['day-semana'];
+            if (isHoje) classes.push('hoje');
+            if (temTreino && isHoje) classes.push('treino');
+            if (temTreino && !isHoje) classes.push('agenda');
+
+            dadosSemana.push({
+                nome: this.nomesDias[i],
+                numero: data.getDate().toString().padStart(2, '0'),
+                dia: diaSemana,
+                classes: classes.join(' '),
+                status: statusTreino,
+                isHoje: isHoje,
+                temTreino: temTreino
+            });
+        }
+
+        return dadosSemana;
+    }
+
+    // Gera o HTML do calendário
+    gerarHTML() {
+        const dadosSemana = this.getDadosSemana();
+
+        let html = '<div class="calendario-semana">';
+
+        dadosSemana.forEach(dia => {
+            html += `
+                <div class="${dia.classes}">
+                    <span class="nome-dia">${dia.nome}</span>
+                    <span class="numero-dia">${dia.numero}</span>
+                    ${dia.status ? `<span class="status-dia">${dia.status}</span>` : ''}
+                </div>
+            `;
+        });
+
+        html += '</div>';
+
+        return html;
+    }
+
+    // Renderiza o calendário em um elemento específico
+    renderizar(elementoId) {
+        const elemento = document.getElementById(elementoId);
+        if (elemento) {
+            elemento.innerHTML = this.gerarHTML();
+        } else {
+            console.error(`Elemento com ID '${elementoId}' não encontrado`);
+        }
+    }
+
+    // Atualiza o calendário (útil quando as fichas são modificadas)
+    atualizar() {
+        this.fichasAluno = this.getFichasAluno();
+    }
+
+    // Métodos utilitários adicionais
+
+    // Retorna todas as fichas com treino hoje
+    getFichasTreinoHoje() {
+        const diaAtual = this.getDiaAtual();
+        return this.fichasAluno.filter(ficha =>
+            ficha.diasSemana && ficha.diasSemana.includes(diaAtual)
+        );
+    }
+
+    // Verifica se hoje é dia de treino
+    isTreinoHoje() {
+        return this.temTreino(this.getDiaAtual());
+    }
+
+    // Retorna quantos dias de treino tem na semana
+    getQuantidadeTreinosSemana() {
+        let contador = 0;
+        this.diasSemana.forEach(dia => {
+            if (this.temTreino(dia)) contador++;
+        });
+        return contador;
+    }
+
+    // Retorna os próximos dias de treino
+    getProximosTreinos(quantidade = 3) {
+        const proximosTreinos = [];
+        const dataAtual = new Date(this.hoje);
+
+        for (let i = 1; i <= 7 && proximosTreinos.length < quantidade; i++) {
+            const proximaData = new Date(dataAtual);
+            proximaData.setDate(dataAtual.getDate() + i);
+
+            const diaProximo = this.diasSemana[proximaData.getDay()];
+
+            if (this.temTreino(diaProximo)) {
+                proximosTreinos.push({
+                    data: proximaData,
+                    dia: diaProximo,
+                    nome: this.nomesDias[proximaData.getDay()],
+                    status: this.getStatusTreino(diaProximo)
+                });
+            }
+        }
+
+        return proximosTreinos;
+    }
+
+    // Gera HTML das fichas de treino de hoje
+    gerarHTMLFichasTreinoHoje() {
+
+
+        let content = document.querySelector('.painel-ficha-content');
+        if (content) {
+
+          
+            content.innerHTML = ''; // Limpa o conteúdo atual   
+            const fichasHoje = this.getFichasTreinoHoje();
+            if (fichasHoje.length === 0) {
+                content.innerHTML = '<p>Nenhum treino programado para hoje.</p>';
+                return;
+            }
+
+
+
+            fichasHoje.forEach(ficha => {
+                const quantidadeExercicios = ficha.exercicios ? ficha.exercicios.length : 0;
+                const nomePersonal = ficha.personalNome || 'Personal';
+                content.insertAdjacentHTML('beforeend', `
+                <div class="ficha-item">
+                    <div class="ficha-imagem">
+                        <img src="../../assets/img/empty.jpg" alt="Treino de Força">
+                    </div>
+                    <div class="ficha-info">
+                        <span class="ficha-titulo">${ficha.nome}</span>
+                        <div class="ficha-detalhes">
+                            <span class="ficha-personal">Prof. ${nomePersonal}</span>
+                            <span class="ficha-quantidade-exercicio">${quantidadeExercicios} Exercício${quantidadeExercicios !== 1 ? 's' : ''}</span>
+                        </div>
+                    </div>
+                </div>
+            `);
+
+            });
+
+         
+
+        }
+
+
+
+
+
+
+    }
+}
+
+let calendario;
+try {
+
+    const session = JSON.parse(sessionStorage.getItem('session'));
+
+    if (session.id) {
+        calendario = new CalendarioSemana(session.id);
+
+        calendario.renderizar('calendario-container');
+    } else {
+        alert('ERRO no calendario, nenhum aluno logado encontrado. Verifique a sessão.');
+    }
+
+} catch (error) {
+    console.error('Erro ao iniciar calendario', error);
+}
+
+// Verificar se hoje é dia de treino
+//console.log('Hoje é dia de treino:', calendario.isTreinoHoje());
+
+// Obter ID da ficha do treino de hoje
+console.log('ID da ficha de hoje:', calendario.getFichasDoTreinoHoje());
+
+// Obter próximos treinos
+console.log('Próximos treinos:', calendario.getProximosTreinos());
+
+
 
