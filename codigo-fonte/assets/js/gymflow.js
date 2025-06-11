@@ -271,10 +271,10 @@ window.validarLogin = function () {
     const errorDiv = document.getElementById('loginError');
 
     // Default admin login check
-    if (login.value === 'admin' && senha.value === 'admin') {
-        errorDiv.classList.add('d-none');
-        return 'personal'; // Admin is treated as personal
-    }
+    // if (login.value === 'admin' && senha.value === 'admin') {
+    //     errorDiv.classList.add('d-none');
+    //     return 'personal'; // Admin is treated as personal
+    // }
     
 
     if (!login || !senha || !errorDiv) {

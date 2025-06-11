@@ -440,7 +440,7 @@ fieldset legend {
 
 .video-info h3 {
   margin: 0 0 5px 0;
-  color: #e95d2c;
+  color: #ffff;
   font-size: 1.2rem;
 }
 
@@ -496,7 +496,7 @@ fieldset legend {
 
 /* Estilos para remoção de vídeos */
 .delete-btn {
-  background: #ff4444;
+  background: #dc3545;
   color: white;
   border: none;
   padding: 8px 15px;
