@@ -9,7 +9,7 @@
   --menu-border: #f0f0f087;
   --menu-icon: #e95d2c;
   --menu-hover: #b0cee252;
-  --scrollbar-track: #1a2730;
+  --scrollbar-track:rgba(26, 39, 48, 0);
   --scrollbar-thumb: #e95d2c;
   --scrollbar-thumb-hover: #e95d2c;
 }

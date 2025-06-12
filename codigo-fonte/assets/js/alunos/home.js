@@ -667,8 +667,8 @@ try {
 
     if (session.id) {
         calendario = new CalendarioSemana(session.id);
-
         calendario.renderizar('calendario-container');
+        
     } else {
         alert('ERRO no calendario, nenhum aluno logado encontrado. Verifique a sessão.');
     }
