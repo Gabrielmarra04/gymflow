@@ -39,7 +39,7 @@ document.getElementById("confirmarSolicitacao").addEventListener("click", () => 
     user.ultimaFicha = new Date().toISOString();
     sessionStorage.setItem('session', JSON.stringify(user));
     
-    alert(`Ficha solicitada com foco em: ${foco}`);
+    // alert(`Ficha solicitada com foco em: ${foco}`);
     bootstrap.Modal.getInstance(document.getElementById('modalFicha')).hide();
     
     // Debug

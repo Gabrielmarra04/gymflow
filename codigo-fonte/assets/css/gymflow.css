@@ -839,3 +839,27 @@ fieldset legend {
 .col-right .root_body #modalFicha .modal-footer #confirmarSolicitacao:hover {
   background-color: #d85b2c;
 }
+
+body {
+  /* só pra ativar scroll */
+  scrollbar-width: thin;
+  scrollbar-color: #e95d2c #1a2730;
+}
+
+/* Chrome */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a2730;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #e95d2c;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e95d2c;
+}
