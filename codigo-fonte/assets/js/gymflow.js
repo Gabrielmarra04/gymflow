@@ -1,6 +1,5 @@
 let db = new GymFlowStorage("gymflow");
 
-
 document.addEventListener('DOMContentLoaded', function () {
     // Elementos do DOM
     const elements = {
@@ -319,6 +318,9 @@ window.validarLogin = function () {
         tipo: user.tipo
 
     }));
+
+    // Armazenar usuário logado
+    localStorage.setItem('currentUser', JSON.stringify(user));
     if (user.tipo == 'personal') {
 
         window.location.href = './pages/personal/treino/treino.html'
@@ -332,8 +334,6 @@ window.validarLogin = function () {
         return true;
     }
 
-    // Armazenar usuário logado
-    localStorage.setItem('currentUser', JSON.stringify(user));
     
     errorDiv.classList.add('d-none');
     // Return user type - if tipo is not set or is not 'personal', it's an 'aluno'

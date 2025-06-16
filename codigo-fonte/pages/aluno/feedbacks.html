@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GymFlow - Feedbacks dos Alunos</title>
+  <title>GymFlow - Meus Feedbacks</title>
   <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
   <!-- Google Fonts -->
@@ -71,6 +71,18 @@
       font-style: italic;
       color: rgba(255, 255, 255, 0.7);
     }
+
+    .personal-trainer-info {
+      background: rgba(233, 93, 44, 0.1);
+      border-left: 3px solid #E95D2C;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+
+    .personal-trainer-info small {
+      color: rgba(255, 255, 255, 0.8);
+    }
   </style>
 </head>
 
@@ -79,9 +91,9 @@
   <div class="container page_root">
     <div class="col-left">
       <nav class="menu">
-        <img class="logo" src="../../assets/img/GF.png">
+        <img class="logo" src="../../assets/img/GF.png" alt="GymFlow Logo">
         <ul>
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Home">
             <a href="./home.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -93,20 +105,7 @@
               </svg>
             </a>
           </li>
-          <li class="item-menu">
-            <a href="./alunos.html">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
-                class="icon icon-tabler icons-tabler-outline icon-tabler-users">
-                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
-                <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
-              </svg>
-            </a>
-          </li>
-          <li class="item-menu">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Treinos">
             <a href="./treino.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -122,19 +121,29 @@
               </svg>
             </a>
           </li>
-          <li class="item-menu active">
-            <a href="./feedbacks.html">
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Vídeos">
+            <a href="./videos.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
-                class="icon icon-tabler icons-tabler-outline icon-tabler-message">
+                class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube">
                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M8 9h8" />
-                <path d="M8 13h6" />
-                <path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z" />
+                <path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" />
+                <path d="M10 9l5 3l-5 3z" />
               </svg>
             </a>
           </li>
-          <li class="item-menu">
+          <li class="item-menu active" data-bs-toggle="tooltip" data-bs-placement="right" title="Feedbacks Enviados">
+            <a href="./feedbacks.html">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-message-circle">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M3 20l1.3 -3.9a9 8 0 1 1 3.4 2.9l-4.7 1" />
+                <path d="M12 12l0 .01" />
+                <path d="M8 12l0 .01" />
+                <path d="M16 12l0 .01" />
+              </svg>
+            </a>
+          </li>
+          <li class="item-menu" data-bs-toggle="tooltip" data-bs-placement="right" title="Desconectar">
             <a href="../../index.html">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
@@ -154,14 +163,14 @@
         <div class="header-main">
           <nav aria-label="breadcrumb" class="breadcrumb-nav">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item active" aria-current="page">Feedbacks</li>
+              <li class="breadcrumb-item active" aria-current="page">Meus Feedbacks</li>
             </ol>
           </nav>
           <div class="logo-gym">
             <img class="pucminas" src="../../assets/img/pucminas.png" alt="PucMinas">
             <div class="acadPuc">
               <span class="academia">Academia Puc Minas</span>
-              <span class="personal" id="userName">Personal Trainer</span>
+              <span class="personal" id="userName">Aluno</span>
             </div>
           </div>
         </div>
@@ -171,7 +180,7 @@
         <div class="container-fluid py-4">
           <div class="row">
             <div class="col-12">
-              <h2 class="mb-4">Feedbacks dos Alunos</h2>
+              <h2 class="mb-4">Meus Feedbacks Enviados</h2>
               
               <div id="feedbacksContainer">
                 <!-- Feedbacks serão carregados aqui -->
@@ -209,32 +218,32 @@
         userNameElement.textContent = currentUser.nome;
       }
       
-      // Verificar se o usuário é um personal trainer
-      if (!currentUser || currentUser.tipo !== 'personal') {
+      // Verificar se o usuário é um aluno
+      if (!currentUser || (currentUser.tipo !== 'aluno' && currentUser.tipo !== 'trainer')) {
         feedbacksContainer.innerHTML = '<div class="alert alert-warning">Você não tem permissão para acessar esta página.</div>';
         return;
       }
       
-      // Carregar os feedbacks do personal
-      loadFeedbacks(currentUser.id);
+      // Carregar os feedbacks do aluno
+      loadMyFeedbacks(currentUser.id);
     });
     
-    function loadFeedbacks(personalId) {
+    function loadMyFeedbacks(alunoId) {
       const feedbacksContainer = document.getElementById('feedbacksContainer');
       const db = new GymFlowStorage('gymflow');
       
       // Obter todos os feedbacks
       const allFeedbacks = db.get('feedbacks') || [];
       
-      // Filtrar feedbacks para este personal
-      const myFeedbacks = allFeedbacks.filter(feedback => feedback.personalId === personalId);
+      // Filtrar feedbacks enviados por este aluno
+      const myFeedbacks = allFeedbacks.filter(feedback => feedback.alunoId === alunoId);
       
       // Ordenar por data (mais recentes primeiro)
       myFeedbacks.sort((a, b) => new Date(b.dataCriacao) - new Date(a.dataCriacao));
       
       // Exibir os feedbacks
       if (myFeedbacks.length === 0) {
-        feedbacksContainer.innerHTML = '<div class="no-feedbacks">Nenhum feedback recebido ainda.</div>';
+        feedbacksContainer.innerHTML = '<div class="no-feedbacks">Você ainda não enviou nenhum feedback.</div>';
         return;
       }
       
@@ -242,6 +251,9 @@
       let feedbacksHTML = '';
       
       myFeedbacks.forEach(feedback => {
+        // Buscar informações do personal trainer
+        const personalTrainerInfo = enhanceFeedbackWithUserInfo(feedback);
+        
         // Formatar a data
         const data = new Date(feedback.dataCriacao);
         const dataFormatada = data.toLocaleDateString('pt-BR', { 
@@ -270,8 +282,10 @@
           <div class="feedback-card">
             <div class="feedback-header">
               <div>
-                <h5 class="mb-0">${feedback.alunoNome}</h5>
-                <div class="small">${feedback.treinoNome}</div>
+                <h5 class="mb-0">${feedback.treinoNome}</h5>
+                <div class="personal-trainer-info">
+                  <small>Enviado para: <strong>${personalTrainerInfo.personalTrainerNome}</strong></small>
+                </div>
               </div>
               <div class="feedback-rating">${emoji}</div>
             </div>
@@ -295,6 +309,21 @@
       });
       
       feedbacksContainer.innerHTML = feedbacksHTML;
+    }
+    
+    // Função para adicionar informações do personal trainer
+    function enhanceFeedbackWithUserInfo(feedback) {
+      const db = new GymFlowStorage('gymflow');
+      const personals = db.get('alunos') || [];
+      console.log(feedback);
+      console.log(personals);
+
+      // Get personal trainer info
+      const personalTrainer = personals.find(personal => personal.id === feedback.personalId);
+      console.log(personalTrainer);
+      feedback.personalTrainerNome = personalTrainer ? personalTrainer.nome : 'Personal não encontrado';
+
+      return feedback;
     }
   </script>
 </body>

@@ -203,6 +203,7 @@ try {
         }
 
         handleSaveExercicio() {
+            
             if (!this.formNameExercicioElement || !this.formNameGrupoElement) {
                 console.error("Elementos do formulário para novo exercício não encontrados.");
                 return;
@@ -401,6 +402,8 @@ try {
                         return;
                     }
 
+                    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
                     // Cria a ficha
                     const novaFicha = {
                         nome: nomeFicha,
@@ -410,7 +413,7 @@ try {
                         exercicios: this.exercicios,
                         dataCriacao: this.dataCriacao,
                         personalNome: session.nome ? session.nome : "Não identificado",
-                        createdBy: 'personal'
+                        createdBy: currentUser.id
                     };
 
                     if (this.fichaIdUpdate) {
