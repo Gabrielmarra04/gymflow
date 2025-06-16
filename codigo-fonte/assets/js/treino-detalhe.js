@@ -19,13 +19,21 @@ document.addEventListener('DOMContentLoaded', function() {
         timerInterval: null,
         totalExercises: 0,
         completedExercises: 0,
-        exerciseCards: []
+        exerciseCards: [],
+        currentTreinoId: null,
+        completedExerciseIds: []
     };
+
+    // Chave para armazenar o estado no sessionStorage
+    const TRAINING_STATE_KEY = 'gymflow_training_state';
 
     // Inicialização
     init();
 
     function init() {
+        // Verificar se já existe um treino em andamento
+        loadTrainingStateFromStorage();
+        
         // Verificar se estamos na página de detalhes do treino
         if (elements.exerciciosContainer) {
             // Obter os parâmetros da URL
@@ -40,6 +48,9 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
         
+        // Atualizar estado do botão após carregar o estado
+        updateStartButtonState();
+        
         // Adicionar event listeners para os botões de controle
         if (elements.startButton) {
             elements.startButton.addEventListener('click', startTraining);
@@ -50,12 +61,127 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // Função para salvar o estado do treino no sessionStorage
+    function saveTrainingStateToStorage() {
+        const stateToSave = {
+            active: trainingState.active,
+            startTime: trainingState.startTime ? trainingState.startTime.getTime() : null,
+            totalExercises: trainingState.totalExercises,
+            completedExercises: trainingState.completedExercises,
+            currentTreinoId: trainingState.currentTreinoId,
+            completedExerciseIds: trainingState.completedExerciseIds
+        };
+        
+        sessionStorage.setItem(TRAINING_STATE_KEY, JSON.stringify(stateToSave));
+    }
+
+    // Função para carregar o estado do treino do sessionStorage
+    function loadTrainingStateFromStorage() {
+        const savedState = sessionStorage.getItem(TRAINING_STATE_KEY);
+        if (savedState) {
+            try {
+                const parsedState = JSON.parse(savedState);
+                
+                // Restaurar o estado
+                trainingState.active = parsedState.active;
+                trainingState.startTime = parsedState.startTime ? new Date(parsedState.startTime) : null;
+                trainingState.totalExercises = parsedState.totalExercises || 0;
+                trainingState.completedExercises = parsedState.completedExercises || 0;
+                trainingState.currentTreinoId = parsedState.currentTreinoId;
+                trainingState.completedExerciseIds = parsedState.completedExerciseIds || [];
+                
+                // Se houver um treino ativo, restaurar a interface
+                if (trainingState.active && trainingState.startTime) {
+                    restoreTrainingInterface();
+                }
+            } catch (error) {
+                console.error('Erro ao carregar estado do treino:', error);
+                clearTrainingStateFromStorage();
+            }
+        }
+    }
+
+    // Função para limpar o estado do treino do sessionStorage
+    function clearTrainingStateFromStorage() {
+        sessionStorage.removeItem(TRAINING_STATE_KEY);
+    }
+
+    // Função para atualizar o estado visual do botão de iniciar treino
+    function updateStartButtonState() {
+        if (!elements.startButton) return;
+        
+        // Obter o ID do treino atual
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentTreinoId = urlParams.get('id');
+        
+        // Remover todas as classes de estado
+        elements.startButton.classList.remove('has-active-training', 'training-active');
+        
+        if (trainingState.active) {
+            if (trainingState.currentTreinoId === currentTreinoId) {
+                // Treino ativo para esta ficha
+                elements.startButton.classList.add('training-active');
+                elements.startButton.textContent = 'Treino em andamento';
+            } else {
+                // Treino ativo para outra ficha
+                elements.startButton.classList.add('has-active-training');
+                elements.startButton.textContent = 'Novo treino';
+            }
+        } else {
+            // Nenhum treino ativo
+            elements.startButton.textContent = 'Iniciar treino';
+        }
+    }
+
+    // Função para restaurar a interface do treino
+    function restoreTrainingInterface() {
+        if (elements.treinoContainer) {
+            elements.treinoContainer.classList.add('training-mode-active');
+        }
+        
+        // Reiniciar o timer
+        if (trainingState.active && trainingState.startTime) {
+            startTimer();
+        }
+        
+        // Atualizar o progresso
+        updateTrainingProgress();
+        
+        // Atualizar o estado do botão
+        updateStartButtonState();
+    }
+
+    // Função para verificar se já existe um treino em andamento para outro treino
+    function hasActiveTrainingForDifferentWorkout(currentTreinoId) {
+        return trainingState.active && 
+               trainingState.currentTreinoId && 
+               trainingState.currentTreinoId !== currentTreinoId;
+    }
+
     // Função para iniciar o modo de treino
     function startTraining() {
-        if (trainingState.active) return;
+        // Obter o ID do treino atual
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentTreinoId = urlParams.get('id');
+        
+        // Verificar se já existe um treino ativo para outro treino
+        if (hasActiveTrainingForDifferentWorkout(currentTreinoId)) {
+            if (!confirm('Já existe um treino em andamento para outra ficha. Deseja finalizar o treino anterior e iniciar este?')) {
+                return;
+            }
+            // Finalizar o treino anterior
+            resetTrainingState();
+        }
+        
+        // Se já estiver ativo para este treino, não fazer nada
+        if (trainingState.active && trainingState.currentTreinoId === currentTreinoId) {
+            return;
+        }
         
         trainingState.active = true;
         trainingState.startTime = new Date();
+        trainingState.currentTreinoId = currentTreinoId;
+        trainingState.completedExerciseIds = [];
         
         // Adicionar classe para ativar o modo de treino
         elements.treinoContainer.classList.add('training-mode-active');
@@ -65,6 +191,12 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Atualizar os cards de exercício para o modo de treino
         updateExerciseCardsForTraining();
+        
+        // Atualizar estado do botão
+        updateStartButtonState();
+        
+        // Salvar estado
+        saveTrainingStateToStorage();
     }
     
     // Função para iniciar o timer
@@ -95,7 +227,9 @@ document.addEventListener('DOMContentLoaded', function() {
         const formattedTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
         
         // Atualizar o display do timer
-        elements.timerDisplay.textContent = formattedTime;
+        if (elements.timerDisplay) {
+            elements.timerDisplay.textContent = formattedTime;
+        }
     }
     
     // Função para finalizar o treino
@@ -113,67 +247,92 @@ document.addEventListener('DOMContentLoaded', function() {
         feedbackModal.show();
     }
     
+    // Função para limpar todos os checkboxes e elementos de treino
+    function clearAllExerciseCheckboxes() {
+        if (elements.exerciciosContainer) {
+            const allExerciseCards = elements.exerciciosContainer.querySelectorAll('.exercise-card');
+            allExerciseCards.forEach(card => {
+                // Remover classe de completado
+                card.classList.remove('completed');
+                
+                // Remover todos os elementos de check (pode haver múltiplos)
+                const checkElements = card.querySelectorAll('.exercise-check');
+                checkElements.forEach(element => element.remove());
+                
+                // Remover todos os números do exercício (pode haver múltiplos)
+                const exerciseNumbers = card.querySelectorAll('.exercise-number');
+                exerciseNumbers.forEach(element => element.remove());
+                
+                // Log para debug
+                console.log('Limpeza de exercício:', {
+                    cardId: card.dataset.exercicioId,
+                    checkElementsRemoved: checkElements.length,
+                    numbersRemoved: exerciseNumbers.length
+                });
+            });
+        }
+    }
+
     // Função para resetar o estado do treino
     function resetTrainingState() {
-        trainingState = {
-            active: false,
-            startTime: null,
-            timerInterval: null,
-            totalExercises: trainingState.totalExercises,
-            completedExercises: 0,
-            exerciseCards: trainingState.exerciseCards
-        };
-
-        // Remover classe do modo de treino
-        elements.treinoContainer.classList.remove('training-mode-active');
-
-        // Remover o timer
+        // Salvar referência aos cards antes de limpar o estado
+        const currentExerciseCards = trainingState.exerciseCards || [];
+        
+        // Limpar o timer
         if (trainingState.timerInterval) {
             clearInterval(trainingState.timerInterval);
             trainingState.timerInterval = null;
         }
         
-        // Resetar UI
-        elements.progressBar.style.width = '0%';
-        elements.progressText.textContent = '0%';
-        elements.timerDisplay.textContent = '00:00';
+        // Limpar todos os checkboxes e elementos visuais do treino
+        clearAllExerciseCheckboxes();
         
-        // Resetar status dos exercícios
-        trainingState.exerciseCards.forEach(card => {
-            card.classList.remove('completed');
-            const checkElement = card.querySelector('.exercise-check');
-            if (checkElement) {
-                checkElement.classList.remove('completed');
-                const checkIcon = card.querySelector('.bi-check-lg');
-                if (checkIcon) {
-                    checkIcon.remove();
-                }
-                const exerciseNumber = card.querySelector('.exercise-number');
-                if (exerciseNumber) {
-                    exerciseNumber.remove();
-                }
+        // Resetar estado
+        trainingState = {
+            active: false,
+            startTime: null,
+            timerInterval: null,
+            totalExercises: 0,
+            completedExercises: 0,
+            exerciseCards: [],
+            currentTreinoId: null,
+            completedExerciseIds: []
+        };
 
-            }
-
-            checkElement.remove();
-        });
+        // Remover classe do modo de treino
+        if (elements.treinoContainer) {
+            elements.treinoContainer.classList.remove('training-mode-active');
+        }
+        
+        // Resetar UI
+        if (elements.progressBar) {
+            elements.progressBar.style.width = '0%';
+        }
+        if (elements.progressText) {
+            elements.progressText.textContent = '0%';
+        }
+        if (elements.timerDisplay) {
+            elements.timerDisplay.textContent = '00:00';
+        }
+        
+        // Limpar do storage
+        clearTrainingStateFromStorage();
+        
+        // Atualizar estado do botão
+        updateStartButtonState();
     }
     
     // Função para atualizar os cards de exercício para o modo de treino
     function updateExerciseCardsForTraining() {
-        // Resetar contadores
-        trainingState.totalExercises = 0;
-        trainingState.completedExercises = 0;
-        trainingState.exerciseCards = [];
-        
         // Obter todos os cards de exercício
         const exerciseCards = elements.exerciciosContainer.querySelectorAll('.exercise-card');
         trainingState.totalExercises = exerciseCards.length;
+        trainingState.exerciseCards = Array.from(exerciseCards);
         
         // Adicionar elementos de check e número para cada card
         exerciseCards.forEach((card, index) => {
-            // Adicionar ao estado
-            trainingState.exerciseCards.push(card);
+            // Obter o ID do exercício
+            const exercicioId = card.dataset.exercicioId;
             
             // Adicionar número do exercício
             const exerciseNumber = document.createElement('div');
@@ -182,7 +341,10 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // Se o card já não tiver o número, adicionar
             if (!card.querySelector('.exercise-number')) {
-                card.querySelector('.exercise-image').appendChild(exerciseNumber);
+                const imageContainer = card.querySelector('.exercise-image');
+                if (imageContainer) {
+                    imageContainer.appendChild(exerciseNumber);
+                }
             }
             
             // Adicionar botão de check
@@ -194,21 +356,34 @@ document.addEventListener('DOMContentLoaded', function() {
                 checkIcon.className = 'bi bi-check-lg';
                 checkButton.appendChild(checkIcon);
                 
+                // Verificar se este exercício já foi completado (estado persistido)
+                if (exercicioId && trainingState.completedExerciseIds.includes(exercicioId)) {
+                    card.classList.add('completed');
+                    checkButton.classList.add('completed');
+                }
+                
                 // Adicionar evento de clique para marcar como concluído
-                checkButton.addEventListener('click', function() {
-                    toggleExerciseCompletion(card, index);
+                checkButton.addEventListener('click', function(event) {
+                    event.stopPropagation(); // Prevenir navegação quando clicar no check
+                    toggleExerciseCompletion(card, index, exercicioId);
                 });
                 
                 card.appendChild(checkButton);
             }
         });
         
+        // Contar exercícios completados baseado no estado persistido
+        trainingState.completedExercises = trainingState.completedExerciseIds.length;
+        
         // Atualizar o progresso
         updateTrainingProgress();
+        
+        // Salvar estado
+        saveTrainingStateToStorage();
     }
     
     // Função para alternar a conclusão de um exercício
-    function toggleExerciseCompletion(card, index) {
+    function toggleExerciseCompletion(card, index, exercicioId) {
         // Se o treino não estiver ativo, não fazer nada
         if (!trainingState.active) return;
         
@@ -219,15 +394,31 @@ document.addEventListener('DOMContentLoaded', function() {
             card.classList.remove('completed');
             checkElement.classList.remove('completed');
             trainingState.completedExercises--;
+            
+            // Remover do array de exercícios completados
+            if (exercicioId) {
+                const idIndex = trainingState.completedExerciseIds.indexOf(exercicioId);
+                if (idIndex > -1) {
+                    trainingState.completedExerciseIds.splice(idIndex, 1);
+                }
+            }
         } else {
             // Se não estiver completo, marcar
             card.classList.add('completed');
             checkElement.classList.add('completed');
             trainingState.completedExercises++;
+            
+            // Adicionar ao array de exercícios completados
+            if (exercicioId && !trainingState.completedExerciseIds.includes(exercicioId)) {
+                trainingState.completedExerciseIds.push(exercicioId);
+            }
         }
         
         // Atualizar o progresso
         updateTrainingProgress();
+        
+        // Salvar estado
+        saveTrainingStateToStorage();
     }
     
     // Função para atualizar o progresso do treino
@@ -238,8 +429,12 @@ document.addEventListener('DOMContentLoaded', function() {
             : 0;
         
         // Atualizar a barra de progresso
-        elements.progressBar.style.width = `${percentCompleted}%`;
-        elements.progressText.textContent = `${percentCompleted}%`;
+        if (elements.progressBar) {
+            elements.progressBar.style.width = `${percentCompleted}%`;
+        }
+        if (elements.progressText) {
+            elements.progressText.textContent = `${percentCompleted}%`;
+        }
     }
 
     function loadExerciciosPorTreino(treinoNome, treinoId) {
@@ -250,8 +445,6 @@ document.addEventListener('DOMContentLoaded', function() {
             elements.exerciciosContainer.innerHTML = '<div class="alert alert-warning">Usuário não identificado. Por favor, faça login novamente.</div>';
             return;
         }
-        
-       
         
         // Buscar fichas relacionadas ao aluno atual
         const todasFichas = db.get('fichas') || [];
@@ -285,6 +478,13 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // Renderizar exercícios
             renderExercicios(ficha);
+            
+            // Se há um treino ativo para esta ficha, restaurar o estado
+            if (trainingState.active && trainingState.currentTreinoId === treinoId) {
+                setTimeout(() => {
+                    updateExerciseCardsForTraining();
+                }, 100);
+            }
         } else {
             elements.exerciciosContainer.innerHTML = '<div class="alert alert-warning">Treino não encontrado ou você não tem permissão para acessá-lo.</div>';
         }
@@ -341,9 +541,11 @@ document.addEventListener('DOMContentLoaded', function() {
     function createExercicioCard(exercicio, index) {
         console.log('exercicio on createExercicioCard');
         console.log(exercicio);
+        console.log('carga: ' + exercicio.carga);
         // Criar o card do exercício
         const card = document.createElement('div');
         card.className = 'exercise-card';
+        card.dataset.exercicioId = exercicio.exercicio_id; // Adicionar ID do exercício como data attribute
         
         // Adicionar cursor pointer e evento de clique
         card.style.cursor = 'pointer';
@@ -404,7 +606,7 @@ document.addEventListener('DOMContentLoaded', function() {
         weightElement.className = 'exercise-weight';
         weightElement.innerHTML = `
             <i class="bi bi-fire meta-icon"></i>
-            Carga: ${exercicio.instrucoes.carga || '-'}
+            Carga: ${exercicio.carga || '-'}
         `;
         
         // Descanso
@@ -428,29 +630,6 @@ document.addEventListener('DOMContentLoaded', function() {
         
         return card;
     }
-    
-    // function getExerciseImage(exerciseName) {
-    //     // Esta função pode ser expandida para incluir mais imagens específicas
-    //     // para diferentes tipos de exercícios
-    //     if (!exerciseName) return null;
-        
-    //     const exerciseNameLower = exerciseName.toLowerCase();
-        
-    //     // Mapear nomes de exercícios para imagens
-    //     // No futuro, isso poderia vir de uma base de dados
-    //     if (exerciseNameLower.includes('agachamento')) {
-    //         return '../../../assets/img/exercicios/agachamento.jpg';
-    //     } else if (exerciseNameLower.includes('leg') || exerciseNameLower.includes('perna')) {
-    //         return '../../../assets/img/exercicios/leg.jpg';
-    //     } else if (exerciseNameLower.includes('elevação') || exerciseNameLower.includes('gluteo')) {
-    //         return '../../../assets/img/exercicios/hip.jpg';
-    //     } else if (exerciseNameLower.includes('extensora') || exerciseNameLower.includes('cadeira')) {
-    //         return '../../../assets/img/exercicios/extensora.jpg';
-    //     }
-        
-    //     // Se não encontrou uma imagem específica
-    //     return null;
-    // }
 
     // Feedback Modal Functionality
     const endTrainingBtn = document.querySelector('.end-training-btn');
@@ -546,8 +725,27 @@ document.addEventListener('DOMContentLoaded', function() {
             // Close the modal
             feedbackModal.hide();
             
-            // Reset the training state
+            // Reset the training state and clear checkboxes
             resetTrainingState();
+            
+            // Limpar campos do modal de feedback
+            document.getElementById('feedbackText').value = '';
+            emojiOptions.forEach(opt => opt.classList.remove('selected'));
+            selectedEmoji = null;
+            
+            // Garantir que todos os checkboxes foram limpos
+            setTimeout(() => {
+                clearAllExerciseCheckboxes();
+            }, 100);
         });
     }
+    
+    // Limpar estado do treino quando a janela for fechada/recarregada
+    // (apenas se não estiver navegando para outra página do mesmo domínio)
+    window.addEventListener('beforeunload', function() {
+        // Salvar o estado atual antes de sair
+        if (trainingState.active) {
+            saveTrainingStateToStorage();
+        }
+    });
 }); 
