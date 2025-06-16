@@ -501,6 +501,11 @@ try {
         // ************************************************************
         // METODOS PARA MANIPULAR EXERCICIOS NA FICHA
         adicionarExercicio(exercicio_id) {
+            // Get the exercise information from the database
+            const exercicioInfo = db.getById("exercicios", exercicio_id);
+
+            console.log(exercicioInfo);
+            
             this.exercicios.push({
                 exercicio_id: exercicio_id,
                 instrucoes: {
@@ -508,8 +513,9 @@ try {
                     carga: "10kg",      // Valor padrão
                     descanso: "1:00"    // Valor padrão
                 },
-
+                nome: exercicioInfo ? exercicioInfo.nome : "Exercício não encontrado"
             });
+
 
             this.listarExercicios();
 

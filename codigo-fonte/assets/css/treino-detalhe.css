@@ -140,6 +140,45 @@
   background-color: #c04a24;
 }
 
+/* Estado quando há treino em andamento para outra ficha */
+.start-training-btn.has-active-training {
+  background-color: #FFC107;
+  border-color: #FFC107;
+  color: #000;
+  position: relative;
+}
+
+.start-training-btn.has-active-training:hover {
+  background-color: #FFB300;
+}
+
+.start-training-btn.has-active-training::after {
+  content: "⚠️ Treino em andamento";
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+/* Estado quando treino está ativo para esta ficha */
+.start-training-btn.training-active {
+  background-color: #28A745;
+  border-color: #28A745;
+  color: #FFFFFF;
+}
+
+.start-training-btn.training-active:hover {
+  background-color: #218838;
+}
+
+.start-training-btn.training-active::after {
+  content: "✓ Treino em andamento";
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
 /* Estilos para modo de treinamento */
 .training-mode-controls {
   display: none; /* Escondido por padrão */
