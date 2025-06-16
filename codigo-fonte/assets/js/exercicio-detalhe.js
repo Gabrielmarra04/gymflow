@@ -29,16 +29,17 @@ document.addEventListener('DOMContentLoaded', function() {
     init();
 
     function init() {
+        console.log('init');
         if (!exercicioId || !treinoId) {
             showError('Exercício não especificado ou inválido.');
             return;
         }
-
-        loadExercicioDetails(exercicioId, treinoId);
-        setupTreinoLink(treinoId);
-        setupBackButton(treinoId);
+        console.log('init2');
         setupSaveButton();
         setupCargaEditing();
+        loadExercicioDetails(exercicioId, treinoId);
+        setupBackButton(treinoId);
+        setupTreinoLink(treinoId);
     }
 
     function loadExercicioDetails(exercicioId, treinoId) {
@@ -57,6 +58,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const todasFichas = db.get('fichas') || [];
         const ficha = todasFichas.find(f => f.id === treinoId && f.alunoId === currentUser.id);
         console.log(ficha);
+        console.log(todasFichas);
 
         if (!ficha) {
             showError('Treino não encontrado ou você não tem permissão para acessá-lo.');
@@ -85,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function updateUI(exercicio, treinoNome, anotacao = '') {
-        // Update title and breadcrumb
+       // Update title and breadcrumb
         elements.exercicioTitulo.textContent = exercicio.nome;
         elements.exercicioNome.textContent = exercicio.nome.toUpperCase();
         document.title = `GymFlow - ${exercicio.nome}`;
@@ -129,6 +131,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function setupSaveButton() {
+        console.log('setupSaveButton');
         if (elements.saveButton && elements.exercicioInstrucoes) {
             elements.saveButton.addEventListener('click', saveNotes);
         }
