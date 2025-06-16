@@ -56,14 +56,18 @@ document.addEventListener('DOMContentLoaded', function() {
         // Get ficha
         const todasFichas = db.get('fichas') || [];
         const ficha = todasFichas.find(f => f.id === treinoId && f.alunoId === currentUser.id);
+        console.log(ficha);
 
         if (!ficha) {
             showError('Treino não encontrado ou você não tem permissão para acessá-lo.');
             return;
         }
 
+        console.log(ficha.exercicios);
+        console.log(exercicioId);
+
         // Find exercicio
-        const exercicio = ficha.exercicios?.find(e => e.id === exercicioId);
+        const exercicio = ficha.exercicios?.find(e => e.exercicio_id === exercicioId);
 
         if (!exercicio) {
             showError('Exercício não encontrado.');
@@ -131,6 +135,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function saveNotes() {
+        console.log('saveNotes');
         const notes = elements.exercicioInstrucoes.value;
         const currentUser = JSON.parse(localStorage.getItem('currentUser'));
         
@@ -223,7 +228,8 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        const exercicioIndex = todasFichas[fichaIndex].exercicios.findIndex(e => e.id === exercicioId);
+        const exercicioIndex = todasFichas[fichaIndex].exercicios.findIndex(e => e.exercicio_id === exercicioId);
+
 
         if (exercicioIndex === -1) {
             showError('Exercício não encontrado.');

@@ -278,6 +278,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         if (ficha) {
+            console.log('ficha');
+            console.log(ficha);
             // Atualizar o título da página com o nome do treino
             updateTreinoNome(ficha.nome || 'Treino');
             
@@ -319,6 +321,8 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Verificar se existem exercícios
         const exercicios = ficha.exercicios || [];
+        console.log('exercicios');
+        console.log(exercicios);
         
         if (exercicios.length === 0) {
             elements.exerciciosContainer.innerHTML = '<div class="alert alert-info">Não há exercícios cadastrados para este treino.</div>';
@@ -327,6 +331,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Adicionar cada exercício ao container
         exercicios.forEach((exercicio, index) => {
+            console.log('exercicio on renderExercicios');
             console.log(exercicio)
             const exercicioCard = createExercicioCard(exercicio, index);
             elements.exerciciosContainer.appendChild(exercicioCard);
@@ -334,6 +339,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     function createExercicioCard(exercicio, index) {
+        console.log('exercicio on createExercicioCard');
+        console.log(exercicio);
         // Criar o card do exercício
         const card = document.createElement('div');
         card.className = 'exercise-card';
@@ -349,7 +356,7 @@ document.addEventListener('DOMContentLoaded', function() {
             
             const urlParams = new URLSearchParams(window.location.search);
             const treinoId = urlParams.get('id');
-            window.location.href = `exercicio-detalhe.html?treino=${treinoId}&exercicio=${exercicio.id}`;
+            window.location.href = `exercicio-detalhe.html?treino=${treinoId}&exercicio=${exercicio.exercicio_id}`;
         });
         
         // Criar a área da imagem
