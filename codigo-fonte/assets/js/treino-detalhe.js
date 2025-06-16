@@ -502,7 +502,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const endTime = new Date();
             const totalTime = Math.floor((endTime - trainingState.startTime) / 1000); // em segundos
             const percentCompleted = Math.round((trainingState.completedExercises / trainingState.totalExercises) * 100);
-            
+            console.log(ficha);
             // Create the feedback object
             const feedback = {
                 treinoId: treinoId,
@@ -520,6 +520,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     percentualConcluido: percentCompleted
                 }
             };
+
+            console.log(feedback);
             
             // Get existing feedbacks or create a new array
             const feedbacks = db.get('feedbacks') || [];
