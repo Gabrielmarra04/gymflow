@@ -2,8 +2,7 @@
 
 ## Conjunto de Slides
 
-
-[Projeto GymFlow - Equipe 03.pdf](https://github.com/user-attachments/files/20784798/Projeto.GymFlow.-.Equipe.03.pdf)
+[Projeto GymFlow - Equipe 03.pptx](https://github.com/user-attachments/files/20785654/Projeto.GymFlow.-.Equipe.03.pptx)
 
 ## Vídeo de apresentação
 
