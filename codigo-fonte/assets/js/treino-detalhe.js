@@ -27,6 +27,9 @@ document.addEventListener('DOMContentLoaded', function() {
     // Chave para armazenar o estado no sessionStorage
     const TRAINING_STATE_KEY = 'gymflow_training_state';
 
+    // Chave para armazenar se o timer está ativo
+    const TIMER_ACTIVE_KEY = 'gymflow_timer_active';
+
     // Inicialização
     init();
 
@@ -65,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function saveTrainingStateToStorage() {
         const stateToSave = {
             active: trainingState.active,
-            startTime: trainingState.startTime ? trainingState.startTime.getTime() : null,
+            realStartTime: trainingState.realStartTime, // Salvar o tempo de início REAL do treino
             totalExercises: trainingState.totalExercises,
             completedExercises: trainingState.completedExercises,
             currentTreinoId: trainingState.currentTreinoId,
@@ -84,14 +87,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 // Restaurar o estado
                 trainingState.active = parsedState.active;
-                trainingState.startTime = parsedState.startTime ? new Date(parsedState.startTime) : null;
+                trainingState.realStartTime = parsedState.realStartTime; // Restaurar tempo real de início
                 trainingState.totalExercises = parsedState.totalExercises || 0;
                 trainingState.completedExercises = parsedState.completedExercises || 0;
                 trainingState.currentTreinoId = parsedState.currentTreinoId;
                 trainingState.completedExerciseIds = parsedState.completedExerciseIds || [];
                 
-                // Se houver um treino ativo, restaurar a interface
-                if (trainingState.active && trainingState.startTime) {
+                // Se houver um treino ativo, restaurar a interface e reiniciar o timer
+                if (trainingState.active) {
                     restoreTrainingInterface();
                 }
             } catch (error) {
@@ -119,9 +122,13 @@ document.addEventListener('DOMContentLoaded', function() {
         
         if (trainingState.active) {
             if (trainingState.currentTreinoId === currentTreinoId) {
-                // Treino ativo para esta ficha
-                elements.startButton.classList.add('training-active');
-                elements.startButton.textContent = 'Treino em andamento';
+                // Treino ativo para esta ficha - mas timer só inicia ao clicar
+                if (trainingState.startTime) {
+                    elements.startButton.classList.add('training-active');
+                    elements.startButton.textContent = 'Treino em andamento';
+                } else {
+                    elements.startButton.textContent = 'Continuar treino';
+                }
             } else {
                 // Treino ativo para outra ficha
                 elements.startButton.classList.add('has-active-training');
@@ -139,9 +146,12 @@ document.addEventListener('DOMContentLoaded', function() {
             elements.treinoContainer.classList.add('training-mode-active');
         }
         
-        // Reiniciar o timer
-        if (trainingState.active && trainingState.startTime) {
+        // Verificar se deve continuar o timer (vindo de exercicio-detalhe)
+        const timerActiveState = sessionStorage.getItem(TIMER_ACTIVE_KEY);
+        if (timerActiveState === 'true' && trainingState.active && trainingState.realStartTime) {
+            // Continuar timer baseado no tempo real de início
             startTimer();
+            sessionStorage.removeItem(TIMER_ACTIVE_KEY);
         }
         
         // Atualizar o progresso
@@ -173,18 +183,26 @@ document.addEventListener('DOMContentLoaded', function() {
             resetTrainingState();
         }
         
-        // Se já estiver ativo para este treino, não fazer nada
-        if (trainingState.active && trainingState.currentTreinoId === currentTreinoId) {
+        // Se já estiver ativo para este treino E já tiver timer rodando, não fazer nada
+        if (trainingState.active && trainingState.currentTreinoId === currentTreinoId && trainingState.realStartTime) {
             return;
         }
         
+        // Configurar estado do treino
         trainingState.active = true;
-        trainingState.startTime = new Date();
+        trainingState.realStartTime = new Date().toISOString(); // Tempo real absoluto do início do treino
         trainingState.currentTreinoId = currentTreinoId;
-        trainingState.completedExerciseIds = [];
+        
+        // Se não temos exercícios completados ainda, inicializar array vazio
+        if (!trainingState.completedExerciseIds) {
+            trainingState.completedExerciseIds = [];
+        }
         
         // Adicionar classe para ativar o modo de treino
         elements.treinoContainer.classList.add('training-mode-active');
+        
+        // Marcar timer como ativo
+        sessionStorage.setItem(TIMER_ACTIVE_KEY, 'true');
         
         // Iniciar o timer
         startTimer();
@@ -215,13 +233,16 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Função para atualizar o timer
     function updateTimer() {
-        if (!trainingState.active || !trainingState.startTime) return;
+        if (!trainingState.active || !trainingState.realStartTime) return;
         
         const currentTime = new Date();
-        const elapsedTime = Math.floor((currentTime - trainingState.startTime) / 1000); // em segundos
+        const realStartTime = new Date(trainingState.realStartTime);
         
-        const minutes = Math.floor(elapsedTime / 60);
-        const seconds = elapsedTime % 60;
+        // Calcular tempo decorrido baseado no tempo real absoluto
+        const totalElapsedTime = Math.floor((currentTime - realStartTime) / 1000);
+        
+        const minutes = Math.floor(totalElapsedTime / 60);
+        const seconds = totalElapsedTime % 60;
         
         // Formatar o tempo para exibição (MM:SS)
         const formattedTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
@@ -317,6 +338,9 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Limpar do storage
         clearTrainingStateFromStorage();
+        
+        // Limpar estado do timer
+        sessionStorage.removeItem(TIMER_ACTIVE_KEY);
         
         // Atualizar estado do botão
         updateStartButtonState();
@@ -483,6 +507,13 @@ document.addEventListener('DOMContentLoaded', function() {
             if (trainingState.active && trainingState.currentTreinoId === treinoId) {
                 setTimeout(() => {
                     updateExerciseCardsForTraining();
+                    
+                    // Verificar se deve iniciar o timer (se vier de exercicio-detalhe)
+                    const timerActiveState = sessionStorage.getItem(TIMER_ACTIVE_KEY);
+                    if (timerActiveState === 'true') {
+                        trainingState.startTime = new Date();
+                        startTimer();
+                    }
                 }, 100);
             }
         } else {
@@ -554,6 +585,11 @@ document.addEventListener('DOMContentLoaded', function() {
             if (event.target.closest('.exercise-check')) {
                 // If clicking the checkbox, don't navigate
                 return;
+            }
+            
+            // Marcar que está navegando para exercicio-detalhe (para manter estado)
+            if (trainingState.active) {
+                sessionStorage.setItem('gymflow_keep_training_state', 'true');
             }
             
             const urlParams = new URLSearchParams(window.location.search);
@@ -740,12 +776,32 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Limpar estado do treino quando a janela for fechada/recarregada
-    // (apenas se não estiver navegando para outra página do mesmo domínio)
+    // Salvar estado ao sair da página
     window.addEventListener('beforeunload', function() {
-        // Salvar o estado atual antes de sair
+        // Sempre resetar estado quando sair da página
         if (trainingState.active) {
-            saveTrainingStateToStorage();
+            // Verificar se está navegando para exercicio-detalhe
+            const isNavigatingToExercise = sessionStorage.getItem('gymflow_keep_training_state') === 'true';
+            
+            if (isNavigatingToExercise) {
+                // Manter estado mas limpar flag
+                sessionStorage.setItem(TIMER_ACTIVE_KEY, 'true');
+                saveTrainingStateToStorage();
+                sessionStorage.removeItem('gymflow_keep_training_state');
+            } else {
+                // Resetar estado completamente
+                clearTrainingStateFromStorage();
+                sessionStorage.removeItem(TIMER_ACTIVE_KEY);
+            }
+        }
+    });
+    
+    // Detectar navegação para fora das páginas de treino
+    window.addEventListener('beforeunload', function(event) {
+        // Parar o timer quando sair da página
+        if (trainingState.timerInterval) {
+            clearInterval(trainingState.timerInterval);
+            trainingState.timerInterval = null;
         }
     });
 }); 
