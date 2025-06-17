@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GymFlow - Meus Feedbacks</title>
+  <link rel="icon" type="image/x-icon" href="../../../favicon.ico">
   <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
   <!-- Google Fonts -->
@@ -14,64 +15,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <!-- CSS do Projeto -->
   <link rel="stylesheet" href="../../assets/css/gymflow.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
   <style>
-    .feedback-card {
-      background: rgba(176, 206, 226, 0.2);
-      border-radius: 10px;
-      margin-bottom: 20px;
-      padding: 20px;
-      color: #FFFFFF;
-    }
-    
-    .feedback-header {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 15px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      padding-bottom: 10px;
-    }
-    
-    .feedback-rating {
-      font-size: 2rem;
-    }
-    
-    .feedback-date {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.7);
-    }
-    
-    .feedback-text {
-      background: rgba(69, 88, 108, 0.5);
-      padding: 15px;
-      border-radius: 8px;
-      margin-bottom: 15px;
-    }
-    
-    .feedback-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.8);
-    }
-    
-    .feedback-stat {
-      display: flex;
-      align-items: center;
-    }
-    
-    .stat-icon {
-      margin-right: 5px;
-      color: #E95D2C;
-    }
-    
-    .no-feedbacks {
-      text-align: center;
-      padding: 40px;
-      font-style: italic;
-      color: rgba(255, 255, 255, 0.7);
-    }
-
     .personal-trainer-info {
       background: rgba(233, 93, 44, 0.1);
       border-left: 3px solid #E95D2C;
@@ -134,7 +79,9 @@
           </li>
           <li class="item-menu active" data-bs-toggle="tooltip" data-bs-placement="right" title="Feedbacks Enviados">
             <a href="./feedbacks.html">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-message-circle">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+                class="icon icon-tabler icons-tabler-outline icon-tabler-message-circle">
                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                 <path d="M3 20l1.3 -3.9a9 8 0 1 1 3.4 2.9l-4.7 1" />
                 <path d="M12 12l0 .01" />
@@ -167,6 +114,10 @@
             </ol>
           </nav>
           <div class="logo-gym">
+            <button id="themeToggle" class="theme-text-btn">
+              <i class="bi bi-moon-stars-fill"></i>
+              <span>Tema Escuro</span>
+            </button>
             <img class="pucminas" src="../../assets/img/pucminas.png" alt="PucMinas">
             <div class="acadPuc">
               <span class="academia">Academia Puc Minas</span>
@@ -181,7 +132,7 @@
           <div class="row">
             <div class="col-12">
               <h2 class="mb-4">Meus Feedbacks Enviados</h2>
-              
+
               <div id="feedbacksContainer">
                 <!-- Feedbacks serão carregados aqui -->
                 <div class="d-flex justify-content-center">
@@ -196,7 +147,10 @@
       </main>
 
       <footer class="root_foot">
-        <span> GYMFLOW - Seu parceiro de treino | <a href="#">📞 Suporte</a> | <a href="#">📜 Termos de
+        <span> GYMFLOW - Seu parceiro de treino | <a
+            href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-1-e1-proj-web-t2-gymflow/blob/main/documentos/06-Programa%C3%A7%C3%A3o%20de%20Funcionalidades.md"
+            target="_blank">📖
+            Manual de Usuário</a> | <a href="../termos_de_uso_GYMFLOW.pdf" target="_blank">📜 Termos de
             Uso</a></span>
       </footer>
     </div>
@@ -207,125 +161,8 @@
   <!-- JavaScript do Projeto -->
   <script src="../../assets/js/gymflow.js"></script>
   <script src="../../db/localStorage.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Carregar e exibir o nome do usuário atual
-      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-      const userNameElement = document.getElementById('userName');
-      const feedbacksContainer = document.getElementById('feedbacksContainer');
-      
-      if (currentUser && currentUser.nome) {
-        userNameElement.textContent = currentUser.nome;
-      }
-      
-      // Verificar se o usuário é um aluno
-      if (!currentUser || (currentUser.tipo !== 'aluno' && currentUser.tipo !== 'trainer')) {
-        feedbacksContainer.innerHTML = '<div class="alert alert-warning">Você não tem permissão para acessar esta página.</div>';
-        return;
-      }
-      
-      // Carregar os feedbacks do aluno
-      loadMyFeedbacks(currentUser.id);
-    });
-    
-    function loadMyFeedbacks(alunoId) {
-      const feedbacksContainer = document.getElementById('feedbacksContainer');
-      const db = new GymFlowStorage('gymflow');
-      
-      // Obter todos os feedbacks
-      const allFeedbacks = db.get('feedbacks') || [];
-      
-      // Filtrar feedbacks enviados por este aluno
-      const myFeedbacks = allFeedbacks.filter(feedback => feedback.alunoId === alunoId);
-      
-      // Ordenar por data (mais recentes primeiro)
-      myFeedbacks.sort((a, b) => new Date(b.dataCriacao) - new Date(a.dataCriacao));
-      
-      // Exibir os feedbacks
-      if (myFeedbacks.length === 0) {
-        feedbacksContainer.innerHTML = '<div class="no-feedbacks">Você ainda não enviou nenhum feedback.</div>';
-        return;
-      }
-      
-      // Montar o HTML dos feedbacks
-      let feedbacksHTML = '';
-      
-      myFeedbacks.forEach(feedback => {
-        // Buscar informações do personal trainer
-        const personalTrainerInfo = enhanceFeedbackWithUserInfo(feedback);
-        
-        // Formatar a data
-        const data = new Date(feedback.dataCriacao);
-        const dataFormatada = data.toLocaleDateString('pt-BR', { 
-          day: '2-digit', 
-          month: '2-digit', 
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit'
-        });
-        
-        // Emoji baseado na avaliação
-        let emoji = '❓';
-        switch(feedback.avaliacao) {
-          case '1': emoji = '😞'; break;
-          case '2': emoji = '😐'; break;
-          case '3': emoji = '😊'; break;
-          case '4': emoji = '😍'; break;
-        }
-        
-        // Formatar o tempo total
-        const minutos = Math.floor(feedback.estatisticas.tempoTotal / 60);
-        const segundos = feedback.estatisticas.tempoTotal % 60;
-        const tempoFormatado = `${minutos}m ${segundos}s`;
-        
-        feedbacksHTML += `
-          <div class="feedback-card">
-            <div class="feedback-header">
-              <div>
-                <h5 class="mb-0">${feedback.treinoNome}</h5>
-                <div class="personal-trainer-info">
-                  <small>Enviado para: <strong>${personalTrainerInfo.personalTrainerNome}</strong></small>
-                </div>
-              </div>
-              <div class="feedback-rating">${emoji}</div>
-            </div>
-            <div class="feedback-text">${feedback.texto || 'Sem comentários.'}</div>
-            <div class="feedback-stats">
-              <div class="feedback-stat">
-                <i class="bi bi-stopwatch stat-icon"></i>
-                <span>Tempo: ${tempoFormatado}</span>
-              </div>
-              <div class="feedback-stat">
-                <i class="bi bi-check-circle stat-icon"></i>
-                <span>Concluído: ${feedback.estatisticas.exerciciosConcluidos}/${feedback.estatisticas.totalExercicios} (${feedback.estatisticas.percentualConcluido}%)</span>
-              </div>
-              <div class="feedback-date">
-                <i class="bi bi-calendar stat-icon"></i>
-                ${dataFormatada}
-              </div>
-            </div>
-          </div>
-        `;
-      });
-      
-      feedbacksContainer.innerHTML = feedbacksHTML;
-    }
-    
-    // Função para adicionar informações do personal trainer
-    function enhanceFeedbackWithUserInfo(feedback) {
-      const db = new GymFlowStorage('gymflow');
-      const personals = db.get('alunos') || [];
-      console.log(feedback);
-      console.log(personals);
-
-      // Get personal trainer info
-      const personalTrainer = personals.find(personal => personal.id === feedback.personalId);
-      console.log(personalTrainer);
-      feedback.personalTrainerNome = personalTrainer ? personalTrainer.nome : 'Personal não encontrado';
-
-      return feedback;
-    }
-  </script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/alunos/feedbacks.js"></script>
 </body>
 
-</html> 
+</html>
