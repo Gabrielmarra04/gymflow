@@ -366,6 +366,7 @@ try {
             if (userNamePerfil && userTipoPerfil) {
                 userNamePerfil.textContent = session.nome;
                 userTipoPerfil.textContent = userType.charAt(0).toUpperCase() + userType.slice(1);
+                console.log(`Usuário: ${session.nome}, Tipo: ${userType}`);
             }
 
             if (userType === 'admin' || userType === 'personal') {

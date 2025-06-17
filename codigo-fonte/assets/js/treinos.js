@@ -391,9 +391,10 @@ document.addEventListener('DOMContentLoaded', function () {
       alert("Ficha solicitada com foco em: " + foco);
       modal.hide();
       
-    });    
+    });  
+    /*  sulução de bug html "Uncaught ReferenceError: html is not defined" linha 395
     html += '</div>';
-    listaSolicitacoes.innerHTML = html;
+    listaSolicitacoes.innerHTML = html;*/
   }); 
   // Botao para solicitar nova ficha // 
 document.getElementById("confirmarSolicitacao").addEventListener("click", () => {

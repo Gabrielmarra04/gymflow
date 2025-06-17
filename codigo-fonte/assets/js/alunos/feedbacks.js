@@ -2,12 +2,10 @@
     document.addEventListener('DOMContentLoaded', function () {
       // Carregar e exibir o nome do usuário atual
       const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-      const userNameElement = document.getElementById('userName');
+ 
       const feedbacksContainer = document.getElementById('feedbacksContainer');
 
-      if (currentUser && currentUser.nome) {
-        userNameElement.textContent = currentUser.nome;
-      }
+   
 
       // Verificar se o usuário é um aluno
       if (!currentUser || (currentUser.tipo !== 'aluno' && currentUser.tipo !== 'trainer')) {
