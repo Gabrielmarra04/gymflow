@@ -395,8 +395,10 @@ try {
                 // SALVAR FICHA
                 const btn_salvar_ficha = event.target.closest("#salvarFicha");
                 if (btn_salvar_ficha) {
-                    const nomeFicha = document.querySelector("#form_nome_ficha").value;
 
+                    console.log(this.exercicios);
+                    const nomeFicha = document.querySelector("#form_nome_ficha").value;
+                            
                     if (!nomeFicha || !this.user_id || this.dias.length === 0 || this.exercicios.length === 0) {
                         Toast.show('Preencha todos os campos obrigatórios.', 3000);
                         return;
@@ -513,7 +515,8 @@ try {
                     carga: "10kg",      // Valor padrão
                     descanso: "1:00"    // Valor padrão
                 },
-                nome: exercicioInfo ? exercicioInfo.nome : "Exercício não encontrado"
+                nome: exercicioInfo ? exercicioInfo.nome : "Exercício não encontrado",
+                imagem: exercicioInfo ? exercicioInfo.imagem : "../../../assets/img/empty.jpg"
             });
 
 

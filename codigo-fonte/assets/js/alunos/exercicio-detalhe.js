@@ -4,6 +4,15 @@ document.addEventListener('DOMContentLoaded', function() {
     const exercicioId = urlParams.get('exercicio');
     const treinoId = urlParams.get('treino');
 
+    // Training state management
+    const TRAINING_STATE_KEY = 'gymflow_training_state';
+    let trainingState = {
+        active: false,
+        startTime: null,
+        timerInterval: null,
+        currentTreinoId: null
+    };
+
     // Elements
     const elements = {
         exercicioTitulo: document.getElementById('exercicio-titulo'),
@@ -35,11 +44,103 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
         console.log('init2');
+        
+        // Load and check training state
+        loadTrainingState();
+        
         setupSaveButton();
         setupCargaEditing();
         loadExercicioDetails(exercicioId, treinoId);
         setupBackButton(treinoId);
         setupTreinoLink(treinoId);
+    }
+
+    // Load training state from sessionStorage
+    function loadTrainingState() {
+        const savedState = sessionStorage.getItem(TRAINING_STATE_KEY);
+        const timerActiveKey = 'gymflow_timer_active';
+        const timerActiveState = sessionStorage.getItem(timerActiveKey);
+        
+        if (savedState) {
+            try {
+                const parsedState = JSON.parse(savedState);
+                
+                // If there's an active training for the current treino AND timer is active
+                if (parsedState.active && parsedState.currentTreinoId === treinoId && timerActiveState === 'true') {
+                    trainingState.active = true;
+                    trainingState.currentTreinoId = treinoId;
+                    trainingState.realStartTime = parsedState.realStartTime; // Usar tempo real de início
+                    
+                    // Create and show timer display
+                    createTimerDisplay();
+                    startTimer();
+                }
+            } catch (error) {
+                console.error('Erro ao carregar estado do treino:', error);
+            }
+        }
+    }
+
+    // Create timer display in the page
+    function createTimerDisplay() {
+        // Check if timer display already exists
+        if (document.querySelector('.timer-display-exercise')) return;
+        
+        const timerContainer = document.createElement('div');
+        timerContainer.className = 'timer-display-exercise';
+        timerContainer.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(233, 93, 44, 0.9);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        `;
+        timerContainer.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <i class="bi bi-stopwatch"></i>
+                <span id="timer-text">00:00</span>
+            </div>
+        `;
+        
+        document.body.appendChild(timerContainer);
+    }
+
+    // Start the timer
+    function startTimer() {
+        if (trainingState.timerInterval) {
+            clearInterval(trainingState.timerInterval);
+        }
+        
+        updateTimer();
+        trainingState.timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    // Update timer display
+    function updateTimer() {
+        if (!trainingState.active || !trainingState.realStartTime) return;
+        
+        const currentTime = new Date();
+        const realStartTime = new Date(trainingState.realStartTime);
+        
+        // Calcular tempo decorrido baseado no tempo real absoluto
+        const totalElapsedTime = Math.floor((currentTime - realStartTime) / 1000);
+        
+        const minutes = Math.floor(totalElapsedTime / 60);
+        const seconds = totalElapsedTime % 60;
+        
+        const formattedTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        
+        const timerText = document.getElementById('timer-text');
+        if (timerText) {
+            timerText.textContent = formattedTime;
+        }
     }
 
     function loadExercicioDetails(exercicioId, treinoId) {
@@ -121,12 +222,26 @@ document.addEventListener('DOMContentLoaded', function() {
     function setupTreinoLink(treinoId) {
         if (elements.treinoLink) {
             elements.treinoLink.href = `treino-detalhe.html?id=${treinoId}`;
+            
+            // Adicionar evento para manter estado ao voltar
+            elements.treinoLink.addEventListener('click', function() {
+                if (trainingState.active) {
+                    sessionStorage.setItem('gymflow_keep_training_state', 'true');
+                }
+            });
         }
     }
 
     function setupBackButton(treinoId) {
         if (elements.backButton) {
             elements.backButton.href = `treino-detalhe.html?id=${treinoId}`;
+            
+            // Adicionar evento para manter estado ao voltar
+            elements.backButton.addEventListener('click', function() {
+                if (trainingState.active) {
+                    sessionStorage.setItem('gymflow_keep_training_state', 'true');
+                }
+            });
         }
     }
 
@@ -260,4 +375,29 @@ document.addEventListener('DOMContentLoaded', function() {
             container.innerHTML = `<div class="alert alert-warning mt-4">${message}</div>`;
         }
     }
+
+    // Clean up timer when leaving the page
+    window.addEventListener('beforeunload', function() {
+        if (trainingState.timerInterval) {
+            clearInterval(trainingState.timerInterval);
+            trainingState.timerInterval = null;
+        }
+        
+        // Sempre resetar estado quando sair da página
+        if (trainingState.active) {
+            // Verificar se está navegando de volta para treino-detalhe
+            const isNavigatingBackToTreino = sessionStorage.getItem('gymflow_keep_training_state') === 'true';
+            
+            if (isNavigatingBackToTreino) {
+                // Manter estado mas limpar flag
+                sessionStorage.setItem('gymflow_timer_active', 'true');
+                sessionStorage.removeItem('gymflow_keep_training_state');
+            } else {
+                // Resetar estado completamente
+                const TRAINING_STATE_KEY = 'gymflow_training_state';
+                sessionStorage.removeItem(TRAINING_STATE_KEY);
+                sessionStorage.removeItem('gymflow_timer_active');
+            }
+        }
+    });
 }); 
