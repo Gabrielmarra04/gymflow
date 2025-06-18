@@ -17,4 +17,4 @@ A equipe também deverá gravar um vídeo de, no máximo, três minutos, com a a
 
 ## Hospedagem
 
-[Adicione o endereço eletrônico público onde o site encontra-se hospedado.]
+A seguir podemos encontrar o sistema já publicado através do GitHub Pages, [clique Aqui.](https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2025-1-e1-proj-web-t2-gymflow/codigo-fonte/index.html)
