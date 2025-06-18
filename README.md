@@ -36,7 +36,7 @@ Este projeto propõe o desenvolvimento de uma aplicação web que visa auxiliar 
 
 # Hospedagem
 
-* Insira o endereço eletrônico público de acesso ao conteúdo publicado. 
+* <a href="https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2025-1-e1-proj-web-t2-gymflow/codigo-fonte/index.html">Clique aqui</a> para acessar o sistema publicado através do GitHub Pages.
 
 # Código-Fonte
 
