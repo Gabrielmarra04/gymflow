@@ -471,7 +471,7 @@ try {
 
             } else {
                 // Se não há busca, obtém os 3 primeiros alunos
-                listaAlunos = db.find("alunos", "tipo", "aluno", 3);
+                listaAlunos = db.find("alunos", "tipo", "aluno", 10);
 
             }
 
