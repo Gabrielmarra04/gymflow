@@ -10,4 +10,8 @@
 
 - ORGANIZAÇÃO DE TREINOS. Questionário online: Organização de treinos.xlsx. Dados coletados entre 10 e 11 de março de 2025. Arquivo interno, 2025. 
 
-- CENSO FITNESS. Censo Fitness 2022. Disponível em: https://censofitness.com.br/. Acesso em: 13 mar. 2025 
+- CENSO FITNESS. Censo Fitness 2022. Disponível em: https://censofitness.com.br/. Acesso em: 13 mar. 2025
+
+- Como realizar exercícios da forma correta. https://fitnessprogramer.com/
+
+- Como fazer atividades físicas passo a passo https://www.youtube.com/watch?v=qbEJR-Jbxzw&list=PL4A8LAYKFjSF1h4WtEiLVdIqdgRAEQTga
