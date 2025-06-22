@@ -263,19 +263,27 @@ function togglePassword() {
     toggleIcon.classList.toggle('bi-eye-slash', isPassword);
 }
 
+// Helper para base URL
+function getBaseUrl() {
+    const { origin, hostname } = window.location;
+    if (
+        hostname === 'localhost' ||
+        hostname === '127.0.0.1'
+    ) {
+        return `${origin}/codigo-fonte`;
+    }
+    // GitHub Pages
+    return 'https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2025-1-e1-proj-web-t2-gymflow/codigo-fonte';
+}
+
+
 // Função de validação de login
 window.validarLogin = function () {
     const login = document.getElementById('floatingInput');
     const senha = document.getElementById('floatingPassword');
     const errorDiv = document.getElementById('loginError');
 
-    // Default admin login check
-    // if (login.value === 'admin' && senha.value === 'admin') {
-    //     errorDiv.classList.add('d-none');
-    //     return 'personal'; // Admin is treated as personal
-    // }
     
-
     if (!login || !senha || !errorDiv) {
         console.error('Elementos do formulário não encontrados');
         return false;
@@ -293,17 +301,14 @@ window.validarLogin = function () {
             usuario: 'admin',
             nome: 'Administrador',
             tipo: "admin"
-
         }))
-        window.location.href = `${window.location.origin}/codigo-fonte/pages/personal/treino/treino.html`;
+        window.location.href = `${getBaseUrl()}/pages/personal/treino/treino.html`;
         errorDiv.classList.add('d-none');
         return true;
     }
 
-
     // Verificar credenciais no localStorage
     const users = db.get('alunos');
-    
     const user = users.find(u => u.usuario === login.value && u.senha === senha.value);
 
     if (!user) {
@@ -316,39 +321,34 @@ window.validarLogin = function () {
         usuario: user.usuario,
         nome: user.nome,
         tipo: user.tipo
-
     }));
 
     // Armazenar usuário logado
     localStorage.setItem('currentUser', JSON.stringify(user));
     if (user.tipo == 'personal') {
-
-        window.location.href = `${window.location.origin}/codigo-fonte/pages/personal/treino/treino.html`;
+        window.location.href = `${getBaseUrl()}/pages/personal/treino/treino.html`;
         errorDiv.classList.add('d-none');
         return true;
     }
     if (user.tipo == 'aluno') {
-
-        window.location.href = `${window.location.origin}/codigo-fonte/pages/aluno/home.html`; 
+        window.location.href = `${getBaseUrl()}/pages/aluno/home.html`;
         errorDiv.classList.add('d-none');
         return true;
     }
 
-    
     errorDiv.classList.add('d-none');
     // Return user type - if tipo is not set or is not 'personal', it's an 'aluno'
     return user.tipo === 'personal' ? 'personal' : 'aluno';
 }
 
-
-// Função para verificar se o usuário está logado
+// verificar se o usuário está logado
 try {
+
     const session = JSON.parse(sessionStorage.getItem('session'));
     if (!session) {
         // Se não há sessão, redireciona para a página de login
         if (!window.location.pathname.endsWith('/index.html')) {
-            // Redireciona para a página index.html na raiz do projeto
-            window.location.href =  `${window.location.origin}/codigo-fonte/index.html`; 
+            window.location.href = `${getBaseUrl()}/index.html`;
         }
     } else {
         if (window.location.pathname.endsWith('/index.html')) {
@@ -360,8 +360,8 @@ try {
             // Selecionar a div com a classe acadPuc
             const acadPuc = document.querySelector('.acadPuc');
             // Selecionar o primeiro e o segundo span dentro da div
-            const userNamePerfil = acadPuc.querySelector('span:nth-child(1)');
-            const userTipoPerfil = acadPuc.querySelector('span:nth-child(2)');
+            const userNamePerfil = acadPuc ? acadPuc.querySelector('span:nth-child(1)') : null;
+            const userTipoPerfil = acadPuc ? acadPuc.querySelector('span:nth-child(2)') : null;
 
             if (userNamePerfil && userTipoPerfil) {
                 userNamePerfil.textContent = session.nome;
@@ -371,20 +371,18 @@ try {
             if (userType === 'admin' || userType === 'personal') {
                 // Verifica se já está na rota correta para evitar loop
                 if (!currentPath.includes('/pages/personal/')) {
-                    window.location.href = `${window.location.origin}/codigo-fonte/pages/personal/treino/treino.html`;
+                    window.location.href = `${getBaseUrl()}/pages/personal/treino/treino.html`;
                 }
             } else if (userType === 'aluno') {
                 // Verifica se já está na rota correta para evitar loop
                 if (!currentPath.includes('/pages/aluno/')) {
-                    window.location.href = `${window.location.origin}/codigo-fonte/pages/aluno/home.html`;
+                    window.location.href = `${getBaseUrl()}/pages/aluno/home.html`;
                 }
             }
         }
-
     }
 } catch (error) {
     console.error('Erro ao verificar login:', error);
-
 }
 
 /*  
@@ -397,37 +395,37 @@ Exemplo de uso em qualquer pagina: Toast.show('Mensagem de teste!', 2000);
 */
 
 class BootstrapToastPersonalizado {
-  constructor(options = {}) {
-    this.containerId = options.containerId || 'dynamic-toast-container';
-    this.defaultDuration = options.defaultDuration || 1000; // 1 segundo por padrão
-    this.position = options.position || 'top-0 end-0'; // Posição padrão: canto superior direito
-  }
-
-  // Método para garantir que o container do toast exista no DOM
-  _isContainer() {
-    let container = document.getElementById(this.containerId);
-    if (!container) {
-      container = document.createElement('div');
-      container.id = this.containerId;
-      container.className = `toast-container position-fixed ${this.position} p-3`;
-      document.body.appendChild(container);
+    constructor(options = {}) {
+        this.containerId = options.containerId || 'dynamic-toast-container';
+        this.defaultDuration = options.defaultDuration || 1000; // 1 segundo por padrão
+        this.position = options.position || 'top-0 end-0'; // Posição padrão: canto superior direito
     }
-    return container;
-  }
 
-  // Método para criar e exibir o toast
-  show(message, duration = this.defaultDuration) {
-    // Criar o elemento do toast
-    const toastId = `toast-${Date.now()}`; // ID único baseado no timestamp
-    const toastElement = document.createElement('div');
-    toastElement.id = toastId;
-    toastElement.className = 'toast';
-    toastElement.setAttribute('role', 'alert');
-    toastElement.setAttribute('aria-live', 'assertive');
-    toastElement.setAttribute('aria-atomic', 'true');
+    // Método para garantir que o container do toast exista no DOM
+    _isContainer() {
+        let container = document.getElementById(this.containerId);
+        if (!container) {
+            container = document.createElement('div');
+            container.id = this.containerId;
+            container.className = `toast-container position-fixed ${this.position} p-3`;
+            document.body.appendChild(container);
+        }
+        return container;
+    }
 
-    // Estrutura interna do toast
-    toastElement.innerHTML = `
+    // Método para criar e exibir o toast
+    show(message, duration = this.defaultDuration) {
+        // Criar o elemento do toast
+        const toastId = `toast-${Date.now()}`; // ID único baseado no timestamp
+        const toastElement = document.createElement('div');
+        toastElement.id = toastId;
+        toastElement.className = 'toast';
+        toastElement.setAttribute('role', 'alert');
+        toastElement.setAttribute('aria-live', 'assertive');
+        toastElement.setAttribute('aria-atomic', 'true');
+
+        // Estrutura interna do toast
+        toastElement.innerHTML = `
       <div class="toast-header">
         <strong class="me-auto">Notificação</strong>
         <small>Agora</small>
@@ -439,26 +437,26 @@ class BootstrapToastPersonalizado {
       </div>
     `;
 
-    // Adicionar o toast ao container
-    const container = this._isContainer();
-    container.appendChild(toastElement);
+        // Adicionar o toast ao container
+        const container = this._isContainer();
+        container.appendChild(toastElement);
 
-    // Inicializar o toast com Bootstrap
-    const toast = new bootstrap.Toast(toastElement, {
-      animation: true,
-      autohide: true,
-      delay: duration
-    });
+        // Inicializar o toast com Bootstrap
+        const toast = new bootstrap.Toast(toastElement, {
+            animation: true,
+            autohide: true,
+            delay: duration
+        });
 
- 
-    toast.show();
 
-    // Remover o elemento do DOM após o tempo de vida
-    toastElement.addEventListener('hidden.bs.toast', () => {
-      toastElement.remove();
-    });
-  }
+        toast.show();
+
+        // Remover o elemento do DOM após o tempo de vida
+        toastElement.addEventListener('hidden.bs.toast', () => {
+            toastElement.remove();
+        });
+    }
 }
 
-let Toast = new BootstrapToastPersonalizado ({ position: 'top-0 end-0' })
+let Toast = new BootstrapToastPersonalizado({ position: 'top-0 end-0' })
 
