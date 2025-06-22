@@ -430,13 +430,14 @@ class CalendarioSemana {
 
         this.showFichasHeader();
         this.gerarHTMLFichasTreinoHoje();
+        this.atualizarProgressoAluno();
 
 
 
     }
 
     showFichasHeader() {
-        const fichasHoje = this.getFichasDoTreinoHoje();
+        const fichasHoje = this.getFichasTreinoHoje();
         const header = document.querySelector('#titulo-fichas-hoje');
         if (fichasHoje.length > 0) {
             header.innerHTML = `
@@ -467,13 +468,7 @@ class CalendarioSemana {
         );
     }
 
-    // Retorna as fichas que tem treino no dia atual
-    getFichasDoTreinoHoje() {
-        const diaAtual = this.getDiaAtual();
-        return this.fichasAluno.filter(ficha =>
-            ficha.diasSemana && ficha.diasSemana.includes(diaAtual)
-        );
-    }
+   
 
 
     getStatusTreino(dia) {
@@ -588,27 +583,28 @@ class CalendarioSemana {
     }
 
     // Retorna os próximos dias de treino
-    getProximosTreinos(quantidade = 3) {
-        const proximosTreinos = [];
-        const dataAtual = new Date(this.hoje);
+    getTreinosDaSemana() {
+        const treinosDaSemana = [];
+        const inicioSemana = new Date(this.hoje);
+        inicioSemana.setDate(this.hoje.getDate() - this.hoje.getDay());
 
-        for (let i = 1; i <= 7 && proximosTreinos.length < quantidade; i++) {
-            const proximaData = new Date(dataAtual);
-            proximaData.setDate(dataAtual.getDate() + i);
+        for (let i = 0; i < this.diasSemana.length; i++) {
+            if (this.temTreino(this.diasSemana[i])) {
+                // Calcula a data correspondente ao dia da semana
+                const data = new Date(inicioSemana);
+                data.setDate(inicioSemana.getDate() + i);
 
-            const diaProximo = this.diasSemana[proximaData.getDay()];
-
-            if (this.temTreino(diaProximo)) {
-                proximosTreinos.push({
-                    data: proximaData,
-                    dia: diaProximo,
-                    nome: this.nomesDias[proximaData.getDay()],
-                    status: this.getStatusTreino(diaProximo)
+                treinosDaSemana.push({
+                    data: data.toISOString().split('T')[0], // formato YYYY-MM-DD
+                    nome: this.diasSemana[i],
+                    fichas: this.fichasAluno.filter(ficha =>
+                        ficha.diasSemana && ficha.diasSemana.includes(this.diasSemana[i])
+                    ),
                 });
             }
         }
 
-        return proximosTreinos;
+        return treinosDaSemana;
     }
 
     // Gera HTML das fichas de treino de hoje
@@ -652,12 +648,93 @@ class CalendarioSemana {
 
         }
 
-
-
-
-
-
     }
+
+    atualizarProgressoAluno() {
+        // Obter todos os dias da semana
+        const diasSemana = this.diasSemana;
+
+        // Obter todas as fichas do aluno
+        const fichasSemana = this.fichasAluno.filter(ficha =>
+            ficha.diasSemana && ficha.diasSemana.some(dia => diasSemana.includes(dia))
+        );
+
+        // Montar lista de treinos programados na semana (considerando cada ficha em cada dia programado)
+        let treinosSemana = [];
+        fichasSemana.forEach(ficha => {
+            ficha.diasSemana.forEach(dia => {
+                if (diasSemana.includes(dia)) {
+                    treinosSemana.push({
+                        fichaId: ficha.id,
+                        diaSemana: dia
+                    });
+                }
+            });
+        });
+
+        const totalTreinosSemana = treinosSemana.length;
+
+        // Data do início da semana atual (domingo)
+        const dataInicio = new Date(this.hoje);
+        dataInicio.setDate(this.hoje.getDate() - this.hoje.getDay());
+        dataInicio.setHours(0, 0, 0, 0);
+
+        // Data do fim da semana atual (sábado 23:59:59)
+        const dataFim = new Date(dataInicio);
+        dataFim.setDate(dataInicio.getDate() + 7);
+        dataFim.setHours(0, 0, 0, 0);
+
+        // Obter feedbacks do aluno na semana atual
+        const feedbacks = this.storage.find('feedbacks', 'alunoId', this.alunoId)
+            .filter(feedback => {
+                const dataFeedback = new Date(feedback.dataCriacao);
+                return dataFeedback >= dataInicio && dataFeedback < dataFim;
+            });
+
+        // Para cada treino programado na semana, verificar se há feedback concluído correspondente
+        let treinosConcluidos = 0;
+        treinosSemana.forEach(treino => {
+            // Procurar feedback para essa ficha, nesse dia da semana, na semana atual
+            const feedback = feedbacks.find(fb => {
+                // Verifica se o feedback é da ficha
+                if (fb.treinoId !== treino.fichaId) return false;
+                // Verifica se o feedback foi feito no dia correto da semana
+                const dataFeedback = new Date(fb.dataCriacao);
+                const diaFeedback = diasSemana[dataFeedback.getDay()];
+                if (diaFeedback !== treino.diaSemana) return false;
+                // Verifica se o treino foi concluído
+                return fb.estatisticas &&
+                    fb.estatisticas.exerciciosConcluidos === fb.estatisticas.totalExercicios &&
+                    fb.estatisticas.totalExercicios > 0;
+            });
+            if (feedback) treinosConcluidos++;
+        });
+
+        // Calcular a porcentagem de conclusão
+        const percentualConcluido = totalTreinosSemana > 0
+            ? Math.round((treinosConcluidos / totalTreinosSemana) * 100)
+            : 0;
+
+        // Atualizar o painel de progresso
+        const painelProgressoHeader = document.querySelector('.painel-progresso-sessoes');
+        if (painelProgressoHeader) {
+            painelProgressoHeader.innerHTML = `Sessões: <strong>${treinosConcluidos}/${totalTreinosSemana}</strong>`;
+        }
+
+        const barraPreenchimento = document.querySelector('.barra-preenchimento');
+        if (barraPreenchimento) {
+            // Limitar o preenchimento a 100% máximo
+            const largura = Math.min(percentualConcluido, 100);
+            barraPreenchimento.style.width = `${largura}%`;
+        }
+
+        const progressoTexto = document.querySelector('.progresso-texto');
+        if (progressoTexto) {
+            progressoTexto.textContent = `${percentualConcluido}% concluído`;
+        }
+    }
+
+    
 }
 
 let calendario;
@@ -668,6 +745,7 @@ try {
     if (session.id) {
         calendario = new CalendarioSemana(session.id);
         calendario.renderizar('calendario-container');
+   
         
     } else {
         alert('ERRO no calendario, nenhum aluno logado encontrado. Verifique a sessão.');
@@ -681,10 +759,10 @@ try {
 //console.log('Hoje é dia de treino:', calendario.isTreinoHoje());
 
 // Obter ID da ficha do treino de hoje
-console.log('ID da ficha de hoje:', calendario.getFichasDoTreinoHoje());
+console.log('ID da ficha de hoje:', calendario.getFichasTreinoHoje());
 
 // Obter próximos treinos
-console.log('Próximos treinos:', calendario.getProximosTreinos());
+console.log('Próximos treinos:', calendario.getTreinosDaSemana());
 
 
 
