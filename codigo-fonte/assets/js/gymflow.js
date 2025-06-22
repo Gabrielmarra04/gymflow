@@ -294,8 +294,8 @@ window.validarLogin = function () {
             nome: 'Administrador',
             tipo: "admin"
 
-        }));
-        window.location.href = './pages/personal/treino/treino.html'
+        }))
+        window.location.href = `${window.location.origin}/codigo-fonte/pages/personal/treino/treino.html`;
         errorDiv.classList.add('d-none');
         return true;
     }
@@ -303,7 +303,7 @@ window.validarLogin = function () {
 
     // Verificar credenciais no localStorage
     const users = db.get('alunos');
-    console.log(users);
+    
     const user = users.find(u => u.usuario === login.value && u.senha === senha.value);
 
     if (!user) {
@@ -323,13 +323,13 @@ window.validarLogin = function () {
     localStorage.setItem('currentUser', JSON.stringify(user));
     if (user.tipo == 'personal') {
 
-        window.location.href = './pages/personal/treino/treino.html'
+        window.location.href = `${window.location.origin}/codigo-fonte/pages/personal/treino/treino.html`;
         errorDiv.classList.add('d-none');
         return true;
     }
     if (user.tipo == 'aluno') {
 
-        window.location.href = './pages/aluno/home.html'
+        window.location.href = `${window.location.origin}/codigo-fonte/pages/aluno/home.html`; 
         errorDiv.classList.add('d-none');
         return true;
     }
@@ -348,7 +348,7 @@ try {
         // Se não há sessão, redireciona para a página de login
         if (!window.location.pathname.endsWith('/index.html')) {
             // Redireciona para a página index.html na raiz do projeto
-            window.location.href = '/codigo-fonte/index.html';
+            window.location.href =  `${window.location.origin}/codigo-fonte/index.html`; 
         }
     } else {
         if (window.location.pathname.endsWith('/index.html')) {
