@@ -621,6 +621,7 @@ try {
 
 
 } catch (error) {
+    sessionStorage.removeItem('fichaUpdate');
     console.error("Erro ao inicializar o módulo de treino:", error); // Exibe o erro no console
 }
 
