@@ -101,7 +101,7 @@ document.getElementById("confirmarSolicitacao").addEventListener("click", () => 
         // Título da seção
         const tituloSection = document.createElement('h2');
         tituloSection.className = 'mb-4';
-        tituloSection.textContent = 'FICHAS';
+        tituloSection.textContent = 'Minhas Fichas de Treino';
         elements.treinosContainer.appendChild(tituloSection);
         
         // Container para as fichas
@@ -141,7 +141,7 @@ document.getElementById("confirmarSolicitacao").addEventListener("click", () => 
         // Usar a letra atribuída em vez da letra da ficha
         const letra = letraAtribuida || '';
         const numExercicios = ficha.exercicios ? ficha.exercicios.length : 0;
-        const professor = ficha.professor || 'Prof. Alfredo';
+        const professor = `Prof. ${ficha.personalNome || 'Personal'}`;
         const corFundo = letra && coresTreino[letra] ? coresTreino[letra] : coresTreino['default'];
         
         // Determinar qual imagem usar com base no nome do treino
